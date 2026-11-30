@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Dock, type PageKey } from "./dock";
 import { PageOne } from "./page-one";
+import { PageThree } from "./page-three";
 import { PageTwo } from "./page-two";
 
 export function Sheet() {
@@ -25,6 +26,14 @@ export function Sheet() {
         data-page-hidden={page !== "two"}
       >
         <PageTwo />
+      </div>
+      <div
+        className={page === "three" ? undefined : "invisible absolute inset-x-0 top-0"}
+        aria-hidden={page !== "three"}
+        inert={page !== "three"}
+        data-page-hidden={page !== "three"}
+      >
+        <PageThree />
       </div>
       <Dock page={page} onPageChange={setPage} />
     </div>

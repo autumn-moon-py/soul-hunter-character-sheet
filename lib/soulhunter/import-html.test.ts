@@ -28,6 +28,29 @@ describe("character HTML round trip", () => {
     expect(imported?.resources.exp).toBe(3);
   });
 
+  it("round trips the stampbook and falls back to four slots", () => {
+    const source = createLegalCharacter();
+    source.stampbook = {
+      slots: [
+        { id: "stamp-test", dh: "张三", moduleName: "测试模组", date: "2026.11.30" },
+      ],
+    };
+
+    const imported = normalizeImportedCharacter(
+      extractCharacterPayload(buildCharacterHtml(source)),
+    );
+
+    expect(imported?.stampbook?.slots).toHaveLength(1);
+    expect(imported?.stampbook?.slots[0].moduleName).toBe("测试模组");
+
+    const legacy = createLegalCharacter();
+    delete legacy.stampbook;
+    const legacyImported = normalizeImportedCharacter(
+      extractCharacterPayload(buildCharacterHtml(legacy)),
+    );
+    expect(legacyImported?.stampbook?.slots).toHaveLength(4);
+  });
+
   it("does not let card text close the data script early", () => {
     const source = createLegalCharacter();
     source.identity.name = "</script><script>alert(1)</script>";

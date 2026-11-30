@@ -19,9 +19,10 @@ npm run ai:build   # 打包 MCP 服务到 mcp/dist
 ## 目录
 
 - `app/`：App Router 入口与全局样式 `globals.css`
-- `components/soulhunter/`：纸面、卡牌区块、存档/导出/检查弹窗、底部工具条
+- `components/soulhunter/`：纸面、卡牌区块、集章册、存档/导出/检查弹窗、底部工具条
 - `components/ui/`：shadcn/Radix 基础组件
-- `src/rules/`：纯函数规则（属性推导、配额、校验、成长、字数统计）
+- `public/stamps/`：集章册章面图；改图时同步 `globals.css` 中输入域的百分比位置
+- `src/rules/`：纯函数规则（属性推导、配额、校验、成长、字数统计、集章册默认章格）
 - `src/content/`：由 `content/*.json` 组装的卡牌目录
 - `content/`：规则数据 JSON，来源为上级目录的规则书
 - `lib/soulhunter/`：Zustand store、localStorage 存档、HTML/骰娘导出
@@ -39,6 +40,8 @@ npm run ai:build   # 打包 MCP 服务到 mcp/dist
   - 新增、替换、步进、下拉等编辑控件不导出；
   - 折叠卡片保留可点击的「展开/收起」；
   - 「升级」卡片不导出。
+- 第三页「集章册」默认 4 格，桌面/打印 4 列、手机 2 列；章格字段为 `dh`、`moduleName`、`date`。输入域按 `public/stamps/da-wenhao-date-v2.png` 紫色标签板右侧留白定位，换章面图时必须同步 `globals.css` 里的百分比，不能用白色输入面板覆盖章面。
+- 角色存档可选 `stampbook.slots`；旧存档读取和旧 HTML 导入都会补 4 格，`schemaVersion` 仍为 1。导出 HTML 会包含集章册页，章面图 fetch 后转 data URL，`[data-export-hide]` 控件不导出；骰娘指令不包含集章数据。
 - 骰娘指令只包含核心录卡字段，不加入事件业力等拓展内容。
 - 拓展（边缘人、子夜生物改造、惊吓盒子等）暂缓，数据与 UI 未接入。
 

@@ -11,11 +11,12 @@ import { CheckDialog } from "./check-dialog";
 import { RecordDialog } from "./record-dialog";
 import { SaveDialog } from "./save-dialog";
 
-export type PageKey = "one" | "two";
+export type PageKey = "one" | "two" | "three";
 
 const PAGES = [
   ["one", "第一页"],
   ["two", "第二页"],
+  ["three", "集章册"],
 ] as const;
 
 export function Dock({

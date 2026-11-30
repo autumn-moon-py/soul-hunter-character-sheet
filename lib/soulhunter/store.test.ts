@@ -43,3 +43,20 @@ describe("setBond", () => {
     expect(character.experienceTags).toEqual([]);
   });
 });
+
+describe("stampbook", () => {
+  it("adds and removes slots while keeping existing text", () => {
+    const store = useCharacterStore.getState();
+    const first = useCharacterStore.getState().character.stampbook!.slots[0];
+    store.setStampSlotField(first.id, "moduleName", "测试模组");
+    store.addStampSlot();
+
+    const slots = useCharacterStore.getState().character.stampbook!.slots;
+    expect(slots).toHaveLength(5);
+    expect(slots[0].moduleName).toBe("测试模组");
+    expect(slots[4].moduleName).toBe("");
+
+    store.removeStampSlot(slots[4].id);
+    expect(useCharacterStore.getState().character.stampbook!.slots).toHaveLength(4);
+  });
+});

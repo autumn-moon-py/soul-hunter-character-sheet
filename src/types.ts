@@ -76,6 +76,18 @@ export interface SoulHunterResources {
   [key: string]: number | undefined;
 }
 
+/** 集章册里的一格：章面内填写大文豪、模组名与日期 */
+export interface StampSlot {
+  id: string;
+  dh: string;
+  moduleName: string;
+  date: string;
+}
+
+export interface SoulHunterStampbook {
+  slots: StampSlot[];
+}
+
 export interface SoulHunterCharacter {
   schemaVersion: 1;
   id: string;
@@ -96,6 +108,8 @@ export interface SoulHunterCharacter {
   pockets?: string;
   resources: SoulHunterResources;
   expansions: string[];
+  /** 集章册；旧存档没有这个字段，读取时补默认值 */
+  stampbook?: SoulHunterStampbook;
 }
 
 export interface Quotas {

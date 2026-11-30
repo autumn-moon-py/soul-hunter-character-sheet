@@ -267,6 +267,53 @@ body {
   opacity: 0.35;
 }
 
+/* ===== 集章册 ===== */
+.stamp-slot {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #fbf9f4;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.stamp-slot-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stamp-slot-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: inline-flex;
+  height: 18px;
+  width: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(251, 249, 244, 0.92);
+  color: #71717a;
+  opacity: 0.45;
+  transition: opacity 120ms ease;
+}
+
+.stamp-slot:hover .stamp-slot-remove,
+.stamp-slot:focus-within .stamp-slot-remove {
+  opacity: 1;
+}
+
+.stamp-slot-remove:hover {
+  color: #232323;
+}
+
 .paper input:not([type="checkbox"]),
 .paper textarea,
 .paper button[role="combobox"] {
@@ -338,6 +385,53 @@ body {
   opacity: 0.45;
 }
 
+/* 章面内的三个透明输入域：直接叠在图片留白处，不遮挡章面 */
+.paper input.stamp-slot-input {
+  position: absolute;
+  z-index: 1;
+  height: 6.2%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  color: #232323;
+  caret-color: #232323;
+  text-align: center;
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: none;
+  outline: none;
+}
+
+.paper input.stamp-slot-input:focus {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 三个输入域落在紫色标签板右侧的米白留白上，随章面图等比缩放；必须用更高优先级压过纸面通用 input 的 width: 100% */
+.paper input.stamp-slot-input.stamp-slot-input-dh {
+  left: 53.25%;
+  top: 36.5%;
+  width: 28%;
+}
+
+.paper input.stamp-slot-input.stamp-slot-input-module {
+  left: 53.25%;
+  top: 46.9%;
+  width: 28%;
+}
+
+.paper input.stamp-slot-input.stamp-slot-input-date {
+  left: 53.25%;
+  top: 56.9%;
+  width: 28%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
 @media print {
   .no-print,
   [data-page-hidden="true"] {
@@ -354,6 +448,11 @@ body {
 
   .paper-block {
     break-inside: avoid;
+  }
+
+  /* A4 打印宽度约 794px，落在 lg 断点以下；集章册强制保持 4 列 */
+  .stamp-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 
   .paper input,
