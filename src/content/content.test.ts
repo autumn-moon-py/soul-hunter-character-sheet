@@ -4,15 +4,26 @@ import reportJson from "../../content/report.json";
 
 describe("content catalog", () => {
   it("contains the expected number of entries", () => {
-    expect(catalog.martialArts).toHaveLength(56);
-    expect(catalog.spells).toHaveLength(129);
+    expect(catalog.martialArts).toHaveLength(71);
+    expect(catalog.spells).toHaveLength(145);
     expect(catalog.imprints).toHaveLength(26);
     expect(catalog.specialties).toHaveLength(29);
     expect(catalog.ultimates).toHaveLength(10);
-    expect(catalog.styleActions).toHaveLength(26);
-    expect(catalog.styles).toHaveLength(6);
+    expect(catalog.styleActions).toHaveLength(71);
+    expect(catalog.styles).toHaveLength(15);
     expect(catalog.bonds).toHaveLength(48);
-    expect(catalog.expansions).toHaveLength(0);
+    expect(catalog.edgeBonds).toHaveLength(32);
+    expect(catalog.karmaTags).toHaveLength(16);
+    expect(catalog.expansions).toHaveLength(1);
+  });
+
+  it("marks default expansion content with its source", () => {
+    expect(catalog.martialArts.filter((card) => card.sourceExpansion === "liuhang-spear")).toHaveLength(15);
+    expect(catalog.spells.filter((card) => card.sourceExpansion === "weichi-talisman")).toHaveLength(16);
+    expect(catalog.styleActions.filter((card) => card.sourceExpansion === "xiajie")).toHaveLength(10);
+    expect(catalog.styleActions.filter((card) => card.sourceExpansion === "liuhang-spear")).toHaveLength(10);
+    expect(catalog.styleActions.filter((card) => card.sourceExpansion === "weichi-talisman")).toHaveLength(10);
+    expect(catalog.styles.filter((style) => style.sourceExpansion === "xiajie")).toHaveLength(2);
   });
 
   it("has unique ids across all card kinds", () => {

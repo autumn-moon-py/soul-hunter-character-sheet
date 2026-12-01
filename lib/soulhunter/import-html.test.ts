@@ -38,6 +38,27 @@ describe("character HTML round trip", () => {
     expect(imported?.identity.name).toBe("</script><script>alert(1)</script>");
   });
 
+  it("keeps edge karma data through export and import", () => {
+    const source = createLegalCharacter();
+    source.expansions = ["edge-dweller"];
+    source.bond = { category: "指引", name: "引路" };
+    source.karmaTags = [
+      { name: "盲从:你曾不问对错地追随某个偏向黑暗的存在。", starting: true },
+      { name: "越界" },
+    ];
+    source.eventKarma = 3;
+
+    const payload = extractCharacterPayload(buildCharacterHtml(source));
+    const imported = normalizeImportedCharacter(payload);
+
+    expect(imported?.karmaTags).toEqual([
+      { name: "盲从：你曾不问对错地追随某个偏向黑暗的存在。", starting: true },
+      { name: "越界" },
+    ]);
+    expect(imported?.eventKarma).toBe(3);
+    expect(imported?.bond?.name).toBe("引路");
+  });
+
   it("rejects html without a payload and unsupported versions", () => {
     expect(extractCharacterPayload("<html><body>没有数据</body></html>")).toBeNull();
     expect(normalizeImportedCharacter({ schemaVersion: 2 })).toBeNull();

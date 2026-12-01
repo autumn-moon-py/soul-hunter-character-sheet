@@ -21,4 +21,12 @@ describe("骰娘录卡指令", () => {
 
     expect(buildDiceBotCommand(character).startsWith(".st 吴焰-")).toBe(true);
   });
+
+  it("边缘人启用时把事件业力写入指令", () => {
+    const character = createLegalCharacter();
+    character.expansions = ["edge-dweller"];
+    character.eventKarma = 4;
+
+    expect(buildDiceBotCommand(character)).toContain("事件业力4");
+  });
 });

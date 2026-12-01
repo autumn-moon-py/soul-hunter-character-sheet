@@ -50,11 +50,6 @@ curl -s https://sh-cf.subrecovery.top/ | grep app-version
 
 注意：不要把 `wrangler` 加回 `devDependencies`。它依赖的 `@cloudflare/workers-utils` 声明了 `vitest ^4 || ^5` 的 peer，与本项目的 vitest 3 冲突，会让 Cloudflare 构建的 `npm ci` 因锁文件缺包而失败。部署统一用 `npx --yes wrangler@latest`。
 
-## TODO
+## 拓展
 
-- [ ] 拓展支持（暂缓）
-  - [ ] 拓展勾选 UI，保存已启用拓展
-  - [ ] 边缘人扮演指南：业力标签、事件业力
-  - [ ] 子夜生物改造：义体标签、逆秩计数器、变异度、3/4 号灵能印记、嵌合基因标签
-  - [ ] 惊吓盒子：鬼币、越界警戒值
-  - [ ] 侠界之旅联动、刘航的枪术大全、韦迟的符咒手册、失序症联动的卡牌内容接入
+边缘人扮演指南、侠界之旅联动、刘航的枪术大全、韦迟的符咒手册。

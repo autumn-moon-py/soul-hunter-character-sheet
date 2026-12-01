@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { catalog } from "@/src/content";
+import { EXPANSION_NAMES, catalog } from "@/src/content";
 import { derive } from "@/src/rules/derive";
 import { useCharacterStore } from "@/lib/soulhunter/store";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,14 @@ import { Block, Line } from "./paper-kit";
 
 const STYLE_EXCLUDED = new Set(["通用"]);
 const STYLE_COSTS = [5, 10, 15, 20, 25] as const;
+
+function styleExpansionLabel(style: {
+  expansion?: string | null;
+  sourceExpansion?: string | null;
+}): string | null {
+  const id = style.sourceExpansion ?? style.expansion;
+  return id ? (EXPANSION_NAMES[id] ?? id) : null;
+}
 
 export function StyleBlock() {
   const character = useCharacterStore((state) => state.character);
@@ -208,6 +216,7 @@ export function StyleBlock() {
               <div className="mt-1 flex flex-wrap gap-1">
                 {styleOptions.map((style) => {
                   const active = selectedStyleIds.includes(style.id);
+                  const label = styleExpansionLabel(style);
                   return (
                     <button
                       key={style.id}
@@ -221,6 +230,11 @@ export function StyleBlock() {
                       onClick={() => toggleStyle(style.id)}
                     >
                       {style.name}
+                      {label ? (
+                        <span className={cn("ml-1", active ? "text-white/70" : "text-ink-hint")}>
+                          {label}
+                        </span>
+                      ) : null}
                     </button>
                   );
                 })}
@@ -309,11 +323,17 @@ export function StyleBlock() {
               <SelectItem value="none" className="text-ink-hint">
                 不选择
               </SelectItem>
-              {styleOptions.map((style) => (
-                <SelectItem key={style.id} value={style.id}>
-                  {style.name}
-                </SelectItem>
-              ))}
+              {styleOptions.map((style) => {
+                const label = styleExpansionLabel(style);
+                return (
+                  <SelectItem key={style.id} value={style.id}>
+                    {style.name}
+                    {label ? (
+                      <span className="ml-1 text-xs text-muted-foreground">{label}</span>
+                    ) : null}
+                  </SelectItem>
+                );
+              })}
             </SelectContent>
           </Select>
           <div className="mt-1.5">{actionList}</div>

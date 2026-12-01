@@ -1,4 +1,4 @@
-import { BASE_MARTIAL_ID } from "../../src/content";
+import { BASE_MARTIAL_ID, EDGE_EXPANSION_ID } from "../../src/content";
 import { BASE } from "../../src/rules/constants";
 import { derive } from "../../src/rules/derive";
 import {
@@ -129,6 +129,12 @@ export function explainCharacter(character: SoulHunterCharacter): Record<string,
     },
     bond: character.bond ?? null,
     experienceTags: character.experienceTags,
+    karma: character.expansions.includes(EDGE_EXPANSION_ID)
+      ? {
+          eventKarma: character.eventKarma ?? 0,
+          tags: character.karmaTags ?? [],
+        }
+      : null,
     expansions: character.expansions,
     issues,
   };

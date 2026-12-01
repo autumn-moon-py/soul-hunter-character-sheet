@@ -144,5 +144,10 @@
     "specialties": 2,
     "ultimates": 2
   },
-  "expansions": []
+  "expansions": [
+    {
+      "id": "edge-dweller",
+      "name": "边缘人扮演指南"
+    }
+  ]
 }

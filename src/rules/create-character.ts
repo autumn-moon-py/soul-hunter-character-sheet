@@ -34,6 +34,8 @@ export function createInitialCharacter(id = "local-character"): SoulHunterCharac
       imprintIds: [],
     },
     experienceTags: [],
+    karmaTags: [],
+    eventKarma: 0,
     resources: {
       stylePoints: 10,
       itemPoints: 3,

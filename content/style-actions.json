@@ -9,6 +9,7 @@
       "cost": 50,
       "effect": "你进行攻击检定时，你通过加骰获得的骰值全部翻倍，然后你投掷一枚 D6，你获得对应数值的经验值。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 4
@@ -22,6 +23,7 @@
       "cost": 5,
       "effect": "在任意时刻，你对自身造成【增加灵力2】。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 5
@@ -35,6 +37,7 @@
       "cost": 10,
       "effect": "你的回合即将开始时，你可以无需消耗行动立即施展一个效果术法。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 6
@@ -48,6 +51,7 @@
       "cost": 15,
       "effect": "你在进行攻击检定时，如果对方选择反击，你可以获得3枚加骰（仅本次）。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 7
@@ -61,6 +65,7 @@
       "cost": 20,
       "effect": "新的轮次开始时，对先序的狩魂者造成【强化防御2】，对后序的狩魂者造成【强化攻击2】。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 8
@@ -74,6 +79,7 @@
       "cost": 25,
       "effect": "同场景内的生物进行行动检定成功时（包括你自己），你可以改变本次行动检定获得的【成功等级】，你可以在1~5个【成功等级】中选择。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 9
@@ -87,6 +93,7 @@
       "cost": 5,
       "effect": "当你选择防御时，你可以额外投掷 1 枚加骰将结果加入挑战值中。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 10
@@ -100,6 +107,7 @@
       "cost": 10,
       "effect": "其他狩魂者受到单个【效果】时，你可以代替他承受该【效果】。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 11
@@ -113,6 +121,7 @@
       "cost": 15,
       "effect": "新的轮次开始时，若你启动该时髦动作，则本轮中，所有敌人的攻击检定必须对你施展。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 12
@@ -126,6 +135,7 @@
       "cost": 20,
       "effect": "当前场景中的单一生物受到【伤害】时，你可以令该生物获得对应的【伤害免疫】持续到当前战斗轮结束。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 13
@@ -139,6 +149,7 @@
       "cost": 25,
       "effect": "当你退场时，你可以启动该时髦动作。当前场景中，生物进行行动检定时，你可以为这些行动检定都增加一枚时髦骰。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 14
@@ -152,6 +163,7 @@
       "cost": 5,
       "effect": "在任意时刻，你对自身造成【造物1】。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 15
@@ -165,6 +177,7 @@
       "cost": 10,
       "effect": "你进行一次行动检定后，如果你觉得这次行动检定不符合你的心意，你可以重骰本次行动检定，但你必须接受新的出值与结果。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 16
@@ -178,6 +191,7 @@
       "cost": 15,
       "effect": "在任意时刻，你修改你的一个【灵能力标签】并与DH讨论其是否可行，持续到你离开当前场景。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 17
@@ -191,6 +205,7 @@
       "cost": 20,
       "effect": "你在征得DH的同意后，立即向之前曾经历过的事件闪回，寻找这个事件中未曾找到过的细节，或者未曾被注意过的行动。你需要与DH讨论你的闪回事件的具体内容，同时必须让你闪回事件不影响整体的故事走向，或是破坏其他玩家的游戏体验。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 18
@@ -204,6 +219,7 @@
       "cost": 25,
       "effect": "当一个头目级或首领级生物进入其额外回合时，你可以将其转变为你的额外回合。使用该时髦动作后，你在下个轮次中无法做出任何行动。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 19
@@ -217,6 +233,7 @@
       "cost": 5,
       "effect": "在任意时刻，你对自身造成【强化攻击1】，你通过此时髦动作获得的【效果】还未失效时，不能再使用该时髦动作。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 20
@@ -230,6 +247,7 @@
       "cost": 10,
       "effect": "当你选择反击进行攻击检定时，该次检定可以获得2枚加骰。如果你的该次反击的攻击检定小于对方的攻击检定，对方本次进行攻击检定的挑战值减少5点。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 21
@@ -243,6 +261,7 @@
       "cost": 15,
       "effect": "当你的生命值变为0时，你可以投掷一次D100，如果投掷的数值小于等于你的时髦值（消耗时髦值前）的两倍，你的生命值变为1点。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 22
@@ -256,6 +275,7 @@
       "cost": 20,
       "effect": "当你的行动检定成功时，你可以消耗X点生命值为该次检定增加x个【成功等级】（X不能大于你的当前生命值）。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 23
@@ -269,6 +289,7 @@
       "cost": 25,
       "effect": "当你的生命值变为0时，使你生命值变为0的生物受到【湮灭伤害X】（X等于你的生命值上限）。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 24
@@ -282,6 +303,7 @@
       "cost": 5,
       "effect": "在任意时刻，你对自身造成【恢复1】。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 25
@@ -295,6 +317,7 @@
       "cost": 10,
       "effect": "在任意时刻，你对自身造成【清除效果2】。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 26
@@ -308,6 +331,7 @@
       "cost": 15,
       "effect": "当你的行动检定失败时，你可以将其改为成功，并视为具有1个【成功等级】。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 27
@@ -321,6 +345,7 @@
       "cost": 20,
       "effect": "你在轮次开始时选择一个已经退场的狩魂者，该狩魂者可以选择消耗20点时髦值重新回到当前场景中，其生命值变为1点。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 28
@@ -334,9 +359,640 @@
       "cost": 25,
       "effect": "当你的生命值变为0时，你可以不立即退场，直到你下回合结束后再退场（即使你的生命值不为0）。",
       "expansion": null,
+      "sourceExpansion": null,
       "source": {
         "sheet": "时髦动作",
         "row": 29
+      }
+    },
+    {
+      "id": "styleAction.为所欲为.横行无忌",
+      "kind": "styleAction",
+      "name": "横行无忌",
+      "style": "为所欲为",
+      "cost": 5,
+      "effect": "在任意时刻，你对场景内单一目标造成【削弱防御1】。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 42
+      }
+    },
+    {
+      "id": "styleAction.为所欲为.变化莫测",
+      "kind": "styleAction",
+      "name": "变化莫测",
+      "style": "为所欲为",
+      "cost": 10,
+      "effect": "你受到【削弱防御】或【削弱攻击】时，可以将其转变为【强化防御】或【强化攻击】。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 43
+      }
+    },
+    {
+      "id": "styleAction.为所欲为.你行我素",
+      "kind": "styleAction",
+      "name": "你行我素",
+      "style": "为所欲为",
+      "cost": 15,
+      "effect": "你受到【伤害】后，你对自身造成【强化攻击3】。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 44
+      }
+    },
+    {
+      "id": "styleAction.为所欲为.肆无忌惮",
+      "kind": "styleAction",
+      "name": "肆无忌惮",
+      "style": "为所欲为",
+      "cost": 20,
+      "effect": "你受到【强化防御】或【强化攻击】时，可以让该【效果】增加4级。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 45
+      }
+    },
+    {
+      "id": "styleAction.为所欲为.诛灭众敌",
+      "kind": "styleAction",
+      "name": "诛灭众敌",
+      "style": "为所欲为",
+      "cost": 25,
+      "effect": "你在进行攻击检定时可以额外投掷一枚定骰并将出值加入检定中。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 46
+      }
+    },
+    {
+      "id": "styleAction.万物皆虚.身手了得",
+      "kind": "styleAction",
+      "name": "身手了得",
+      "style": "万物皆虚",
+      "cost": 5,
+      "effect": "在任意时刻，你对自身造成【强化防御1】。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 47
+      }
+    },
+    {
+      "id": "styleAction.万物皆虚.了无踪迹",
+      "kind": "styleAction",
+      "name": "了无踪迹",
+      "style": "万物皆虚",
+      "cost": 10,
+      "effect": "你进行隐秘检定时，该次检定获得3枚加骰。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 48
+      }
+    },
+    {
+      "id": "styleAction.万物皆虚.潜龙在渊",
+      "kind": "styleAction",
+      "name": "潜龙在渊",
+      "style": "万物皆虚",
+      "cost": 15,
+      "effect": "你的回合开始时，你可以进行一次隐秘检定，你获得等同于你成功等级数量等级的【强化攻击】。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 49
+      }
+    },
+    {
+      "id": "styleAction.万物皆虚.杀戮真言",
+      "kind": "styleAction",
+      "name": "杀戮真言",
+      "style": "万物皆虚",
+      "cost": 20,
+      "effect": "当你造成的【伤害】将目标的生命值变为0时，你可以询问目标一个问题，DH会让目标给你一个诚实的答复。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 50
+      }
+    },
+    {
+      "id": "styleAction.万物皆虚.一击毙命",
+      "kind": "styleAction",
+      "name": "一击毙命",
+      "style": "万物皆虚",
+      "cost": 25,
+      "effect": "当你造成【伤害】时，你可以让该【伤害】增加4级。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 51
+      }
+    },
+    {
+      "id": "styleAction.天地无羁.洞悉虚妄",
+      "kind": "styleAction",
+      "name": "洞悉虚妄",
+      "style": "天地无羁",
+      "cost": 5,
+      "effect": "选择场景中的一个目标（人物、物品、现象均可），在接下来与该目标相关的首次【洞察】/【调查】检定中，获得额外1枚加骰。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 52
+      }
+    },
+    {
+      "id": "styleAction.天地无羁.行云流水",
+      "kind": "styleAction",
+      "name": "行云流水",
+      "style": "天地无羁",
+      "cost": 10,
+      "effect": "你受到【伤害】时，可以对对你造成【伤害】的目标进行一次无需对抗的反击，成功等级为2（依旧受到反击的成功等级减少效果）。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 53
+      }
+    },
+    {
+      "id": "styleAction.天地无羁.独步逍遥",
+      "kind": "styleAction",
+      "name": "独步逍遥",
+      "style": "天地无羁",
+      "cost": 15,
+      "effect": "当你在没有其他狩魂者/边缘人作为盟友的场景中进行行动检定且你的行动不包含其他狩魂者/边缘人时，你的本次行动检定额外+3成功等级。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 54
+      }
+    },
+    {
+      "id": "styleAction.天地无羁.不惹尘埃",
+      "kind": "styleAction",
+      "name": "不惹尘埃",
+      "style": "天地无羁",
+      "cost": 20,
+      "effect": "当你在一次防御检定中未能抵挡住单一敌人的攻击时，你可以对该敌人造成【削弱攻击3】。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 55
+      }
+    },
+    {
+      "id": "styleAction.天地无羁.万法不沾",
+      "kind": "styleAction",
+      "name": "万法不沾",
+      "style": "天地无羁",
+      "cost": 25,
+      "effect": "获得【清除效果3】，并在接下来一个回合内获得【增加灵力3】，若下一个行动检定为驱使灵能力，使其额外获得一个标签加骰。",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 56
+      }
+    },
+    {
+      "id": "styleAction.铁胆豪情.壮志凌云",
+      "kind": "styleAction",
+      "name": "壮志凌云",
+      "style": "铁胆豪情",
+      "cost": 5,
+      "effect": "你的武技造成【伤害】后，你可以获得【强化攻击2】。",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 60
+      }
+    },
+    {
+      "id": "styleAction.铁胆豪情.英雄本色",
+      "kind": "styleAction",
+      "name": "英雄本色",
+      "style": "铁胆豪情",
+      "cost": 10,
+      "effect": "你进行说服检定时获得2枚加骰。",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 61
+      }
+    },
+    {
+      "id": "styleAction.铁胆豪情.气吞山河",
+      "kind": "styleAction",
+      "name": "气吞山河",
+      "style": "铁胆豪情",
+      "cost": 15,
+      "effect": "在你的回合开始时，对自身造成【气势】。\n【气势】：【非瞬间效果】【正面】其他生物不能对你施展灵能力和术法。",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 62
+      }
+    },
+    {
+      "id": "styleAction.铁胆豪情.横冲直撞",
+      "kind": "styleAction",
+      "name": "横冲直撞",
+      "style": "铁胆豪情",
+      "cost": 20,
+      "effect": "在你的回合开始时，对自身造成【国士无双】。\n【国士无双】：【非瞬间效果】【正面】其他生物对你造成【伤害】时，如果该【伤害】小于等于2，该伤害变为0点。",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 63
+      }
+    },
+    {
+      "id": "styleAction.铁胆豪情.死战不退",
+      "kind": "styleAction",
+      "name": "死战不退",
+      "style": "铁胆豪情",
+      "cost": 25,
+      "effect": "当除你之外的狩魂者全部退场后任何时刻可以使用，对自身造成【恢复10】【增加灵力10】【强化攻击5】。",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 64
+      }
+    },
+    {
+      "id": "styleAction.风流倜傥.占领高地",
+      "kind": "styleAction",
+      "name": "占领高地",
+      "style": "风流倜傥",
+      "cost": 5,
+      "effect": "在任意时刻，对自身造成【增加防御1】。",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 65
+      }
+    },
+    {
+      "id": "styleAction.风流倜傥.琴棋书画",
+      "kind": "styleAction",
+      "name": "琴棋书画",
+      "style": "风流倜傥",
+      "cost": 10,
+      "effect": "你进行操作检定时获得2枚加骰。",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 66
+      }
+    },
+    {
+      "id": "styleAction.风流倜傥.稳操胜券",
+      "kind": "styleAction",
+      "name": "稳操胜券",
+      "style": "风流倜傥",
+      "cost": 15,
+      "effect": "你进行攻击检定时，你可以将你攻击检定的出值改为比挑战值大1点。",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 67
+      }
+    },
+    {
+      "id": "styleAction.风流倜傥.唇枪舌剑",
+      "kind": "styleAction",
+      "name": "唇枪舌剑",
+      "style": "风流倜傥",
+      "cost": 20,
+      "effect": "当其他生物的攻击检定失败时，该生物受到【灵识伤害3】。",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 68
+      }
+    },
+    {
+      "id": "styleAction.风流倜傥.醉仙乱舞",
+      "kind": "styleAction",
+      "name": "醉仙乱舞",
+      "style": "风流倜傥",
+      "cost": 25,
+      "effect": "你在回合开始时，你获得【醉仙】直到战斗结束。\n【醉仙】：【非瞬间效果】【正面】你进行攻击检定时，你可以重骰其中任何枚加骰。",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 69
+      }
+    },
+    {
+      "id": "styleAction.竹节不折.枪走龙蛇",
+      "kind": "styleAction",
+      "name": "枪走龙蛇",
+      "style": "竹节不折",
+      "cost": 5,
+      "effect": "在任意时刻，你对自身造成【获得物理抗性1】或【获得灵识抗性1】，由你选择，持续到当前轮次结束。",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 73
+      }
+    },
+    {
+      "id": "styleAction.竹节不折.见招拆招",
+      "kind": "styleAction",
+      "name": "见招拆招",
+      "style": "竹节不折",
+      "cost": 10,
+      "effect": "当你选择反击并进行攻击检定时，该次检定可以获得2枚加骰，并对自身造成【获得物理抗性2】。",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 74
+      }
+    },
+    {
+      "id": "styleAction.竹节不折.百招磨砺",
+      "kind": "styleAction",
+      "name": "百招磨砺",
+      "style": "竹节不折",
+      "cost": 15,
+      "effect": "新的轮次开始时，若你的当前生命值低于或等于生命值上限的一半（向下取整），你本轮进行的所有攻击检定额外获得3枚加骰。",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 75
+      }
+    },
+    {
+      "id": "styleAction.竹节不折.压而不弯",
+      "kind": "styleAction",
+      "name": "压而不弯",
+      "style": "竹节不折",
+      "cost": 20,
+      "effect": "当你受到将使你生命值降为0的【伤害】时，你可以立即对伤害来源施展一次武技，若该武技对该目标造成了5点以上的伤害，则你不退场并且生命值变为1。",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 76
+      }
+    },
+    {
+      "id": "styleAction.竹节不折.碧影尖枪",
+      "kind": "styleAction",
+      "name": "碧影尖枪",
+      "style": "竹节不折",
+      "cost": 25,
+      "effect": "当你进行反击时，你无视目标所有的【抗性】效果，且本次检定每有1个【成功等级】，额外对目标造成1次【物理伤害1】。",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 77
+      }
+    },
+    {
+      "id": "styleAction.惊龙破阵.枪出如龙",
+      "kind": "styleAction",
+      "name": "枪出如龙",
+      "style": "惊龙破阵",
+      "cost": 5,
+      "effect": "你施展的下一次武技的灵力值消耗减少3点（最低不能低于1点）。",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 78
+      }
+    },
+    {
+      "id": "styleAction.惊龙破阵.游龙掠影",
+      "kind": "styleAction",
+      "name": "游龙掠影",
+      "style": "惊龙破阵",
+      "cost": 10,
+      "effect": "当你施展武技时，你可以额外选择一个目标进行攻击，但对该额外目标造成的【效果】等级减半（向下取整）。",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 79
+      }
+    },
+    {
+      "id": "styleAction.惊龙破阵.一身是胆",
+      "kind": "styleAction",
+      "name": "一身是胆",
+      "style": "惊龙破阵",
+      "cost": 15,
+      "effect": "当你对生命值高于你的生物进行攻击检定时，你额外获得3枚加骰。",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 80
+      }
+    },
+    {
+      "id": "styleAction.惊龙破阵.千军辟易",
+      "kind": "styleAction",
+      "name": "千军辟易",
+      "style": "惊龙破阵",
+      "cost": 20,
+      "effect": "你施展单体武技时，可以将目标改为 “场景内的所有敌对生物”，你只需进行一次攻击检定，分别对抗每个目标的挑战值并结算【效果】。",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 81
+      }
+    },
+    {
+      "id": "styleAction.惊龙破阵.银龙贯日",
+      "kind": "styleAction",
+      "name": "银龙贯日",
+      "style": "惊龙破阵",
+      "cost": 25,
+      "effect": "当你对目标施展武技时，你的攻击检定总值每高出目标挑战值10点，对目标额外造成1次【湮灭伤害X】（X等于你的武技强度）。",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 82
+      }
+    },
+    {
+      "id": "styleAction.符镇乾坤.敕令无常",
+      "kind": "styleAction",
+      "name": "敕令无常",
+      "style": "符镇乾坤",
+      "cost": 5,
+      "effect": "当你施展符箓类攻击术法时，你可以改变该术法造成的【伤害】类型，在物理、火焰、冰霜、雷电、灵识中任选其一；或改变该术法的术法属性，在智慧、体魄、心魂中任选其一。",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 86
+      }
+    },
+    {
+      "id": "styleAction.符镇乾坤.虚空凝符",
+      "kind": "styleAction",
+      "name": "虚空凝符",
+      "style": "符镇乾坤",
+      "cost": 10,
+      "effect": "当你施展术法时，可以将其以 “符箓” 方式施展（使用道具点释放原本为阵法的术法时默认消耗额外灵力值为 0）。",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 87
+      }
+    },
+    {
+      "id": "styleAction.符镇乾坤.天盾真灵",
+      "kind": "styleAction",
+      "name": "天盾真灵",
+      "style": "符镇乾坤",
+      "cost": 15,
+      "effect": "当你或你的盟友即将受到【伤害】时，你可以立即消耗1点灵力值，使该次【伤害】的效果等级减少3级。",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 88
+      }
+    },
+    {
+      "id": "styleAction.符镇乾坤.千符万箓",
+      "kind": "styleAction",
+      "name": "千符万箓",
+      "style": "符镇乾坤",
+      "cost": 20,
+      "effect": "在任意时刻，你可以施展一项符箓类术法，但将其封存，创造一个物品标签。任何持有该标签的狩魂者在激活它时，立即触发该术法的效果（使用你的术法强度进行检定与结算）。",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 89
+      }
+    },
+    {
+      "id": "styleAction.符镇乾坤.雷帝招来",
+      "kind": "styleAction",
+      "name": "雷帝招来",
+      "style": "符镇乾坤",
+      "cost": 25,
+      "effect": "当你施展带有【雷电伤害】的符箓类术法时，造成的【雷电伤害】无视目标的【雷电抗性】与【伤害免疫】，并且你可以将目标改为 “场景内的所有敌对生物”，若你只选择单一目标，该次攻击检定成功时额外造成【雷电伤害 5】。",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 90
+      }
+    },
+    {
+      "id": "styleAction.大巧不工.古井无波",
+      "kind": "styleAction",
+      "name": "古井无波",
+      "style": "大巧不工",
+      "cost": 5,
+      "effect": "在任意时刻，你对自身造成【清除效果1】。",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 91
+      }
+    },
+    {
+      "id": "styleAction.大巧不工.不可逾越",
+      "kind": "styleAction",
+      "name": "不可逾越",
+      "style": "大巧不工",
+      "cost": 10,
+      "effect": "当敌对生物对你进行攻击检定且失败时，你可以立即对其造成【赋予灵识易伤2】或【赋予雷电易伤2】（由你选择）。",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 92
+      }
+    },
+    {
+      "id": "styleAction.大巧不工.诛心真言",
+      "kind": "styleAction",
+      "name": "诛心真言",
+      "style": "大巧不工",
+      "cost": 15,
+      "effect": "在任意时刻，你对一个敌对目标说出一句扎心的大实话。该目标在本轮次结束前，其进行的所有行动检定必须额外承受3d4点减值；若其选择对你进行攻击，你的基础防御对其视为增加5点。",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 93
+      }
+    },
+    {
+      "id": "styleAction.大巧不工.杀局已定",
+      "kind": "styleAction",
+      "name": "杀局已定",
+      "style": "大巧不工",
+      "cost": 20,
+      "effect": "当你进行攻击检定时，若你在本场景中已经成功施展过至少两次术法，你本次检定成功时将额外获得3个【成功等级】。",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 94
+      }
+    },
+    {
+      "id": "styleAction.大巧不工.凌绝九霄",
+      "kind": "styleAction",
+      "name": "凌绝九霄",
+      "style": "大巧不工",
+      "cost": 25,
+      "effect": "你可以强行改变当前场景的【场景标签】。在你的下次攻击检定中，目标无法选择反击，且目标每拥有1级【易伤】或任何1个负面【面具效果】，你就可以对目标造成1次【灵识伤害 1】。",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "source": {
+        "sheet": "时髦动作",
+        "row": 95
       }
     }
   ],
@@ -346,6 +1002,7 @@
       "kind": "style",
       "name": "通用",
       "expansion": null,
+      "sourceExpansion": null,
       "description": "",
       "actionIds": [
         "styleAction.通用.超灵觉醒"
@@ -359,6 +1016,7 @@
       "kind": "style",
       "name": "策定山河",
       "expansion": null,
+      "sourceExpansion": null,
       "description": "",
       "actionIds": [
         "styleAction.策定山河.修养身心",
@@ -380,6 +1038,7 @@
       "kind": "style",
       "name": "无畏守护",
       "expansion": null,
+      "sourceExpansion": null,
       "description": "",
       "actionIds": [
         "styleAction.无畏守护.加固防御",
@@ -401,6 +1060,7 @@
       "kind": "style",
       "name": "玩世不恭",
       "expansion": null,
+      "sourceExpansion": null,
       "description": "",
       "actionIds": [
         "styleAction.玩世不恭.云手摘月",
@@ -422,6 +1082,7 @@
       "kind": "style",
       "name": "快意恩仇",
       "expansion": null,
+      "sourceExpansion": null,
       "description": "",
       "actionIds": [
         "styleAction.快意恩仇.磨砺锐气",
@@ -443,6 +1104,7 @@
       "kind": "style",
       "name": "百折不挠",
       "expansion": null,
+      "sourceExpansion": null,
       "description": "",
       "actionIds": [
         "styleAction.百折不挠.呼吸回血",
@@ -450,6 +1112,204 @@
         "styleAction.百折不挠.顽强意志",
         "styleAction.百折不挠.英雄不朽",
         "styleAction.百折不挠.生死流转"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.为所欲为.edge-dweller",
+      "kind": "style",
+      "name": "为所欲为",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "description": "",
+      "actionIds": [
+        "styleAction.为所欲为.横行无忌",
+        "styleAction.为所欲为.变化莫测",
+        "styleAction.为所欲为.你行我素",
+        "styleAction.为所欲为.肆无忌惮",
+        "styleAction.为所欲为.诛灭众敌"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.万物皆虚.edge-dweller",
+      "kind": "style",
+      "name": "万物皆虚",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "description": "",
+      "actionIds": [
+        "styleAction.万物皆虚.身手了得",
+        "styleAction.万物皆虚.了无踪迹",
+        "styleAction.万物皆虚.潜龙在渊",
+        "styleAction.万物皆虚.杀戮真言",
+        "styleAction.万物皆虚.一击毙命"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.天地无羁.edge-dweller",
+      "kind": "style",
+      "name": "天地无羁",
+      "expansion": "edge-dweller",
+      "sourceExpansion": "edge-dweller",
+      "description": "",
+      "actionIds": [
+        "styleAction.天地无羁.洞悉虚妄",
+        "styleAction.天地无羁.行云流水",
+        "styleAction.天地无羁.独步逍遥",
+        "styleAction.天地无羁.不惹尘埃",
+        "styleAction.天地无羁.万法不沾"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.铁胆豪情",
+      "kind": "style",
+      "name": "铁胆豪情",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "description": "",
+      "actionIds": [
+        "styleAction.铁胆豪情.壮志凌云",
+        "styleAction.铁胆豪情.英雄本色",
+        "styleAction.铁胆豪情.气吞山河",
+        "styleAction.铁胆豪情.横冲直撞",
+        "styleAction.铁胆豪情.死战不退"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.风流倜傥",
+      "kind": "style",
+      "name": "风流倜傥",
+      "expansion": null,
+      "sourceExpansion": "xiajie",
+      "description": "",
+      "actionIds": [
+        "styleAction.风流倜傥.占领高地",
+        "styleAction.风流倜傥.琴棋书画",
+        "styleAction.风流倜傥.稳操胜券",
+        "styleAction.风流倜傥.唇枪舌剑",
+        "styleAction.风流倜傥.醉仙乱舞"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.竹节不折",
+      "kind": "style",
+      "name": "竹节不折",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "description": "",
+      "actionIds": [
+        "styleAction.竹节不折.枪走龙蛇",
+        "styleAction.竹节不折.见招拆招",
+        "styleAction.竹节不折.百招磨砺",
+        "styleAction.竹节不折.压而不弯",
+        "styleAction.竹节不折.碧影尖枪"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.惊龙破阵",
+      "kind": "style",
+      "name": "惊龙破阵",
+      "expansion": null,
+      "sourceExpansion": "liuhang-spear",
+      "description": "",
+      "actionIds": [
+        "styleAction.惊龙破阵.枪出如龙",
+        "styleAction.惊龙破阵.游龙掠影",
+        "styleAction.惊龙破阵.一身是胆",
+        "styleAction.惊龙破阵.千军辟易",
+        "styleAction.惊龙破阵.银龙贯日"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.符镇乾坤",
+      "kind": "style",
+      "name": "符镇乾坤",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "description": "",
+      "actionIds": [
+        "styleAction.符镇乾坤.敕令无常",
+        "styleAction.符镇乾坤.虚空凝符",
+        "styleAction.符镇乾坤.天盾真灵",
+        "styleAction.符镇乾坤.千符万箓",
+        "styleAction.符镇乾坤.雷帝招来"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.大巧不工",
+      "kind": "style",
+      "name": "大巧不工",
+      "expansion": null,
+      "sourceExpansion": "weichi-talisman",
+      "description": "",
+      "actionIds": [
+        "styleAction.大巧不工.古井无波",
+        "styleAction.大巧不工.不可逾越",
+        "styleAction.大巧不工.诛心真言",
+        "styleAction.大巧不工.杀局已定",
+        "styleAction.大巧不工.凌绝九霄"
       ],
       "costs": [
         5,

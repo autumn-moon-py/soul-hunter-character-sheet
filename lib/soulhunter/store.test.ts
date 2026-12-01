@@ -43,3 +43,55 @@ describe("setBond", () => {
     expect(character.experienceTags).toEqual([]);
   });
 });
+
+describe("edge karma", () => {
+  it("switches to edge bonds after enabling the expansion", () => {
+    const store = useCharacterStore.getState();
+    store.setExpansionEnabled("edge-dweller", true);
+    store.setBond("指引", "引路");
+
+    const character = useCharacterStore.getState().character;
+    expect(character.bond?.category).toBe("指引");
+    expect(character.bond?.name).toBe("引路");
+    expect(character.experienceTags).toEqual([]);
+  });
+
+  it("records starting and custom karma tags", () => {
+    const store = useCharacterStore.getState();
+    store.setExpansionEnabled("edge-dweller", true);
+    store.setBond("指引", "引路");
+    store.setStartingKarmaTag("盲从");
+    store.addEmptyKarmaTag();
+    store.renameKarmaTag(1, "越界");
+
+    const character = useCharacterStore.getState().character;
+    expect(character.karmaTags).toEqual([
+      { name: "盲从：你曾不问对错地追随某个偏向黑暗的存在，并助其行事。", starting: true },
+      { name: "越界" },
+    ]);
+  });
+
+  it("stores event karma as a numeric value", () => {
+    const store = useCharacterStore.getState();
+    store.setEventKarma(3);
+    expect(useCharacterStore.getState().character.eventKarma).toBe(3);
+
+    store.setEventKarma(-1);
+    expect(useCharacterStore.getState().character.eventKarma).toBe(0);
+  });
+
+  it("clears edge data when the expansion is disabled", () => {
+    const store = useCharacterStore.getState();
+    store.setExpansionEnabled("edge-dweller", true);
+    store.setBond("性格", "唯我");
+    store.addEmptyKarmaTag();
+    store.renameKarmaTag(0, "狂傲：你极度自信。");
+    store.setEventKarma(2);
+    store.setExpansionEnabled("edge-dweller", false);
+
+    const character = useCharacterStore.getState().character;
+    expect(character.bond).toBeUndefined();
+    expect(character.karmaTags).toEqual([]);
+    expect(character.eventKarma).toBe(0);
+  });
+});

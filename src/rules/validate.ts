@@ -2,6 +2,7 @@ import {
   BASE_MARTIAL_ID,
   BASE_SPELL_ID,
   CHOICE_BASE_SPELL_IDS,
+  EDGE_EXPANSION_ID,
   catalog as defaultCatalog,
 } from "../content";
 import type {
@@ -469,9 +470,14 @@ export function validate(
   }
 
   // ===== 羁绊 =====
+  const edgeEnabled = character.expansions.includes(EDGE_EXPANSION_ID);
   const selectedBond = character.bond;
   if (!selectedBond || !selectedBond.category) {
-    add("warning", "bond-missing", "还没有选择狩魂者羁绊");
+    add(
+      "warning",
+      "bond-missing",
+      `还没有选择${edgeEnabled ? "边缘人" : "狩魂者"}羁绊`,
+    );
   } else if (!selectedBond.name) {
     add(
       "warning",
@@ -480,7 +486,8 @@ export function validate(
       "bond",
     );
   } else {
-    const bond = catalog.bonds.find(
+    const bondPool = edgeEnabled ? catalog.edgeBonds : catalog.bonds;
+    const bond = bondPool.find(
       (candidate) =>
         candidate.category === selectedBond.category &&
         candidate.name === selectedBond.name,
@@ -492,6 +499,23 @@ export function validate(
         `羁绊「${selectedBond.category}/${selectedBond.name}」不在范例表中，视为自创羁绊`,
         "bond",
       );
+    }
+  }
+
+  // ===== 边缘人业力 =====
+  if (edgeEnabled) {
+    const karmaTags = character.karmaTags ?? [];
+    for (const tag of karmaTags) {
+      if (!tag.name.trim()) {
+        add("warning", "karma-tag-empty", "存在空的业力标签", "karmaTags");
+      }
+    }
+    const named = karmaTags.map((tag) => tag.name.trim()).filter(Boolean);
+    if (new Set(named).size !== named.length) {
+      add("warning", "karma-tag-duplicate", "业力标签有重复", "karmaTags");
+    }
+    if ((character.eventKarma ?? 0) < 0) {
+      add("error", "event-karma-invalid", "事件业力不能为负数", "eventKarma");
     }
   }
 

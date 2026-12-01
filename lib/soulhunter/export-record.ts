@@ -1,3 +1,4 @@
+import { EDGE_EXPANSION_ID } from "@/src/content";
 import { SKILLS } from "@/src/rules/constants";
 import { derive } from "@/src/rules/derive";
 import type { SoulHunterCharacter } from "@/src/types";
@@ -14,6 +15,9 @@ function displayName(character: SoulHunterCharacter): string {
 /** 按空白卡的骰娘录卡模板生成 .st 指令；姓名后仅有一个 -，其余字段连写 */
 export function buildDiceBotCommand(character: SoulHunterCharacter): string {
   const derived = derive(character);
+  const karmaFields = character.expansions.includes(EDGE_EXPANSION_ID)
+    ? [`事件业力${character.eventKarma ?? 0}`]
+    : [];
   const fields = [
     `hp${character.resources.hpCurrent ?? derived.hpMax}`,
     `hpmax${derived.hpMax}`,
@@ -27,6 +31,7 @@ export function buildDiceBotCommand(character: SoulHunterCharacter): string {
     `智慧${character.attributes.mind}`,
     `心魂${character.attributes.soul}`,
     ...SKILLS.map((skill) => `${skill.name}${derived.skills[skill.id]}`),
+    ...karmaFields,
   ];
   return `.st ${displayName(character)}-${fields.join("")}`;
 }
@@ -34,6 +39,9 @@ export function buildDiceBotCommand(character: SoulHunterCharacter): string {
 /** 按空白卡的回声岛录卡模板生成 .st 指令 */
 export function buildEchoIslandCommand(character: SoulHunterCharacter): string {
   const derived = derive(character);
+  const karmaFields = character.expansions.includes(EDGE_EXPANSION_ID)
+    ? [`事件业力${character.eventKarma ?? 0}`]
+    : [];
   return [
     ".st ",
     `hp${character.resources.hpCurrent ?? derived.hpMax}`,
@@ -48,6 +56,7 @@ export function buildEchoIslandCommand(character: SoulHunterCharacter): string {
     `心魂${character.attributes.soul}`,
     `灵能力强度${derived.strengths.soul}`,
     ...SKILLS.map((skill) => `${skill.name}${derived.skills[skill.id]}`),
+    ...karmaFields,
   ].join("");
 }
 

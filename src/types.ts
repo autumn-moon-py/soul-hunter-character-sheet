@@ -76,6 +76,13 @@ export interface SoulHunterResources {
   [key: string]: number | undefined;
 }
 
+export interface SoulHunterKarmaTag {
+  /** 形如「标签：标签内容」的整段文本 */
+  name: string;
+  /** 是否为羁绊对应的初始业力标签；仅用于避免重复选择，不在界面显示 */
+  starting?: boolean;
+}
+
 export interface SoulHunterCharacter {
   schemaVersion: 1;
   id: string;
@@ -92,7 +99,10 @@ export interface SoulHunterCharacter {
   selections: SoulHunterSelections;
   soulWeapon?: SoulHunterSoulWeapon;
   experienceTags: string[];
-  /** 狩魂者口袋：自由记录的携带物 */
+  /** 边缘人：业力标签，内容为「标签：标签内容」 */
+  karmaTags?: SoulHunterKarmaTag[];
+  /** 边缘人：本次狩魂事件累计的事件业力，事件结束后清零 */
+  eventKarma?: number;  /** 狩魂者口袋：自由记录的携带物 */
   pockets?: string;
   resources: SoulHunterResources;
   expansions: string[];
@@ -148,6 +158,8 @@ export interface ContentCardBase {
   kind: string;
   name: string;
   expansion?: string | null;
+  /** 内容来源拓展，仅用于界面标注；默认可用的拓展不参与启用过滤 */
+  sourceExpansion?: string | null;
 }
 
 export interface MartialCard extends ContentCardBase {
@@ -202,6 +214,7 @@ export interface StyleDefinition {
   kind: "style";
   name: string;
   expansion?: string | null;
+  sourceExpansion?: string | null;
   description?: string;
   actionIds: string[];
   costs: number[];
@@ -216,6 +229,16 @@ export interface BondDefinition {
   description: string;
   /** 规则书 2.6 给出的羁绊示例经历标签 */
   experienceTag?: string;
+  expansion?: string | null;
+  sourceExpansion?: string | null;
+}
+
+export interface KarmaTagDefinition {
+  id: string;
+  kind: "karmaTag";
+  name: string;
+  category: string;
+  description: string;
   expansion?: string | null;
 }
 
@@ -237,6 +260,8 @@ export interface ContentCatalog {
   styleActions: StyleActionCard[];
   styles: StyleDefinition[];
   bonds: BondDefinition[];
+  edgeBonds: BondDefinition[];
+  karmaTags: KarmaTagDefinition[];
   expansions: Array<{ id: string; name: string }>;
   byId: Map<string, AnyContentCard>;
 }

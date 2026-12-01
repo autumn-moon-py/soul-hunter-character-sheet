@@ -53,7 +53,7 @@ describe("validate", () => {
 
   it("rejects cards that are not in the core content catalog", () => {
     const character = clone();
-    character.selections.martialArtIds.push("martial.枪诀壹·破阵枪");
+    character.selections.martialArtIds.push("martial.不存在的武技");
     expect(codes(character)).toContain("unknown-card");
   });
 

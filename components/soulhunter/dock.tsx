@@ -1,8 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Dices, Download, FolderOpen, ShieldCheck } from "lucide-react";
+import { Dices, Download, FolderOpen, Puzzle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { catalog } from "@/src/content";
 import { exportCharacterHtml } from "@/lib/soulhunter/export-html";
 import { useCharacterStore } from "@/lib/soulhunter/store";
 import { cn } from "@/lib/utils";
@@ -26,6 +34,7 @@ export function Dock({
   onPageChange: (page: PageKey) => void;
 }) {
   const character = useCharacterStore((state) => state.character);
+  const setExpansionEnabled = useCharacterStore((state) => state.setExpansionEnabled);
   const [checkOpen, setCheckOpen] = useState(false);
   const [saveOpen, setSaveOpen] = useState(false);
   const [recordOpen, setRecordOpen] = useState(false);
@@ -78,6 +87,33 @@ export function Dock({
             <FolderOpen className="h-3.5 w-3.5" />
             存档
           </button>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="flex shrink-0 items-center gap-1.5 rounded-md border border-[#e4e4e7] px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100"
+              >
+                <Puzzle className="h-3.5 w-3.5" />
+                扩展
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="center" className="w-52">
+              <DropdownMenuLabel>启用的扩展</DropdownMenuLabel>
+              {catalog.expansions.map((expansion) => (
+                <DropdownMenuCheckboxItem
+                  key={expansion.id}
+                  checked={character.expansions.includes(expansion.id)}
+                  onCheckedChange={(checked) =>
+                    setExpansionEnabled(expansion.id, checked === true)
+                  }
+                  onSelect={(event) => event.preventDefault()}
+                >
+                  {expansion.name}
+                </DropdownMenuCheckboxItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           <Button
             type="button"

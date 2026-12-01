@@ -16,24 +16,28 @@ from typing import Any
 import openpyxl
 
 ROOT = Path(os.environ.get("SOUL_HUNTER_ROOT", "/Volumes/跑团/规则/狩魂者"))
-XLSX = ROOT / "狩魂者卡" / "狩魂者空白卡正式版V2.0.1.xlsx"
+def find_workbook() -> Path:
+    """空白卡文件名会随整理变动，在常见目录里取第一个 xlsx"""
+    for base in (ROOT / "杂项", ROOT / "狩魂者卡"):
+        if base.is_dir():
+            candidates = sorted(base.glob("*.xlsx"))
+            if candidates:
+                return candidates[0]
+    raise FileNotFoundError("没有找到狩魂者空白卡 xlsx")
+
+
+XLSX = find_workbook()
 RULES = ROOT / "规则书"
+EDGE_GUIDE = RULES / "7 拓展" / "边缘人指南.md"
+EDGE_DIR = RULES / "7 拓展" / "边缘人扮演指南"
 OUT = Path(__file__).resolve().parent.parent / "content"
 
-# P1 只接入核心规则书；扩展内容保留在源表中，暂不进入产品。
-CORE_ONLY = True
+# 只有边缘人需要玩家勾选启用；侠界、刘航枪术、韦迟符咒直接并入核心内容。
+EDGE_EXPANSION = "edge-dweller"
 
 EXPANSIONS = [
-    {"id": "edge-dweller", "name": "边缘人扮演指南"},
-    {"id": "xiajie", "name": "侠界之旅联动"},
-    {"id": "liuhang-spear", "name": "刘航的枪术大全"},
-    {"id": "weichi-talisman", "name": "韦迟的符咒手册"},
-    {"id": "disorder", "name": "失序症联动"},
-    {"id": "midnight-bio", "name": "子夜生物改造"},
-    {"id": "scare-box", "name": "惊吓盒子"},
+    {"id": EDGE_EXPANSION, "name": "边缘人扮演指南"},
 ]
-
-ACTIVE_EXPANSIONS = [] if CORE_ONLY else EXPANSIONS
 
 RULES_META = {
     "rulesVersion": "1.0.1",
@@ -93,7 +97,7 @@ RULES_META = {
         "specialties": 2,
         "ultimates": 2,
     },
-    "expansions": ACTIVE_EXPANSIONS,
+    "expansions": EXPANSIONS,
 }
 
 
@@ -126,21 +130,19 @@ def section_for(row: int, ranges: list[tuple[int, int, str | None]]) -> str | No
 
 def parse_martial(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
     ws = wb["武技"]
-    ranges = [(4, 60, None), (62, 76, "liuhang-spear")]
+    source_sections = [(62, 76, "liuhang-spear")]
     items: list[dict[str, Any]] = []
     for row in range(4, ws.max_row + 1):
         name = clean(ws[f"B{row}"].value)
         if not name or name.startswith("官方拓展"):
-            continue
-        expansion = section_for(row, ranges)
-        if CORE_ONLY and expansion:
             continue
         items.append(
             {
                 "id": f"martial.{name}",
                 "kind": "martial",
                 "name": name,
-                "expansion": expansion,
+                "expansion": None,
+                "sourceExpansion": section_for(row, source_sections),
                 "category": None,
                 "cost": clean(ws[f"C{row}"].value),
                 "target": clean(ws[f"D{row}"].value),
@@ -156,21 +158,20 @@ def parse_martial(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
 
 def parse_spells(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
     ws = wb["术法"]
-    ranges = [(4, 133, None), (135, 150, "weichi-talisman"), (153, 166, "disorder")]
+    source_sections = [(135, 150, "weichi-talisman")]
     items: list[dict[str, Any]] = []
-    for row in range(4, ws.max_row + 1):
+    # 152 行起是已移除的《失序症》联动，不再抽取
+    for row in range(4, min(ws.max_row + 1, 152)):
         name = clean(ws[f"B{row}"].value)
         if not name or name.startswith("官方拓展"):
-            continue
-        expansion = section_for(row, ranges)
-        if CORE_ONLY and expansion:
             continue
         items.append(
             {
                 "id": f"spell.{name}",
                 "kind": "spell",
                 "name": name,
-                "expansion": expansion,
+                "expansion": None,
+                "sourceExpansion": section_for(row, source_sections),
                 "category": clean(ws[f"E{row}"].value),
                 "type": clean(ws[f"G{row}"].value),
                 "cost": clean(ws[f"C{row}"].value),
@@ -197,28 +198,6 @@ def parse_imprints(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
                 "kind": "imprint",
                 "name": name,
                 "expansion": None,
-                "description": clean(ws[f"E{row}"].value),
-                "source": {"sheet": "灵能印记", "row": row},
-            }
-        )
-    return items
-
-
-def parse_liberation_tags(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
-    if CORE_ONLY:
-        return []
-    ws = wb["灵能印记"]
-    items: list[dict[str, Any]] = []
-    for row in range(39, 57):
-        name = clean(ws[f"B{row}"].value)
-        if not name:
-            continue
-        items.append(
-            {
-                "id": f"liberationTag.{name}",
-                "kind": "liberationTag",
-                "name": name,
-                "expansion": "midnight-bio",
                 "description": clean(ws[f"E{row}"].value),
                 "source": {"sheet": "灵能印记", "row": row},
             }
@@ -283,12 +262,14 @@ def parse_ultimates(wb: openpyxl.Workbook) -> list[dict[str, Any]]:
 
 STYLE_SECTIONS = [
     (4, 30, None),
-    (40, 57, "edge-dweller"),
+    (40, 57, EDGE_EXPANSION),
+]
+
+STYLE_SOURCE_SECTIONS = [
+    (40, 57, EDGE_EXPANSION),
     (58, 70, "xiajie"),
     (71, 83, "liuhang-spear"),
     (84, 96, "weichi-talisman"),
-    (97, 111, "disorder"),
-    (112, 123, "midnight-bio"),
 ]
 
 COST_RE = re.compile(r"^(\d+)\s*(?:点)?\s*时髦值")
@@ -307,7 +288,8 @@ def parse_styles(wb: openpyxl.Workbook) -> tuple[list[dict[str, Any]], list[dict
     actions: list[dict[str, Any]] = []
     styles: list[dict[str, Any]] = []
     current_style = ""
-    for row in range(4, 124):
+    # 97 行起是已移除的《失序症》联动与《子夜生物改造》，不再抽取
+    for row in range(4, min(ws.max_row + 1, 97)):
         b = clean(ws[f"B{row}"].value)
         c = clean(ws[f"C{row}"].value)
         d = clean(ws[f"D{row}"].value)
@@ -321,8 +303,7 @@ def parse_styles(wb: openpyxl.Workbook) -> tuple[list[dict[str, Any]], list[dict
             current_style = b
 
         expansion = section_for(row, STYLE_SECTIONS)
-        if CORE_ONLY and expansion:
-            continue
+        source_expansion = section_for(row, STYLE_SOURCE_SECTIONS)
         if not c and not d:
             continue
 
@@ -338,6 +319,7 @@ def parse_styles(wb: openpyxl.Workbook) -> tuple[list[dict[str, Any]], list[dict
                     "cost": int(cost_match.group(1)),
                     "effect": effect,
                     "expansion": expansion,
+                    "sourceExpansion": source_expansion,
                     "source": {"sheet": "时髦动作", "row": row},
                 }
             )
@@ -350,6 +332,7 @@ def parse_styles(wb: openpyxl.Workbook) -> tuple[list[dict[str, Any]], list[dict
                     "kind": "style",
                     "name": current_style,
                     "expansion": expansion,
+                    "sourceExpansion": source_expansion,
                     "description": c,
                     "source": {"sheet": "时髦动作", "row": row},
                 }
@@ -357,19 +340,20 @@ def parse_styles(wb: openpyxl.Workbook) -> tuple[list[dict[str, Any]], list[dict
 
     # 以动作为准推导风格包；描述作为补充。
     descriptions = {s["name"]: s["description"] for s in styles}
-    grouped: dict[tuple[str, str | None], list[dict[str, Any]]] = {}
+    grouped: dict[tuple[str, str | None, str | None], list[dict[str, Any]]] = {}
     for action in actions:
-        key = (action["style"], action["expansion"])
+        key = (action["style"], action["expansion"], action["sourceExpansion"])
         grouped.setdefault(key, []).append(action)
 
     derived: list[dict[str, Any]] = []
-    for (style_name, expansion), group in grouped.items():
+    for (style_name, expansion, source_expansion), group in grouped.items():
         derived.append(
             {
                 "id": f"style.{style_name}" + (f".{expansion}" if expansion else ""),
                 "kind": "style",
                 "name": style_name,
                 "expansion": expansion,
+                "sourceExpansion": source_expansion,
                 "description": descriptions.get(style_name, ""),
                 "actionIds": [a["id"] for a in group],
                 "costs": sorted({a["cost"] for a in group}),
@@ -380,7 +364,7 @@ def parse_styles(wb: openpyxl.Workbook) -> tuple[list[dict[str, Any]], list[dict
 
 def parse_bond_tags() -> dict[str, str]:
     """2.6 的羁绊—经历标签示例表，用于建卡时自动带入标签"""
-    path = RULES / "02 第二章 成为狩魂者" / "2.6 提升你的狩魂者.md"
+    path = RULES / "2 第二章 成为狩魂者" / "2.6 提升你的狩魂者.md"
     text = path.read_text(encoding="utf-8")
     tags: dict[str, str] = {}
     in_table = False
@@ -403,7 +387,7 @@ def parse_bond_tags() -> dict[str, str]:
 
 
 def parse_bonds() -> list[dict[str, Any]]:
-    path = RULES / "02 第二章 成为狩魂者" / "2.2 创建狩魂者羁绊.md"
+    path = RULES / "2 第二章 成为狩魂者" / "2.2 创建狩魂者羁绊.md"
     text = path.read_text(encoding="utf-8")
     bonus_tags = parse_bond_tags()
     items: list[dict[str, Any]] = []
@@ -426,8 +410,80 @@ def parse_bonds() -> list[dict[str, Any]]:
                 "roll": int(roll),
                 "name": name,
                 "description": description.strip(),
-                "experienceTag": bonus_tags.get(name, ""),
                 "expansion": None,
+                "experienceTag": bonus_tags.get(name, ""),
+            }
+        )
+    return items
+
+
+EDGE_CATEGORIES = ("指引", "命运", "性格", "转变")
+
+
+def edge_source(legacy_name: str) -> Path:
+    """边缘人内容已合并为单文件，保留旧目录作为回退"""
+    if EDGE_GUIDE.exists():
+        return EDGE_GUIDE
+    return EDGE_DIR / legacy_name
+
+
+def parse_edge_bonds() -> list[dict[str, Any]]:
+    path = edge_source("1.1 边缘人羁绊.md")
+    text = path.read_text(encoding="utf-8")
+    items: list[dict[str, Any]] = []
+    current = ""
+    for line in text.splitlines():
+        if line.startswith("## "):
+            current = line[3:].strip()
+            continue
+        if current not in EDGE_CATEGORIES:
+            continue
+        match = re.match(r"^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|$", line)
+        if not match:
+            continue
+        roll, name, description = match.groups()
+        items.append(
+            {
+                "id": f"edgeBond.{current}.{name}",
+                "kind": "bond",
+                "category": current,
+                "roll": int(roll),
+                "name": name,
+                "description": description.strip(),
+                "expansion": EDGE_EXPANSION,
+            }
+        )
+    return items
+
+
+def parse_karma_tags() -> list[dict[str, Any]]:
+    path = edge_source("3.1 业力标签.md")
+    text = path.read_text(encoding="utf-8")
+    items: list[dict[str, Any]] = []
+    current = ""
+    for line in text.splitlines():
+        if line.startswith("## "):
+            current = ""
+            continue
+        if line.startswith("### "):
+            current = line[4:].strip()
+            continue
+        if current not in EDGE_CATEGORIES:
+            continue
+        match = re.match(r"^-\s*\*\*(.+?)\*\*[：:]\s*(.+)$", line)
+        if not match:
+            match = re.match(r"^([^：:\s]{1,4})[：:]\s*(.+)$", line)
+        if not match:
+            continue
+        name, description = match.groups()
+        items.append(
+            {
+                "id": f"karma.{current}.{name}",
+                "kind": "karmaTag",
+                "category": current,
+                "name": name,
+                "description": description.strip(),
+                "expansion": EDGE_EXPANSION,
             }
         )
     return items
@@ -439,21 +495,22 @@ def main() -> None:
     martial = parse_martial(wb)
     spells = parse_spells(wb)
     imprints = parse_imprints(wb)
-    liberation_tags = parse_liberation_tags(wb)
     specialties = parse_specialties(wb)
     ultimates = parse_ultimates(wb)
     actions, styles = parse_styles(wb)
     bonds = parse_bonds()
+    edge_bonds = parse_edge_bonds()
+    karma_tags = parse_karma_tags()
 
     write_json("martial-arts.json", {"kind": "martial", "items": martial})
     write_json("spells.json", {"kind": "spell", "items": spells})
     write_json("imprints.json", {"kind": "imprint", "items": imprints})
-    write_json("liberation-tags.json", {"kind": "liberationTag", "items": liberation_tags})
     write_json("specialties.json", {"kind": "specialty", "items": specialties})
     write_json("ultimates.json", {"kind": "ultimate", "items": ultimates})
     write_json("style-actions.json", {"kind": "styleAction", "items": actions, "styles": styles})
     write_json("bonds.json", {"kind": "bond", "items": bonds})
-    write_json("expansions.json", {"items": ACTIVE_EXPANSIONS})
+    write_json("edge.json", {"bonds": edge_bonds, "karmaTags": karma_tags})
+    write_json("expansions.json", {"items": EXPANSIONS})
     write_json("rules-meta.json", RULES_META)
 
     print("\ncounts:")
@@ -461,12 +518,13 @@ def main() -> None:
         ("martial", martial),
         ("spell", spells),
         ("imprint", imprints),
-        ("liberationTag", liberation_tags),
         ("specialty", specialties),
         ("ultimate", ultimates),
         ("styleAction", actions),
         ("style", styles),
         ("bond", bonds),
+        ("edgeBond", edge_bonds),
+        ("karmaTag", karma_tags),
     ):
         print(f"  {label}: {len(items)}")
 

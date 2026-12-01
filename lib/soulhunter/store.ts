@@ -5,10 +5,12 @@ import {
   BASE_MARTIAL_ID,
   BASE_SPELL_ID,
   CHOICE_BASE_SPELL_IDS,
+  EDGE_EXPANSION_ID,
   catalog,
 } from "@/src/content";
 import { createInitialCharacter } from "@/src/rules/create-character";
 import { derive } from "@/src/rules/derive";
+import { expandKarmaTagNames } from "@/src/rules/karma";
 import { requiredStyleActionIds } from "@/src/rules/quotas";
 import type {
   AttributeId,
@@ -34,6 +36,12 @@ interface CharacterStore {
   setSkillAllocation: (skill: SkillId, value: number) => void;
   setAbilityField: (field: keyof SoulHunterAbility, value: string) => void;
   setStyle: (styleId: string) => void;
+  setExpansionEnabled: (expansionId: string, enabled: boolean) => void;
+  setStartingKarmaTag: (name: string) => void;
+  addEmptyKarmaTag: () => void;
+  renameKarmaTag: (index: number, name: string) => void;
+  removeKarmaTag: (index: number) => void;
+  setEventKarma: (value: number) => void;
   setCombinedStyle: (input: {
     name: string;
     styleIds: string[];
@@ -80,7 +88,13 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
   hydrated: false,
 
   setHydrated: (value) => set({ hydrated: value }),
-  setCharacter: (character) => set({ character }),
+  setCharacter: (character) =>
+    set({
+      character: {
+        ...character,
+        karmaTags: expandKarmaTagNames(character.karmaTags ?? [], catalog.karmaTags),
+      },
+    }),
 
   update: (mutator) =>
     set((state) => {
@@ -97,6 +111,7 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
 
   setBond: (category, name) =>
     get().update((draft) => {
+      const edgeEnabled = draft.expansions.includes(EDGE_EXPANSION_ID);
       const previousTag = draft.bond?.experienceTag;
       const clearPreviousTag = () => {
         if (previousTag) {
@@ -112,7 +127,7 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
       }
 
       const bond = name
-        ? catalog.bonds.find(
+        ? (edgeEnabled ? catalog.edgeBonds : catalog.bonds).find(
             (candidate) => candidate.category === category && candidate.name === name,
           )
         : undefined;
@@ -180,6 +195,95 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
             )
           : [],
       };
+    }),
+
+  setExpansionEnabled: (expansionId, enabled) =>
+    get().update((draft) => {
+      draft.expansions = enabled
+        ? Array.from(new Set([...draft.expansions, expansionId]))
+        : draft.expansions.filter((id) => id !== expansionId);
+
+      // 边缘人切换羁绊体系，同时清理业力数据，避免两套字段混用
+      if (expansionId === EDGE_EXPANSION_ID) {
+        const previousTag = draft.bond?.experienceTag;
+        if (previousTag) {
+          draft.experienceTags = draft.experienceTags.filter((tag) => tag !== previousTag);
+        }
+        draft.bond = undefined;
+        draft.karmaTags = [];
+        draft.eventKarma = 0;
+      }
+      if (enabled) return;
+
+      // 关闭拓展时清掉它下面的已选内容，避免留下无法解释的存档
+      const isExpansionCard = (cardId: string) =>
+        catalog.byId.get(cardId)?.expansion === expansionId;
+      draft.selections.martialArtIds = draft.selections.martialArtIds.filter(
+        (id) => !isExpansionCard(id),
+      );
+      draft.selections.spellIds = draft.selections.spellIds.filter((id) => !isExpansionCard(id));
+      draft.selections.specialtyIds = draft.selections.specialtyIds.filter(
+        (id) => !isExpansionCard(id),
+      );
+      draft.selections.imprintIds = draft.selections.imprintIds.filter(
+        (id) => !isExpansionCard(id),
+      );
+      draft.style.actionIds = draft.style.actionIds.filter((id) => !isExpansionCard(id));
+
+      if (draft.style.mode === "combined") {
+        draft.style.styleIds = (draft.style.styleIds ?? []).filter((styleId) => {
+          const style = catalog.styles.find((item) => item.id === styleId);
+          return style?.expansion !== expansionId;
+        });
+        return;
+      }
+      const preset = draft.style.styleId
+        ? catalog.styles.find((item) => item.id === draft.style.styleId)
+        : undefined;
+      if (preset?.expansion === expansionId) {
+        draft.style = { mode: "preset", styleId: "", actionIds: [] };
+      }
+    }),
+
+  setStartingKarmaTag: (name) =>
+    get().update((draft) => {
+      if (!draft.expansions.includes(EDGE_EXPANSION_ID)) return;
+      const category = draft.bond?.category;
+      if (!category) return;
+      const definition = catalog.karmaTags.find(
+        (tag) => tag.category === category && tag.name === name,
+      );
+      if (!definition) return;
+      const others = (draft.karmaTags ?? []).filter((tag) => !tag.starting);
+      draft.karmaTags = [
+        { name: `${definition.name}：${definition.description}`, starting: true },
+        ...others,
+      ];
+    }),
+
+  addEmptyKarmaTag: () =>
+    get().update((draft) => {
+      if (!draft.expansions.includes(EDGE_EXPANSION_ID)) return;
+      draft.karmaTags = [...(draft.karmaTags ?? []), { name: "" }];
+    }),
+
+  renameKarmaTag: (index, name) =>
+    get().update((draft) => {
+      const tag = draft.karmaTags?.[index];
+      if (!tag) return;
+      tag.name = name;
+    }),
+
+  removeKarmaTag: (index) =>
+    get().update((draft) => {
+      const tags = draft.karmaTags ?? [];
+      if (!tags[index]) return;
+      draft.karmaTags = tags.filter((_, itemIndex) => itemIndex !== index);
+    }),
+
+  setEventKarma: (value) =>
+    get().update((draft) => {
+      draft.eventKarma = Math.max(0, Math.round(value));
     }),
 
   setCombinedStyle: ({ name, styleIds, actionIds }) =>

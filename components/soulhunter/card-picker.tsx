@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BASE_MARTIAL_ID, catalog } from "@/src/content";
+import { BASE_MARTIAL_ID, EXPANSION_NAMES, catalog } from "@/src/content";
 import { derive } from "@/src/rules/derive";
 import { isSecretAllowed } from "@/src/rules/grades";
 import type { AnyContentCard, SoulHunterCharacter } from "@/src/types";
@@ -133,6 +133,8 @@ const CardRow = memo(function CardRow({
       : card.kind === "specialty" || card.kind === "imprint"
         ? card.description
         : "";
+  const expansionId = card.sourceExpansion ?? card.expansion;
+  const expansionName = expansionId ? (EXPANSION_NAMES[expansionId] ?? expansionId) : null;
 
   return (
     <div
@@ -148,9 +150,7 @@ const CardRow = memo(function CardRow({
             <span className="text-sm font-medium">{card.name}</span>
             {base ? <MetaBadge tone="accent">天生</MetaBadge> : null}
             {"secret" in card && card.secret ? <MetaBadge tone="outline">秘传</MetaBadge> : null}
-            {card.expansion ? (
-              <MetaBadge>{catalog.expansions.find((item) => item.id === card.expansion)?.name ?? card.expansion}</MetaBadge>
-            ) : null}
+            {expansionName ? <MetaBadge>{expansionName}</MetaBadge> : null}
             {card.kind === "spell" ? <MetaBadge>{card.category}</MetaBadge> : null}
             {card.kind === "spell" ? <MetaBadge>{card.type}</MetaBadge> : null}
           </div>
@@ -217,6 +217,18 @@ export function CardPicker({
   const showTypeFilters = kind === "spell" || kind === "martial";
   const [isTwoColumn, setIsTwoColumn] = useState(true);
 
+  // 每次打开都从干净筛选开始，避免上次的搜索词或筛选让列表看起来只剩几张
+  useEffect(() => {
+    if (!open) return;
+    setQuery("");
+    setOnlyAvailable(false);
+    setHideSelected(false);
+    setTypeFilter("all");
+    setSpellTypeFilter("all");
+    setSecretFilter("all");
+    setCostFilter("all");
+  }, [open]);
+
   useEffect(() => {
     const media = window.matchMedia("(min-width: 640px)");
     const update = () => setIsTwoColumn(media.matches);
@@ -265,23 +277,16 @@ export function CardPicker({
       }
       const selected = isCardSelected(character, kind, card.id);
       if (hideSelected && selected) return false;
-      if (replaceId) return !selected && canReplaceCard(character, card, selected);
+      if (replaceId) {
+        if (selected) return false;
+        // 替换时默认列出未选卡；不满足秘传门槛的保留在列表里并标为不可选
+        return onlyAvailable ? canReplaceCard(character, card, selected) : true;
+      }
       return onlyAvailable
         ? canAddCard(character, kind, card, quota, selected) || selected
         : true;
     });
   }, [allCards, character, hideSelected, kind, onlyAvailable, query, quota, replaceId, showTypeFilters, secretFilter, spellTypeFilter, typeFilter, costFilter]);
-
-  // 两列时按奇偶交替分配，保持左右阅读顺序，同时每列内部间距一致
-  const columns = useMemo(() => {
-    const left: AnyContentCard[] = [];
-    const right: AnyContentCard[] = [];
-    filtered.forEach((card, index) => {
-      if (index % 2 === 0) left.push(card);
-      else right.push(card);
-    });
-    return { left, right };
-  }, [filtered]);
 
   const handleToggle = useCallback(
     (cardId: string) => {
@@ -433,9 +438,12 @@ export function CardPicker({
             {filtered.length === 0 ? (
               <EmptyHint>没有匹配的内容。</EmptyHint>
             ) : isTwoColumn ? (
-              <div className="grid grid-cols-2 items-start gap-3">
-                <div className="flex flex-col gap-3">{columns.left.map(renderCard)}</div>
-                <div className="flex flex-col gap-3">{columns.right.map(renderCard)}</div>
+              <div className="columns-2 gap-3 [column-fill:balance]">
+                {filtered.map((card) => (
+                  <div key={card.id} className="mb-3 break-inside-avoid">
+                    {renderCard(card)}
+                  </div>
+                ))}
               </div>
             ) : (
               <div className="flex flex-col gap-3">{filtered.map(renderCard)}</div>

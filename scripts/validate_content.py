@@ -31,7 +31,7 @@ def markdown_headings(path: Path, prefix: str) -> list[str]:
 
 
 def markdown_imprints() -> list[str]:
-    path = RULES / "04 第四章 狩魂手册" / "4.6 灵魂武器.md"
+    path = RULES / "4 第四章 狩魂手册" / "4.6 灵魂武器.md"
     text = path.read_text(encoding="utf-8")
     start = text.find("### 灵能印记列表")
     if start == -1:
@@ -121,22 +121,22 @@ def main() -> None:
     compare(
         "martial",
         [c["name"] for c in martial],
-        markdown_headings(RULES / "04 第四章 狩魂手册" / "4.2 武技.md", "###"),
+        markdown_headings(RULES / "4 第四章 狩魂手册" / "4.2 武技.md", "###"),
     )
     compare(
         "spell",
         [c["name"] for c in spells],
-        markdown_headings(RULES / "04 第四章 狩魂手册" / "4.3 术法.md", "###"),
+        markdown_headings(RULES / "4 第四章 狩魂手册" / "4.3 术法.md", "###"),
     )
     compare(
         "specialty",
         [c["name"] for c in specialties],
-        markdown_headings(RULES / "04 第四章 狩魂手册" / "4.7 狩魂专长.md", "##"),
+        markdown_headings(RULES / "4 第四章 狩魂手册" / "4.7 狩魂专长.md", "##"),
     )
 
     ultimate_md = [
-        re.sub(r"（.*", "", name).strip()
-        for name in markdown_headings(RULES / "04 第四章 狩魂手册" / "4.8 狩魂绝技.md", "###")
+        re.sub(r"[（(].*", "", name).strip()
+        for name in markdown_headings(RULES / "4 第四章 狩魂手册" / "4.8 狩魂绝技.md", "###")
         if "示例" not in name and "描述领域" not in name
     ]
     compare("ultimate", [c["name"] for c in ultimates], ultimate_md)

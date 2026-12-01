@@ -1,5 +1,7 @@
+import { catalog } from "@/src/content";
 import { createInitialCharacter } from "@/src/rules/create-character";
 import { SKILLS } from "@/src/rules/constants";
+import { expandKarmaTagNames } from "@/src/rules/karma";
 import type {
   AttributeId,
   AttributeValues,
@@ -7,6 +9,7 @@ import type {
   SoulHunterAbility,
   SoulHunterCharacter,
   SoulHunterIdentity,
+  SoulHunterKarmaTag,
   SoulHunterResources,
   SoulHunterSelections,
   SoulHunterSoulWeapon,
@@ -53,6 +56,16 @@ function stringArrayOr(value: unknown, fallback: string[]): string[] {
 
 function finiteNumber(value: unknown): number | undefined {
   return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+}
+
+function karmaTagsFrom(value: unknown): SoulHunterKarmaTag[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!isRecord(item)) return [];
+    const name = optionalString(item.name)?.trim();
+    if (!name) return [];
+    return [item.starting === true ? { name, starting: true } : { name }];
+  });
 }
 
 /** 从导出的 HTML 中取出内嵌角色数据；找不到或 JSON 损坏时返回 null */
@@ -181,6 +194,8 @@ export function normalizeImportedCharacter(raw: unknown): SoulHunterCharacter | 
     selections,
     soulWeapon,
     experienceTags: stringArrayOr(raw.experienceTags, base.experienceTags),
+    karmaTags: expandKarmaTagNames(karmaTagsFrom(raw.karmaTags), catalog.karmaTags),
+    eventKarma: Math.max(0, Math.round(finiteNumber(raw.eventKarma) ?? base.eventKarma ?? 0)),
     pockets: optionalString(raw.pockets),
     resources: {
       ...base.resources,

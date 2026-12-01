@@ -1,30 +1,45 @@
 {
-  "generatedAt": "2026-11-18T06:21:58.184092+00:00",
+  "generatedAt": "2026-12-01T03:56:16.934098+00:00",
   "summary": {
     "errors": 0,
     "warnings": 0,
-    "infos": 52
+    "infos": 83
   },
   "counts": {
-    "martial": 56,
-    "spell": 129,
+    "martial": 71,
+    "spell": 145,
     "imprint": 26,
     "specialty": 29,
     "ultimate": 10,
-    "styleAction": 26
+    "styleAction": 71
   },
   "coverage": {
     "martial": {
-      "xlsx": 56,
+      "xlsx": 71,
       "markdown": 55,
       "common": 55,
       "xlsxOnly": [
-        "常规攻击"
+        "一阳初动",
+        "判阴阳",
+        "常规攻击",
+        "掷苍茫",
+        "枪诀伍·碎万甲",
+        "枪诀叁·三星落",
+        "枪诀壹·破阵枪",
+        "枪诀拾·织铁芒",
+        "枪诀捌·定八方",
+        "枪诀柒·灵蛇锁",
+        "枪诀玖·九连环",
+        "枪诀肆·崩山荒",
+        "枪诀贰·双龙缠",
+        "枪诀陆·挑沙扬",
+        "霁月澜",
+        "鬼神哭"
       ],
       "markdownOnly": []
     },
     "spell": {
-      "xlsx": 129,
+      "xlsx": 145,
       "markdown": 78,
       "common": 78,
       "xlsxOnly": [
@@ -38,13 +53,18 @@
         "六丁六甲阵",
         "六字大明遁",
         "兵解飞剑",
+        "冥灯符",
         "凝爆",
         "北斗封魔钉",
         "北欧卢恩阵",
+        "千面符",
         "四象阵",
         "天罗地网",
         "天罡北斗阵",
+        "太阴葬世符",
         "奇门遁甲阵",
+        "引磁符",
+        "归墟符",
         "形意八极",
         "德鲁伊树阵",
         "所罗门六芒星阵",
@@ -52,6 +72,7 @@
         "挪转术",
         "撒豆成兵阵",
         "曼陀罗阵",
+        "泰岳符",
         "灵迹",
         "烈光炮",
         "热狂术",
@@ -60,7 +81,13 @@
         "电闪",
         "瘟疫之舞",
         "盂兰鬼门",
+        "瞬影符",
         "祖灵战歌",
+        "神将符",
+        "缚龙符",
+        "缩地成寸符",
+        "蚀流符",
+        "蜃楼符",
         "血傩替身咒",
         "血月诅咒",
         "西乌洛波洛斯炼成阵",
@@ -68,14 +95,18 @@
         "金刚缚魔印",
         "阴兵借道",
         "阴封咒",
+        "阴阳开障符",
         "阿努比斯冥阵",
         "雪狼魂",
+        "雷帝诛神符",
         "雷池阵",
         "雷祖召来",
         "雹坠",
+        "霜锁符",
         "霞光击",
         "霞炎破",
         "霞飞炎",
+        "飞雪符",
         "骨卜反噬",
         "鹰灵附体",
         "黄泉九幽阵"
@@ -103,13 +134,90 @@
       "xlsxOnly": [],
       "markdownOnly": []
     },
-    "expansions": {}
+    "expansions": {
+      "edge-dweller": 15
+    }
   },
   "issues": [
     {
       "level": "info",
       "kind": "xlsx-only",
+      "message": "martial 「一阳初动」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「判阴阳」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
       "message": "martial 「常规攻击」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「掷苍茫」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「枪诀伍·碎万甲」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「枪诀叁·三星落」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「枪诀壹·破阵枪」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「枪诀拾·织铁芒」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「枪诀捌·定八方」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「枪诀柒·灵蛇锁」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「枪诀玖·九连环」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「枪诀肆·崩山荒」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「枪诀贰·双龙缠」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「枪诀陆·挑沙扬」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「霁月澜」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "martial 「鬼神哭」仅存在于 xlsx（可能为扩展或较新内容）"
     },
     {
       "level": "info",
@@ -164,6 +272,11 @@
     {
       "level": "info",
       "kind": "xlsx-only",
+      "message": "spell 「冥灯符」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
       "message": "spell 「凝爆」仅存在于 xlsx（可能为扩展或较新内容）"
     },
     {
@@ -175,6 +288,11 @@
       "level": "info",
       "kind": "xlsx-only",
       "message": "spell 「北欧卢恩阵」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「千面符」仅存在于 xlsx（可能为扩展或较新内容）"
     },
     {
       "level": "info",
@@ -194,7 +312,22 @@
     {
       "level": "info",
       "kind": "xlsx-only",
+      "message": "spell 「太阴葬世符」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
       "message": "spell 「奇门遁甲阵」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「引磁符」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「归墟符」仅存在于 xlsx（可能为扩展或较新内容）"
     },
     {
       "level": "info",
@@ -230,6 +363,11 @@
       "level": "info",
       "kind": "xlsx-only",
       "message": "spell 「曼陀罗阵」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「泰岳符」仅存在于 xlsx（可能为扩展或较新内容）"
     },
     {
       "level": "info",
@@ -274,7 +412,37 @@
     {
       "level": "info",
       "kind": "xlsx-only",
+      "message": "spell 「瞬影符」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
       "message": "spell 「祖灵战歌」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「神将符」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「缚龙符」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「缩地成寸符」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「蚀流符」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「蜃楼符」仅存在于 xlsx（可能为扩展或较新内容）"
     },
     {
       "level": "info",
@@ -314,12 +482,22 @@
     {
       "level": "info",
       "kind": "xlsx-only",
+      "message": "spell 「阴阳开障符」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
       "message": "spell 「阿努比斯冥阵」仅存在于 xlsx（可能为扩展或较新内容）"
     },
     {
       "level": "info",
       "kind": "xlsx-only",
       "message": "spell 「雪狼魂」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「雷帝诛神符」仅存在于 xlsx（可能为扩展或较新内容）"
     },
     {
       "level": "info",
@@ -339,6 +517,11 @@
     {
       "level": "info",
       "kind": "xlsx-only",
+      "message": "spell 「霜锁符」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
       "message": "spell 「霞光击」仅存在于 xlsx（可能为扩展或较新内容）"
     },
     {
@@ -350,6 +533,11 @@
       "level": "info",
       "kind": "xlsx-only",
       "message": "spell 「霞飞炎」仅存在于 xlsx（可能为扩展或较新内容）"
+    },
+    {
+      "level": "info",
+      "kind": "xlsx-only",
+      "message": "spell 「飞雪符」仅存在于 xlsx（可能为扩展或较新内容）"
     },
     {
       "level": "info",

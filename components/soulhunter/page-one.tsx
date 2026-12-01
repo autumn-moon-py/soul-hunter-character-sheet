@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { catalog } from "@/src/content";
+import { EDGE_EXPANSION_ID, catalog } from "@/src/content";
 import {
   ABILITY_SPECIALTIES,
   BASE,
@@ -160,8 +160,10 @@ function InfoBlock() {
     element.style.height = `${element.scrollHeight}px`;
   }, [character.identity.background]);
 
-  const categories = Array.from(new Set(catalog.bonds.map((bond) => bond.category)));
-  const bondOptions = catalog.bonds.filter((bond) => bond.category === character.bond?.category);
+  const edgeEnabled = character.expansions.includes(EDGE_EXPANSION_ID);
+  const bondPool = edgeEnabled ? catalog.edgeBonds : catalog.bonds;
+  const categories = Array.from(new Set(bondPool.map((bond) => bond.category)));
+  const bondOptions = bondPool.filter((bond) => bond.category === character.bond?.category);
   // 选中具体关系后，把该羁绊的说明作为背景故事的灰色提示
   const backgroundPlaceholder = character.bond?.description
     ? `${character.bond.category}·${character.bond.name}：${character.bond.description}`

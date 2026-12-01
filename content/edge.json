@@ -1,0 +1,422 @@
+{
+  "bonds": [
+    {
+      "id": "edgeBond.指引.引路",
+      "kind": "bond",
+      "category": "指引",
+      "roll": 1,
+      "name": "引路",
+      "description": "你被一位神秘的边缘人招募，他看出了你内心潜藏的反叛之火。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.指引.师父",
+      "kind": "bond",
+      "category": "指引",
+      "roll": 2,
+      "name": "师父",
+      "description": "你的导师本是狩魂者，却因理念不合成为边缘人，你也跟随其脚步。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.指引.网缘",
+      "kind": "bond",
+      "category": "指引",
+      "roll": 3,
+      "name": "网缘",
+      "description": "你在网络上接触到一个边缘人组织，被他们的理念深深吸引。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.指引.遗泽",
+      "kind": "bond",
+      "category": "指引",
+      "roll": 4,
+      "name": "遗泽",
+      "description": "你童年时的守护者是一名边缘人，他潜移默化地影响了你的人生观。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.指引.恩偿",
+      "kind": "bond",
+      "category": "指引",
+      "roll": 5,
+      "name": "恩偿",
+      "description": "你被一名边缘人救过一命，从此决定追随他的道路。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.指引.震撼",
+      "kind": "bond",
+      "category": "指引",
+      "roll": 6,
+      "name": "震撼",
+      "description": "你在一次事件中目睹边缘人的行动，被其自由意志所震撼。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.指引.傀儡",
+      "kind": "bond",
+      "category": "指引",
+      "roll": 7,
+      "name": "傀儡",
+      "description": "你被一名边缘人训练成其接班人，尽管你从未真正理解他的动机。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.指引.归巢",
+      "kind": "bond",
+      "category": "指引",
+      "roll": 8,
+      "name": "归巢",
+      "description": "你在精神低谷时被边缘人组织收留，找到了归属感。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.命运.边境",
+      "kind": "bond",
+      "category": "命运",
+      "roll": 1,
+      "name": "边境",
+      "description": "你出生在鬼境边缘，从小就与异常共存，缺少秩序感。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.命运.秽瞳",
+      "kind": "bond",
+      "category": "命运",
+      "roll": 2,
+      "name": "秽瞳",
+      "description": "你天生就能看见他人无法察觉的灵魂污秽，这让你无法融入正常社会。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.命运.孤禀",
+      "kind": "bond",
+      "category": "命运",
+      "roll": 3,
+      "name": "孤禀",
+      "description": "你天生缺乏共情能力，却被赋予强大的灵能，注定孤独，无法认同狩魂者。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.命运.召祸",
+      "kind": "bond",
+      "category": "命运",
+      "roll": 4,
+      "name": "召祸",
+      "description": "你在一次仪式中意外召唤了不属于这个世界的力量，被迫成为边缘人。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.命运.血诅",
+      "kind": "bond",
+      "category": "命运",
+      "roll": 5,
+      "name": "血诅",
+      "description": "你的家族世代都是边缘人，这是你无法逃脱的血脉诅咒。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.命运.实验",
+      "kind": "bond",
+      "category": "命运",
+      "roll": 6,
+      "name": "实验",
+      "description": "你因某种实验获得了非人的能力，被社会排斥。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.命运.梦引",
+      "kind": "bond",
+      "category": "命运",
+      "roll": 7,
+      "name": "梦引",
+      "description": "你在梦中不断接收到来自另一边的信息，引导你走向边缘。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.命运.容器",
+      "kind": "bond",
+      "category": "命运",
+      "roll": 8,
+      "name": "容器",
+      "description": "你被选为某个古老存在的容器，命运早已不在自己手中。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.性格.唯我",
+      "kind": "bond",
+      "category": "性格",
+      "roll": 1,
+      "name": "唯我",
+      "description": "你极度以自我为中心，认为规则只是弱者的借口。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.性格.执正",
+      "kind": "bond",
+      "category": "性格",
+      "roll": 2,
+      "name": "执正",
+      "description": "你对正义有着极端的执着，甚至不惜违背法律。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.性格.自由",
+      "kind": "bond",
+      "category": "性格",
+      "roll": 3,
+      "name": "自由",
+      "description": "你厌恶被束缚，追求绝对的自由，哪怕代价是孤独。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.性格.厌伪",
+      "kind": "bond",
+      "category": "性格",
+      "roll": 4,
+      "name": "厌伪",
+      "description": "你对狩魂者的虚伪正义感到恶心，决定走自己的路。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.性格.冷血",
+      "kind": "bond",
+      "category": "性格",
+      "roll": 5,
+      "name": "冷血",
+      "description": "你天生冷漠，难以理解他人的情感，更适合边缘人的生活方式。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.性格.贪强",
+      "kind": "bond",
+      "category": "性格",
+      "roll": 6,
+      "name": "贪强",
+      "description": "你沉迷于力量，边缘人的道路让你更快变强。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.性格.混沌",
+      "kind": "bond",
+      "category": "性格",
+      "roll": 7,
+      "name": "混沌",
+      "description": "你享受混乱与不确定性，边缘人的身份让你感到刺激。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.性格.救世",
+      "kind": "bond",
+      "category": "性格",
+      "roll": 8,
+      "name": "救世",
+      "description": "你有着救世主情结，认为只有边缘人才能真正拯救世界。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.转变.腐见",
+      "kind": "bond",
+      "category": "转变",
+      "roll": 1,
+      "name": "腐见",
+      "description": "你目睹狩魂者高层腐朽，决定脱离组织。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.转变.罪咎",
+      "kind": "bond",
+      "category": "转变",
+      "roll": 2,
+      "name": "罪咎",
+      "description": "你在任务中误杀无辜，无法原谅自己，选择成为边缘人。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.转变.破令",
+      "kind": "bond",
+      "category": "转变",
+      "roll": 3,
+      "name": "破令",
+      "description": "你为了拯救某人违背狩魂者命令，从此走上边缘之路。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.转变.掩真",
+      "kind": "bond",
+      "category": "转变",
+      "roll": 4,
+      "name": "掩真",
+      "description": "你发现狩魂者正在掩盖某个可怕的真相，决定反抗。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.转变.放逐",
+      "kind": "bond",
+      "category": "转变",
+      "roll": 5,
+      "name": "放逐",
+      "description": "你因使用禁忌术法被狩魂者驱逐，被迫成为边缘人。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.转变.认同",
+      "kind": "bond",
+      "category": "转变",
+      "roll": 6,
+      "name": "认同",
+      "description": "你逐渐认同边缘人的理念，最终选择加入他们。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.转变.失护",
+      "kind": "bond",
+      "category": "转变",
+      "roll": 7,
+      "name": "失护",
+      "description": "你在任务中失去重要之人，责怪狩魂者的无能。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "edgeBond.转变.侵蚀",
+      "kind": "bond",
+      "category": "转变",
+      "roll": 8,
+      "name": "侵蚀",
+      "description": "你因长期接触异常精神受到影响，无法再胜任狩魂者工作。",
+      "expansion": "edge-dweller"
+    }
+  ],
+  "karmaTags": [
+    {
+      "id": "karma.指引.盲从",
+      "kind": "karmaTag",
+      "category": "指引",
+      "name": "盲从",
+      "description": "你曾不问对错地追随某个偏向黑暗的存在，并助其行事。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.指引.捷径",
+      "kind": "karmaTag",
+      "category": "指引",
+      "name": "捷径",
+      "description": "你总想寻找规则之外的捷径，不惜为此触碰禁忌。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.指引.煽动",
+      "kind": "karmaTag",
+      "category": "指引",
+      "name": "煽动",
+      "description": "你擅长拨动他人的情绪，并倾向于利用这一点达成目的。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.指引.助纣",
+      "kind": "karmaTag",
+      "category": "指引",
+      "name": "助纣",
+      "description": "你曾为虎作伥，明知对方是恶，却依然选择成为其爪牙。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.命运.血承",
+      "kind": "karmaTag",
+      "category": "命运",
+      "name": "血承",
+      "description": "你的血脉中传承着某种罪孽或诅咒，时刻对你产生着影响。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.命运.灾星",
+      "kind": "karmaTag",
+      "category": "命运",
+      "name": "灾星",
+      "description": "你的存在似乎总伴随着不幸，与常人格格不入。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.命运.宿命",
+      "kind": "karmaTag",
+      "category": "命运",
+      "name": "宿命",
+      "description": "你被预言将踏上黑暗之路，但事实果真如此吗？",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.命运.背弃",
+      "kind": "karmaTag",
+      "category": "命运",
+      "name": "背弃",
+      "description": "你曾在关键时刻，为了自保或利益而背弃同伴或责任。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.性格.狂傲",
+      "kind": "karmaTag",
+      "category": "性格",
+      "name": "狂傲",
+      "description": "你极度自信，以至于轻视世俗的规则与他人的劝诫。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.性格.执念",
+      "kind": "karmaTag",
+      "category": "性格",
+      "name": "执念",
+      "description": "你对某个目标有着超乎寻常的执着，可以为此不计代价。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.性格.贪欲",
+      "kind": "karmaTag",
+      "category": "性格",
+      "name": "贪欲",
+      "description": "你内心深处渴望着更多他人之物，无论是力量、知识还是财富。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.性格.寻衅",
+      "kind": "karmaTag",
+      "category": "性格",
+      "name": "寻衅",
+      "description": "你曾因好斗，主动挑起了一场本可避免的流血冲突。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.转变.背誓",
+      "kind": "karmaTag",
+      "category": "转变",
+      "name": "背誓",
+      "description": "你的信念曾出现裂痕，使你更容易受到黑暗的侵蚀。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.转变.复仇",
+      "kind": "karmaTag",
+      "category": "转变",
+      "name": "复仇",
+      "description": "你对过去所受的不公耿耿于怀，这份怨恨时刻影响着你。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.转变.迷途",
+      "kind": "karmaTag",
+      "category": "转变",
+      "name": "迷途",
+      "description": "你曾偏离正道，即便回归，那段经历也留下了不可磨灭的印记。",
+      "expansion": "edge-dweller"
+    },
+    {
+      "id": "karma.转变.心壁",
+      "kind": "karmaTag",
+      "category": "转变",
+      "name": "心壁",
+      "description": "你曾冷酷地斩断了重要的羁绊，用冷漠筑起高墙。",
+      "expansion": "edge-dweller"
+    }
+  ]
+}
