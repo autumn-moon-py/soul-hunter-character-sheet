@@ -1,5 +1,6 @@
 import { BASE_MARTIAL_ID, BASE_SPELL_ID } from "../content";
 import type { SoulHunterCharacter } from "../types";
+import { createDefaultStampSlots } from "./stampbook";
 
 /**
  * 新建存档的空白模板：只保留规则固定的天生武技「常规攻击」与天生术法「灵迹」，
@@ -42,5 +43,8 @@ export function createInitialCharacter(id = "local-character"): SoulHunterCharac
       exp: 0,
     },
     expansions: [],
+    stampbook: {
+      slots: createDefaultStampSlots(),
+    },
   };
 }

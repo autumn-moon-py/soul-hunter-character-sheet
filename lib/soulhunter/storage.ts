@@ -1,3 +1,4 @@
+import { createDefaultStampSlots } from "@/src/rules/stampbook";
 import type { SoulHunterCharacter } from "@/src/types";
 
 const INDEX_KEY = "soul-hunter.saves.v1";
@@ -77,6 +78,10 @@ export function loadSave(id: string): SoulHunterCharacter | null {
     window.localStorage.getItem(`${SAVE_PREFIX}${id}`),
   );
   if (parsed?.schemaVersion !== 1) return null;
+  // 旧存档没有集章册，读取时补上默认章格，随下一次自动保存写入
+  if (!parsed.stampbook) {
+    parsed.stampbook = { slots: createDefaultStampSlots() };
+  }
   return parsed;
 }
 

@@ -12,6 +12,7 @@ import { createInitialCharacter } from "@/src/rules/create-character";
 import { derive } from "@/src/rules/derive";
 import { expandKarmaTagNames } from "@/src/rules/karma";
 import { requiredStyleActionIds } from "@/src/rules/quotas";
+import { createDefaultStampSlots, createStampSlot } from "@/src/rules/stampbook";
 import type {
   AttributeId,
   SkillId,
@@ -19,6 +20,7 @@ import type {
   SoulHunterCharacter,
   SoulHunterIdentity,
   SoulHunterResources,
+  StampSlot,
 } from "@/src/types";
 
 export type CardKind = "martial" | "spell" | "specialty" | "imprint";
@@ -58,6 +60,13 @@ interface CharacterStore {
   setResource: (key: keyof SoulHunterResources, value: number) => void;
   setExperienceTags: (tags: string[]) => void;
   setPockets: (value: string) => void;
+  setStampSlotField: (
+    id: string,
+    field: keyof Pick<StampSlot, "dh" | "moduleName" | "date">,
+    value: string,
+  ) => void;
+  addStampSlot: () => void;
+  removeStampSlot: (id: string) => void;
 }
 
 function clone(character: SoulHunterCharacter): SoulHunterCharacter {
@@ -69,6 +78,15 @@ type ArraySelectionKey =
   | "spellIds"
   | "specialtyIds"
   | "imprintIds";
+
+function ensureStampbook(character: SoulHunterCharacter) {
+  if (!character.stampbook) {
+    character.stampbook = {
+      slots: createDefaultStampSlots(),
+    };
+  }
+  return character.stampbook;
+}
 
 function selectionKey(kind: CardKind): ArraySelectionKey {
   switch (kind) {
@@ -382,6 +400,24 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
   setPockets: (value) =>
     get().update((draft) => {
       draft.pockets = value;
+    }),
+
+  setStampSlotField: (id, field, value) =>
+    get().update((draft) => {
+      const slot = ensureStampbook(draft).slots.find((item) => item.id === id);
+      if (slot) slot[field] = value;
+    }),
+
+  addStampSlot: () =>
+    get().update((draft) => {
+      const stampbook = ensureStampbook(draft);
+      stampbook.slots.push(createStampSlot());
+    }),
+
+  removeStampSlot: (id) =>
+    get().update((draft) => {
+      const stampbook = ensureStampbook(draft);
+      stampbook.slots = stampbook.slots.filter((slot) => slot.id !== id);
     }),
 }));
 

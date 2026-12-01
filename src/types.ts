@@ -83,6 +83,18 @@ export interface SoulHunterKarmaTag {
   starting?: boolean;
 }
 
+/** 集章册里的一格：章面内填写大文豪、模组名与日期 */
+export interface StampSlot {
+  id: string;
+  dh: string;
+  moduleName: string;
+  date: string;
+}
+
+export interface SoulHunterStampbook {
+  slots: StampSlot[];
+}
+
 export interface SoulHunterCharacter {
   schemaVersion: 1;
   id: string;
@@ -102,10 +114,13 @@ export interface SoulHunterCharacter {
   /** 边缘人：业力标签，内容为「标签：标签内容」 */
   karmaTags?: SoulHunterKarmaTag[];
   /** 边缘人：本次狩魂事件累计的事件业力，事件结束后清零 */
-  eventKarma?: number;  /** 狩魂者口袋：自由记录的携带物 */
+  eventKarma?: number;
+  /** 狩魂者口袋：自由记录的携带物 */
   pockets?: string;
   resources: SoulHunterResources;
   expansions: string[];
+  /** 集章册；旧存档没有这个字段，读取时补默认值 */
+  stampbook?: SoulHunterStampbook;
 }
 
 export interface Quotas {

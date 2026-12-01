@@ -78,6 +78,9 @@ function clonePaper(paper: Element): string {
     if (title === "升级") block.remove();
   });
 
+  // 仅用于编辑的辅助控件不导出
+  clone.querySelectorAll("[data-export-hide]").forEach((node) => node.remove());
+
   // 下拉选择转成纯文本，避免导出文件里残留可交互的编辑态
   clone.querySelectorAll('button[role="combobox"]').forEach((button) => {
     const span = document.createElement("span");

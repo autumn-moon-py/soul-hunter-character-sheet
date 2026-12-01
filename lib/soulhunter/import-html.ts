@@ -13,8 +13,11 @@ import type {
   SoulHunterResources,
   SoulHunterSelections,
   SoulHunterSoulWeapon,
+  SoulHunterStampbook,
   SoulHunterStyle,
+  StampSlot,
 } from "@/src/types";
+import { createDefaultStampSlots, createStampSlotId } from "@/src/rules/stampbook";
 import { CHARACTER_DATA_SCRIPT_ID } from "./export-html";
 
 export type ImportResult =
@@ -79,6 +82,30 @@ export function extractCharacterPayload(html: string): unknown | null {
   }
 }
 
+/** 集章册容错：旧存档没有该字段时补默认章格，导入时限制条数并保证 id 唯一 */
+function normalizeStampbook(raw: Record<string, unknown> | null): SoulHunterStampbook {
+  const slotsRaw = raw && Array.isArray(raw.slots) ? raw.slots : [];
+  const used = new Set<string>();
+  const slots: StampSlot[] = [];
+
+  for (const item of slotsRaw.slice(0, 60)) {
+    if (!isRecord(item)) continue;
+    let id = optionalString(item.id)?.trim() || createStampSlotId();
+    if (used.has(id)) id = createStampSlotId();
+    used.add(id);
+    slots.push({
+      id,
+      dh: stringOr(item.dh, ""),
+      moduleName: stringOr(item.moduleName, ""),
+      date: stringOr(item.date, ""),
+    });
+  }
+
+  return {
+    slots: slots.length > 0 ? slots : createDefaultStampSlots(),
+  };
+}
+
 /** 把未知 JSON 归一化成当前版本的存档；结构不可识别时返回 null */
 export function normalizeImportedCharacter(raw: unknown): SoulHunterCharacter | null {
   if (!isRecord(raw)) return null;
@@ -94,6 +121,7 @@ export function normalizeImportedCharacter(raw: unknown): SoulHunterCharacter | 
   const skillsRaw = isRecord(raw.skills) ? raw.skills : {};
   const bondRaw = isRecord(raw.bond) ? raw.bond : null;
   const weaponRaw = isRecord(raw.soulWeapon) ? raw.soulWeapon : null;
+  const stampbookRaw = isRecord(raw.stampbook) ? raw.stampbook : null;
 
   const identity: SoulHunterIdentity = {
     ...base.identity,
@@ -202,6 +230,7 @@ export function normalizeImportedCharacter(raw: unknown): SoulHunterCharacter | 
       ...resources,
     },
     expansions: stringArray(raw.expansions),
+    stampbook: normalizeStampbook(stampbookRaw),
   };
 }
 

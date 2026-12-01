@@ -14,10 +14,17 @@ npm run build
 
 ## 结构
 
-- `components/soulhunter/`：角色卡页面、卡牌选择、升级区、导出与存档弹窗
+- `components/soulhunter/`：角色卡页面、卡牌选择、升级区、集章册、导出与存档弹窗
 - `src/rules/`：属性推导、配额、成长、校验等纯规则函数
 - `src/content/`：由 `content/*.json` 组装的卡牌目录
 - `lib/soulhunter/`：Zustand store、localStorage 存档、HTML / 录卡导出
+- `public/stamps/`：集章册章面素材
+
+## 集章册
+
+第三页「集章册」默认 4 个章格，桌面和打印 4 列、手机 2 列，可增删。每个章格沿用章面图的紫色标签板，在右侧米白留白内填写大文豪、模组名和日期，不额外覆盖白色输入面板。
+
+数据存于角色存档的可选 `stampbook.slots`，旧存档和旧 HTML 导入会自动补 4 格。导出的 HTML 会包含这一页，章面图内联为 data URL，离线打开也能显示。
 
 ## 部署
 
