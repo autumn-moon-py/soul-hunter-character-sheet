@@ -68,14 +68,26 @@ describe("growth", () => {
     expect(canCreateImprint(low)).toBe(false);
     expect(tryCreateImprint(low, "imprint.缩小").ok).toBe(false);
 
+    // 已觉醒武器但还没选满免费印记：不能花经验锻造
+    const freeMissing = withExp(4);
+    freeMissing.insight = 12;
+    freeMissing.attributes = { body: 4, mind: 5, soul: 6 };
+    expect(canCreateImprint(freeMissing)).toBe(false);
+
+    // 心魂 6 -> 强度 3，免费 2 枚选满后还能用经验锻造第 3 枚
     const high = withExp(4);
     high.insight = 12;
-    high.attributes = { body: 4, mind: 5, soul: 3 };
+    high.attributes = { body: 4, mind: 5, soul: 6 };
+    high.selections.imprintIds = ["imprint.缩小", "imprint.放大"];
     expect(canCreateImprint(high)).toBe(true);
 
-    const result = tryCreateImprint(high, "imprint.缩小");
+    const result = tryCreateImprint(high, "imprint.守护");
     expect(result.ok).toBe(true);
-    expect(result.character.selections.imprintIds).toEqual(["imprint.缩小"]);
+    expect(result.character.selections.imprintIds).toEqual([
+      "imprint.缩小",
+      "imprint.放大",
+      "imprint.守护",
+    ]);
     expect(result.character.resources.exp).toBe(0);
   });
 

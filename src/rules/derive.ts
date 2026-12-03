@@ -18,6 +18,7 @@ import {
   strengthFromValue,
 } from "./grades";
 import {
+  freeImprintQuota,
   imprintQuota,
   martialQuota,
   spellQuota,
@@ -112,6 +113,7 @@ export function derive(
       specialties: specialtyQuota(character.insight),
       ultimates: ultimateQuota(character.insight),
       imprints: imprintQuota(character.insight, soul),
+      freeImprints: freeImprintQuota(character.insight, soul),
       abilityTags: abilityTagLimit(soul),
       abilityChars: abilityCharLimit(soul),
       experienceTags: 3,

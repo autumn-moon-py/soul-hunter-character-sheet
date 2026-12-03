@@ -82,22 +82,29 @@ export function planGrowth(
 
   if (goal === "imprint" || goal === "any" || goal === "insight") {
     const derived = derive(current);
-    let imprintCount = current.selections.imprintIds.length;
-    while (remaining >= GROWTH_COSTS.imprint && imprintCount < derived.quotas.imprints) {
-      steps.push({
-        action: "create-imprint",
-        cost: GROWTH_COSTS.imprint,
-        note: "需要选择具体灵能印记",
-      });
-      remaining -= GROWTH_COSTS.imprint;
-      imprintCount += 1;
-    }
-    if (imprintCount >= derived.quotas.imprints && remaining >= GROWTH_COSTS.imprint) {
-      warnings.push(
-        derived.quotas.imprints === 0
-          ? "灵能印记尚未解锁，需要灵识达到 12 或心魂达到 3。"
-          : "灵能印记配额已满，继续锻造需要先提升心魂强度。",
-      );
+    const { imprints, freeImprints } = derived.quotas;
+    const used = current.selections.imprintIds.length;
+    if (used < freeImprints) {
+      // 免费印记不消耗经验，先在建卡页选满再规划锻造
+      warnings.push("先在第一页灵魂武器处选满免费灵能印记，再用经验锻造额外印记。");
+    } else {
+      let imprintCount = used;
+      while (remaining >= GROWTH_COSTS.imprint && imprintCount < imprints) {
+        steps.push({
+          action: "create-imprint",
+          cost: GROWTH_COSTS.imprint,
+          note: "需要选择具体灵能印记",
+        });
+        remaining -= GROWTH_COSTS.imprint;
+        imprintCount += 1;
+      }
+      if (imprintCount >= imprints && remaining >= GROWTH_COSTS.imprint) {
+        warnings.push(
+          imprints === 0
+            ? "灵能印记尚未解锁，需要灵识达到 12 或心魂达到 3。"
+            : "灵能印记配额已满，继续锻造需要先提升心魂强度。",
+        );
+      }
     }
   }
 

@@ -58,11 +58,10 @@ export function canCreateImprint(
   options: { catalog?: ContentCatalog } = {},
 ): boolean {
   const catalog = options.catalog ?? defaultCatalog;
-  const quota = derive(character, { catalog }).quotas.imprints;
-  return (
-    expOf(character) >= GROWTH_COSTS.imprint &&
-    character.selections.imprintIds.length < quota
-  );
+  const { imprints, freeImprints } = derive(character, { catalog }).quotas;
+  const used = character.selections.imprintIds.length;
+  // 先选满免费印记（武器 1 枚 + 心魂 A 额外 1 枚），之后才能花经验锻造
+  return expOf(character) >= GROWTH_COSTS.imprint && used >= freeImprints && used < imprints;
 }
 
 export function tryCreateImprint(
@@ -88,12 +87,19 @@ export function tryCreateImprint(
   if (character.selections.imprintIds.includes(imprintId)) {
     return { ok: false, character, error: `已经拥有灵能印记「${card.name}」` };
   }
-  const quota = derive(character, { catalog }).quotas.imprints;
-  if (character.selections.imprintIds.length >= quota) {
+  const quotas = derive(character, { catalog }).quotas;
+  if (character.selections.imprintIds.length < quotas.freeImprints) {
     return {
       ok: false,
       character,
-      error: `灵能印记数量已达上限 ${quota}，需要先提升心魂强度`,
+      error: "请先在角色卡上选满免费灵能印记，再消耗经验锻造",
+    };
+  }
+  if (character.selections.imprintIds.length >= quotas.imprints) {
+    return {
+      ok: false,
+      character,
+      error: `灵能印记数量已达上限 ${quotas.imprints}，需要先提升心魂强度`,
     };
   }
 

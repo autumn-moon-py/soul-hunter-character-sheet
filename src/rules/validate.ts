@@ -23,6 +23,7 @@ import {
 } from "./grades";
 import {
   baseSpellCount,
+  hasSoulWeapon,
   requiredStyleActionIds,
   styleActionQuota,
 } from "./quotas";
@@ -320,10 +321,20 @@ export function validate(
       "selections.imprintIds",
     );
   }
+  const freeImprintsMissing =
+    derived.quotas.freeImprints - character.selections.imprintIds.length;
+  if (freeImprintsMissing > 0) {
+    add(
+      "warning",
+      "imprint-free-missing",
+      `还有 ${freeImprintsMissing} 个免费灵能印记未选择`,
+      "selections.imprintIds",
+    );
+  }
 
   // 灵魂武器
   if (
-    (character.insight >= 12 || attributes.soul >= 3) &&
+    hasSoulWeapon(character.insight, attributes.soul) &&
     !character.soulWeapon?.name.trim()
   ) {
     add("warning", "soul-weapon-missing", "灵魂武器已解锁，但还没有命名", "soulWeapon");

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "../content";
 import {
+  freeImprintQuota,
   imprintQuota,
   martialQuota,
   spellQuota,
@@ -30,13 +31,21 @@ describe("quotas", () => {
   it("caps imprints by soul strength after awakening", () => {
     expect(imprintQuota(9, 2)).toBe(0);
     expect(imprintQuota(9, 3)).toBe(1);
-    expect(imprintQuota(12, 1)).toBe(0);
+    expect(imprintQuota(12, 1)).toBe(1);
     expect(imprintQuota(12, 2)).toBe(1);
-    expect(imprintQuota(9, 4)).toBe(2);
+    expect(imprintQuota(9, 4)).toBe(1);
     expect(imprintQuota(9, 5)).toBe(2);
     expect(imprintQuota(16, 6)).toBe(3);
     expect(imprintQuota(16, 7)).toBe(3);
     expect(imprintQuota(18, 9)).toBe(4);
+  });
+
+  it("grants free imprints at weapon awakening and soul A", () => {
+    expect(freeImprintQuota(9, 2)).toBe(0);
+    expect(freeImprintQuota(12, 1)).toBe(1);
+    expect(freeImprintQuota(9, 4)).toBe(1);
+    expect(freeImprintQuota(9, 5)).toBe(2);
+    expect(freeImprintQuota(18, 9)).toBe(2);
   });
 
   it("counts style actions with universal actions", () => {

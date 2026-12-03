@@ -1,4 +1,5 @@
 import { derive } from "../../src/rules/derive";
+import { GROWTH_COSTS } from "../../src/rules/constants";
 import { buildProgress } from "../../src/rules/progress";
 import { validate } from "../../src/rules/validate";
 import type { SoulHunterCharacter } from "../../src/types";
@@ -101,9 +102,16 @@ export function analyzeBuild(character: SoulHunterCharacter): Record<string, unk
     });
   }
   if (quotas.imprint.remaining > 0 && quotas.imprint.max > 0) {
+    const freeLeft = Math.max(
+      0,
+      derived.quotas.freeImprints - character.selections.imprintIds.length,
+    );
     options.push({
       title: "考虑灵能印记",
-      rationale: `还有 ${quotas.imprint.remaining} 个印记空位，锻造消耗 ${4} 点经验`,
+      rationale:
+        freeLeft > 0
+          ? `还有 ${quotas.imprint.remaining} 个印记空位，其中 ${freeLeft} 个可免费选择`
+          : `还有 ${quotas.imprint.remaining} 个印记空位，锻造消耗 ${GROWTH_COSTS.imprint} 点经验`,
       candidates: candidatePreview(character, "imprint"),
     });
   }

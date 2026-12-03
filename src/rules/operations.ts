@@ -101,11 +101,10 @@ export function simulateOps(
         if (next.selections[key].includes(op.id)) break;
         if (op.kind === "spell" && next.attributes.mind < 5) {
           const isChoice = CHOICE_BASE_SPELL_IDS.some((id) => id === op.id);
-          if (isChoice) {
-            next.selections.spellIds = next.selections.spellIds.filter(
-              (id) => !CHOICE_BASE_SPELL_IDS.some((choice) => choice === id),
-            );
-          }
+          const otherChosen = CHOICE_BASE_SPELL_IDS.some(
+            (id) => id !== op.id && next.selections.spellIds.includes(id),
+          );
+          if (isChoice && otherChosen) break;
         }
         next.selections[key] = [...next.selections[key], op.id];
         break;

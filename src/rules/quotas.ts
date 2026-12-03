@@ -27,11 +27,25 @@ export function ultimateQuota(insight: number): number {
   return 0;
 }
 
+/** 灵识 12 或心魂 C(3) 提前觉醒灵魂武器 */
+export function hasSoulWeapon(insight: number, soul: number): boolean {
+  return insight >= 12 || soul >= 3;
+}
+
+/** 免费印记：获得灵魂武器时 1 枚，心魂 A(5) 觉醒额外灵能印记再 1 枚 */
+export function freeImprintQuota(insight: number, soul: number): number {
+  if (!hasSoulWeapon(insight, soul)) return 0;
+  return soul >= 5 ? 2 : 1;
+}
+
+/**
+ * 灵能印记总数上限：免费印记之外，已觉醒额外印记后可在断章花经验锻造，
+ * 且总数不能超过心魂强度（规则书 2.6）。
+ */
 export function imprintQuota(insight: number, soul: number): number {
-  const strength = strengthFromValue(soul);
-  // 需先觉醒灵魂武器；配额不能超过心魂强度
-  if (!(insight >= 12 || soul >= 3) || strength < 1) return 0;
-  return strength;
+  if (!hasSoulWeapon(insight, soul)) return 0;
+  if (soul < 5) return 1;
+  return strengthFromValue(soul);
 }
 
 /** 天生术法：灵迹固定；凝爆/超感在智慧 5 时补全 */

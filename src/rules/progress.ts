@@ -1,7 +1,7 @@
 import type { SoulHunterCharacter } from "../types";
 import { BASE, INSIGHT_UNLOCKS } from "./constants";
 import { derive } from "./derive";
-import { baseSpellCount } from "./quotas";
+import { baseSpellCount, hasSoulWeapon } from "./quotas";
 
 export type ProgressPage = "one" | "two" | "three";
 
@@ -137,8 +137,8 @@ export function buildProgress(character: SoulHunterCharacter): CharacterProgress
     add(
       "imprint",
       "灵能印记",
-      "灵魂武器解锁后可用经验锻造印记",
-      character.selections.imprintIds.length >= derived.quotas.imprints,
+      "灵魂武器自带 1 枚，心魂 5 再觉醒 1 枚",
+      character.selections.imprintIds.length >= derived.quotas.freeImprints,
       "one",
     );
   }
@@ -168,7 +168,7 @@ export function buildProgress(character: SoulHunterCharacter): CharacterProgress
     "two",
   );
 
-  const weaponUnlocked = character.insight >= 12 || soul >= 3;
+  const weaponUnlocked = hasSoulWeapon(character.insight, soul);
   if (weaponUnlocked) {
     add(
       "soul-weapon",

@@ -44,6 +44,7 @@ describe("derive", () => {
       specialties: 0,
       ultimates: 0,
       imprints: 0,
+      freeImprints: 0,
       abilityTags: 3,
       abilityChars: 80,
       experienceTags: 3,
@@ -73,6 +74,7 @@ describe("derive", () => {
     expect(derive(at16).quotas.specialties).toBe(2);
     expect(derive(at16).quotas.ultimates).toBe(1);
     expect(derive(at16).quotas.imprints).toBe(3);
+    expect(derive(at16).quotas.freeImprints).toBe(2);
 
     const at18 = withAttributes(createLegalCharacter(), { body: 6, mind: 6, soul: 6 }, 18);
     expect(derive(at18).quotas.specialties).toBe(2);

@@ -333,12 +333,11 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
       if (current.includes(id)) return;
 
       if (kind === "spell" && draft.attributes.mind < 5) {
-        const choice = CHOICE_BASE_SPELL_IDS.find((spellId) => spellId === id);
-        if (choice) {
-          draft.selections.spellIds = draft.selections.spellIds.filter(
-            (spellId) => !CHOICE_BASE_SPELL_IDS.includes(spellId as (typeof CHOICE_BASE_SPELL_IDS)[number]),
-          );
-        }
+        const isChoice = CHOICE_BASE_SPELL_IDS.some((spellId) => spellId === id);
+        const otherChosen = CHOICE_BASE_SPELL_IDS.some(
+          (spellId) => spellId !== id && draft.selections.spellIds.includes(spellId),
+        );
+        if (isChoice && otherChosen) return;
       }
 
       draft.selections[key] = [...draft.selections[key], id];

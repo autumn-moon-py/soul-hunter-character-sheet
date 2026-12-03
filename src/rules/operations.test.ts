@@ -4,7 +4,7 @@ import { createLegalCharacter } from "./fixtures";
 import { simulateOps } from "./operations";
 
 describe("simulateOps", () => {
-  it("智慧低于 5 时，凝爆与超感只能保留一个", () => {
+  it("智慧低于 5 时，已有凝爆则不能再习得超感", () => {
     const base = createLegalCharacter();
     expect(base.attributes.mind).toBeLessThan(5);
     expect(base.selections.spellIds).toContain("spell.凝爆");
@@ -13,8 +13,24 @@ describe("simulateOps", () => {
       { op: "addCard", kind: "spell", id: "spell.超感" },
     ]);
 
+    expect(character.selections.spellIds).toContain("spell.凝爆");
+    expect(character.selections.spellIds).not.toContain("spell.超感");
+  });
+
+  it("智慧达到 5 后可以同时习得凝爆与超感", () => {
+    const base = createLegalCharacter();
+    base.attributes.mind = 5;
+    base.selections.spellIds = base.selections.spellIds.filter(
+      (id) => id !== "spell.凝爆",
+    );
+
+    const { character } = simulateOps(base, [
+      { op: "addCard", kind: "spell", id: "spell.凝爆" },
+      { op: "addCard", kind: "spell", id: "spell.超感" },
+    ]);
+
+    expect(character.selections.spellIds).toContain("spell.凝爆");
     expect(character.selections.spellIds).toContain("spell.超感");
-    expect(character.selections.spellIds).not.toContain("spell.凝爆");
   });
 
   it("不能移除天生武技与天生术法", () => {

@@ -257,9 +257,10 @@ export function exportCharacterHtml(character: SoulHunterCharacter): void {
   const blob = new Blob([html], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  const name = (character.identity.name || "狩魂者").replace(/[\\/:*?"<>|]/g, "");
+  const rawName = character.saveName?.trim() || character.identity.name || "无名";
+  const name = rawName.replace(/[\\/:*?"<>|]/g, "") || "无名";
   link.href = url;
-  link.download = `${name}-角色卡.html`;
+  link.download = `${name}.html`;
   document.body.appendChild(link);
   link.click();
   link.remove();

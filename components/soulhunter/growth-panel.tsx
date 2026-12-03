@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { catalog } from "@/src/content";
 import { BASE, GROWTH_COSTS } from "@/src/rules/constants";
+import { freeImprintQuota } from "@/src/rules/quotas";
 import {
   canCreateImprint,
   canIncreaseInsight,
@@ -139,6 +140,8 @@ export function GrowthPanel() {
   const [replacedTag, setReplacedTag] = useState("");
 
   const exp = character.resources.exp ?? 0;
+  const usedImprints = character.selections.imprintIds.length;
+  const freeImprints = freeImprintQuota(character.insight, character.attributes.soul);
   const yesCount = answers.filter(Boolean).length;
   const pendingExp = defects + summaryExp(yesCount);
 
@@ -328,7 +331,13 @@ export function GrowthPanel() {
             <UpgradeCard
               title="锻造印记"
               cost={GROWTH_COSTS.imprint}
-              description="锻造一枚新的灵能印记。"
+              description={
+                freeImprints === 0
+                  ? "需先觉醒灵魂武器。"
+                  : usedImprints < freeImprints
+                    ? `先在第一页选满免费印记（${usedImprints}/${freeImprints}）。`
+                    : "锻造一枚新的灵能印记。"
+              }
               action={
                 <MicroButton
                   className="w-full"

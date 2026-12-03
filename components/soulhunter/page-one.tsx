@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
@@ -27,7 +28,8 @@ import {
 } from "@/src/rules/constants";
 import { derive } from "@/src/rules/derive";
 import { hanLength } from "@/src/rules/grades";
-import type { AttributeId, SkillId } from "@/src/types";
+import { hasSoulWeapon } from "@/src/rules/quotas";
+import type { AttributeId, BondDefinition, SkillId } from "@/src/types";
 import { useCharacterStore } from "@/lib/soulhunter/store";
 import { cn } from "@/lib/utils";
 import { CardSection } from "./card-section";
@@ -151,6 +153,11 @@ function InfoBlock() {
   const setIdentityField = useCharacterStore((state) => state.setIdentityField);
   const setBond = useCharacterStore((state) => state.setBond);
   const backgroundRef = useRef<HTMLTextAreaElement>(null);
+  const [bondHover, setBondHover] = useState<{
+    bond: BondDefinition;
+    x: number;
+    y: number;
+  } | null>(null);
 
   // 背景故事默认 3 行，随内容自动撑高
   useLayoutEffect(() => {
@@ -225,9 +232,13 @@ function InfoBlock() {
         <Line label="关系" labelWidth={56}>
           <Select
             value={character.bond?.name ?? ""}
-            onValueChange={(value) =>
-              setBond(character.bond?.category ?? "", value === "none" ? "" : value)
-            }
+            onValueChange={(value) => {
+              setBondHover(null);
+              setBond(character.bond?.category ?? "", value === "none" ? "" : value);
+            }}
+            onOpenChange={(open) => {
+              if (!open) setBondHover(null);
+            }}
             disabled={!character.bond?.category}
           >
             <SelectTrigger className="h-[22px] text-pc-sm [&>span]:flex-1 [&>span]:text-center">
@@ -236,7 +247,19 @@ function InfoBlock() {
             <SelectContent>
               <SelectItem value="none">未选</SelectItem>
               {bondOptions.map((bond) => (
-                <SelectItem key={bond.id} value={bond.name}>
+                <SelectItem
+                  key={bond.id}
+                  value={bond.name}
+                  onMouseEnter={(event) => {
+                    const rect = event.currentTarget.getBoundingClientRect();
+                    setBondHover({ bond, x: rect.right, y: event.clientY });
+                  }}
+                  onMouseMove={(event) => {
+                    const rect = event.currentTarget.getBoundingClientRect();
+                    setBondHover({ bond, x: rect.right, y: event.clientY });
+                  }}
+                  onMouseLeave={() => setBondHover(null)}
+                >
                   {bond.name}
                 </SelectItem>
               ))}
@@ -259,6 +282,34 @@ function InfoBlock() {
           onChange={(event) => setIdentityField("background", event.target.value)}
         />
       </div>
+      {bondHover
+        ? createPortal(
+            <div
+              role="tooltip"
+              className="pointer-events-none fixed z-[100] w-[272px] rounded-md border border-paper-line bg-white p-2 text-left shadow-lg"
+              style={{
+                left: Math.min(Math.max(bondHover.x + 16, 8), window.innerWidth - 280),
+                top: Math.min(Math.max(bondHover.y - 12, 8), window.innerHeight - 170),
+              }}
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-pc-sm font-semibold">{bondHover.bond.name}</span>
+                <span className="shrink-0 text-pc-xs text-ink-hint">
+                  {bondHover.bond.category}
+                </span>
+              </div>
+              <p className="mt-1 whitespace-pre-line text-pc-xs leading-snug text-ink-soft">
+                {bondHover.bond.description}
+              </p>
+              {bondHover.bond.experienceTag ? (
+                <p className="mt-1 border-t border-paper-line-faint pt-1 text-pc-xs leading-snug text-ink-hint">
+                  示例经历标签：{bondHover.bond.experienceTag}
+                </p>
+              ) : null}
+            </div>,
+            document.body,
+          )
+        : null}
     </Block>
   );
 }
@@ -482,7 +533,7 @@ function AbilityBlock() {
 function WeaponBlock() {
   const character = useCharacterStore((state) => state.character);
   const setSoulWeaponField = useCharacterStore((state) => state.setSoulWeaponField);
-  const unlocked = character.insight >= 12 || character.attributes.soul >= 3;
+  const unlocked = hasSoulWeapon(character.insight, character.attributes.soul);
   const form = character.soulWeapon?.form ?? "";
   const appearance = character.soulWeapon?.appearance ?? "";
   const appearanceRef = useRef<HTMLTextAreaElement>(null);

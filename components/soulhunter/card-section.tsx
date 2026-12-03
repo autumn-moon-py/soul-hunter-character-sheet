@@ -9,6 +9,7 @@ import {
   catalog,
 } from "@/src/content";
 import { derive } from "@/src/rules/derive";
+import { GROWTH_COSTS } from "@/src/rules/constants";
 import type { AnyContentCard, DerivedStats, SoulHunterCharacter } from "@/src/types";
 import type { CardKind } from "@/lib/soulhunter/store";
 import { useCharacterStore } from "@/lib/soulhunter/store";
@@ -197,7 +198,9 @@ export function CardSection({
     const card = catalog.byId.get(id);
     return card ? [card] : [];
   });
-  const canAdd = quota.used < quota.max;
+  // 灵能印记：只有免费位可以在角色卡上直接选，其余需在成长面板花经验锻造
+  const freeMax = kind === "imprint" ? derived.quotas.freeImprints : quota.max;
+  const canAdd = quota.used < freeMax;
 
   const openPicker = (target?: string) => {
     setReplaceId(target);
@@ -232,6 +235,11 @@ export function CardSection({
             <Plus className="h-3 w-3" />
             添加{CARD_KIND_LABEL[kind]}
           </button>
+        ) : null}
+        {kind === "imprint" && !canAdd && quota.used < quota.max ? (
+          <p className="px-1 text-pc-xs leading-snug text-ink-hint">
+            免费印记已满，可在第二页成长面板消耗 {GROWTH_COSTS.imprint} 点经验锻造。
+          </p>
         ) : null}
       </div>
     );

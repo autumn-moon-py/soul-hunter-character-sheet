@@ -18,8 +18,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BASE_MARTIAL_ID, EXPANSION_NAMES, catalog } from "@/src/content";
+import { BASE_MARTIAL_ID, CHOICE_BASE_SPELL_IDS, EXPANSION_NAMES, catalog } from "@/src/content";
 import { derive } from "@/src/rules/derive";
+import { GROWTH_COSTS } from "@/src/rules/constants";
 import { isSecretAllowed } from "@/src/rules/grades";
 import type { AnyContentCard, SoulHunterCharacter } from "@/src/types";
 import type { CardKind } from "@/lib/soulhunter/store";
@@ -73,6 +74,18 @@ function costBucket(cost: string): "none" | "low" | "mid" | "high" {
   return "high";
 }
 
+/** 智慧低于 5 时，凝爆/超感只能二选一，另一张在弹窗里不可选 */
+function blockedByChosenBaseSpell(
+  character: SoulHunterCharacter,
+  card: AnyContentCard,
+): boolean {
+  if (character.attributes.mind >= 5) return false;
+  if (!CHOICE_BASE_SPELL_IDS.some((id) => id === card.id)) return false;
+  return character.selections.spellIds.some(
+    (id) => id !== card.id && CHOICE_BASE_SPELL_IDS.some((choice) => choice === id),
+  );
+}
+
 function canAddCard(
   character: SoulHunterCharacter,
   kind: CardKind,
@@ -82,6 +95,7 @@ function canAddCard(
 ): boolean {
   if (card.expansion && !character.expansions.includes(card.expansion)) return false;
   if (selected) return false;
+  if (kind === "spell" && blockedByChosenBaseSpell(character, card)) return false;
 
   if (kind === "spell" && isBaseCard(kind, card.id)) return true;
   if (kind === "martial" && card.id === BASE_MARTIAL_ID) return true;
@@ -105,6 +119,7 @@ function canReplaceCard(
 ): boolean {
   if (card.expansion && !character.expansions.includes(card.expansion)) return false;
   if (selected) return false;
+  if (card.kind === "spell" && blockedByChosenBaseSpell(character, card)) return false;
   if (card.kind === "martial" && card.secret && !isSecretAllowed("body", character.attributes.body)) {
     return false;
   }
@@ -147,7 +162,7 @@ const CardRow = memo(function CardRow({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-sm font-medium">{card.name}</span>
+            <span className="whitespace-nowrap text-sm font-medium">{card.name}</span>
             {base ? <MetaBadge tone="accent">天生</MetaBadge> : null}
             {"secret" in card && card.secret ? <MetaBadge tone="outline">秘传</MetaBadge> : null}
             {expansionName ? <MetaBadge>{expansionName}</MetaBadge> : null}
@@ -242,6 +257,14 @@ export function CardPicker({
     () => getQuota(character, kind, derived),
     [character, kind, derived],
   );
+  // 灵能印记只有免费位能直接选，其余需在成长面板消耗经验锻造
+  const addQuota = useMemo(
+    () =>
+      kind === "imprint"
+        ? { used: quota.used, max: Math.min(quota.max, derived.quotas.freeImprints) }
+        : quota,
+    [kind, quota, derived],
+  );
   const allCards = useMemo(() => cardsOfKind(kind), [kind]);
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -283,10 +306,10 @@ export function CardPicker({
         return onlyAvailable ? canReplaceCard(character, card, selected) : true;
       }
       return onlyAvailable
-        ? canAddCard(character, kind, card, quota, selected) || selected
+        ? canAddCard(character, kind, card, addQuota, selected) || selected
         : true;
     });
-  }, [allCards, character, hideSelected, kind, onlyAvailable, query, quota, replaceId, showTypeFilters, secretFilter, spellTypeFilter, typeFilter, costFilter]);
+  }, [addQuota, allCards, character, hideSelected, kind, onlyAvailable, query, replaceId, showTypeFilters, secretFilter, spellTypeFilter, typeFilter, costFilter]);
 
   const handleToggle = useCallback(
     (cardId: string) => {
@@ -315,7 +338,7 @@ export function CardPicker({
         enabled={
           replaceId
             ? canReplaceCard(character, card, selected)
-            : canAddCard(character, kind, card, quota, selected)
+            : canAddCard(character, kind, card, addQuota, selected)
         }
         base={isBaseCard(kind, card.id)}
         onToggle={handleToggle}
@@ -432,6 +455,14 @@ export function CardPicker({
             </label>
           </div>
         </div>
+
+        {kind === "imprint" &&
+        quota.used >= derived.quotas.freeImprints &&
+        quota.used < quota.max ? (
+          <div className="border-b bg-muted/40 px-5 py-2 text-xs text-muted-foreground">
+            免费印记已满，额外印记需在第二页成长面板消耗 {GROWTH_COSTS.imprint} 点经验锻造。
+          </div>
+        ) : null}
 
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="px-5 py-3">
