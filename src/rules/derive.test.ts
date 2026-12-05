@@ -74,7 +74,7 @@ describe("derive", () => {
     expect(derive(at16).quotas.specialties).toBe(2);
     expect(derive(at16).quotas.ultimates).toBe(1);
     expect(derive(at16).quotas.imprints).toBe(3);
-    expect(derive(at16).quotas.freeImprints).toBe(2);
+    expect(derive(at16).quotas.freeImprints).toBe(1);
 
     const at18 = withAttributes(createLegalCharacter(), { body: 6, mind: 6, soul: 6 }, 18);
     expect(derive(at18).quotas.specialties).toBe(2);

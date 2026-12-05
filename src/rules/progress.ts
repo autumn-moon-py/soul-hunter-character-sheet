@@ -138,7 +138,7 @@ export function buildProgress(character: SoulHunterCharacter): CharacterProgress
     add(
       "imprint",
       "灵能印记",
-      "灵魂武器自带 1 枚，心魂 5 再觉醒 1 枚",
+      "灵魂武器自带 1 枚，其余印记需消耗经验锻造",
       character.selections.imprintIds.length >= derived.quotas.freeImprints,
       "one",
     );

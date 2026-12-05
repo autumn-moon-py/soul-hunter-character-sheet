@@ -60,7 +60,7 @@ export function canCreateImprint(
   const catalog = options.catalog ?? defaultCatalog;
   const { imprints, freeImprints } = derive(character, { catalog }).quotas;
   const used = character.selections.imprintIds.length;
-  // 先选满免费印记（武器 1 枚 + 心魂 A 额外 1 枚），之后才能花经验锻造
+  // 先选上灵魂武器自带的 1 枚免费印记，之后才能花经验锻造
   return expOf(character) >= GROWTH_COSTS.imprint && used >= freeImprints && used < imprints;
 }
 

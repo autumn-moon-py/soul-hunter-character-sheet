@@ -134,7 +134,7 @@ export interface Quotas {
   ultimates: number;
   /** 灵能印记总数上限 */
   imprints: number;
-  /** 其中免费印记位：灵魂武器 1 枚，心魂 A 再 1 枚 */
+  /** 免费印记位：灵魂武器自带 1 枚 */
   freeImprints: number;
   abilityTags: number;
   abilityChars: number;

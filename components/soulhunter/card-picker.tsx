@@ -20,7 +20,6 @@ import {
 } from "@/components/ui/select";
 import { BASE_MARTIAL_ID, CHOICE_BASE_SPELL_IDS, EXPANSION_NAMES, catalog } from "@/src/content";
 import { derive } from "@/src/rules/derive";
-import { GROWTH_COSTS } from "@/src/rules/constants";
 import { isSecretAllowed } from "@/src/rules/grades";
 import type { AnyContentCard, SoulHunterCharacter } from "@/src/types";
 import type { CardKind } from "@/lib/soulhunter/store";
@@ -458,14 +457,6 @@ export function CardPicker({
             </label>
           </div>
         </div>
-
-        {kind === "imprint" &&
-        quota.used >= derived.quotas.freeImprints &&
-        quota.used < quota.max ? (
-          <div className="border-b bg-muted/40 px-5 py-2 text-xs text-muted-foreground">
-            免费印记已满，额外印记需在第二页成长面板消耗 {GROWTH_COSTS.imprint} 点经验锻造。
-          </div>
-        ) : null}
 
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="px-5 py-3">

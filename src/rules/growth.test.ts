@@ -74,7 +74,7 @@ describe("growth", () => {
     freeMissing.attributes = { body: 4, mind: 5, soul: 6 };
     expect(canCreateImprint(freeMissing)).toBe(false);
 
-    // 心魂 6 -> 强度 3，免费 2 枚选满后还能用经验锻造第 3 枚
+    // 心魂 6 -> 强度 3，免费 1 枚选满后还能用经验锻造到第 3 枚
     const high = withExp(4);
     high.insight = 12;
     high.attributes = { body: 4, mind: 5, soul: 6 };
