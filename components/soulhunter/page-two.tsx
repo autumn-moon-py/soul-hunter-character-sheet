@@ -10,16 +10,16 @@ export function PageTwo() {
   return (
     <Paper>
       <div className="space-y-3">
-        <div className="grid gap-3 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+        <div className="print-two-main grid gap-3 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
           <StyleBlock />
-          <div className="grid content-start gap-3 sm:grid-cols-2 xl:grid-cols-1">
+          <div className="print-two-side grid content-start gap-3 sm:grid-cols-2 xl:grid-cols-1">
             <CompactUltimateBlock tier={1} />
             <CompactUltimateBlock tier={2} />
           </div>
         </div>
         <GrowthPanel />
         <Block title="通用效果">
-          <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+          <div className="print-two-effects grid gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
             {ABILITY_SPECIALTIES.map((item) => (
               <div
                 key={item.name}

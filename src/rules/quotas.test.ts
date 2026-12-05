@@ -5,6 +5,7 @@ import {
   imprintQuota,
   martialQuota,
   spellQuota,
+  selectedBaseSpellCount,
   specialtyQuota,
   styleActionQuota,
   ultimateQuota,
@@ -21,6 +22,25 @@ describe("quotas", () => {
     expect([1, 2, 3, 4, 5, 6, 7, 8, 9].map(spellQuota)).toEqual([
       0, 2, 4, 4, 6, 6, 8, 8, 10,
     ]);
+  });
+
+  it("counts only the innate spells actually selected", () => {
+    expect(
+      selectedBaseSpellCount(["spell.灵迹", "spell.凝爆", "spell.隐身符"], 4),
+    ).toBe(2);
+    // 缺少凝爆/超感时不能把一项自选误当成天生
+    expect(selectedBaseSpellCount(["spell.灵迹", "spell.隐身符"], 4)).toBe(1);
+    // 智慧低于 5 时，两张都选也只承认一张天生，另一张按自选处理
+    expect(
+      selectedBaseSpellCount(["spell.灵迹", "spell.凝爆", "spell.超感"], 4),
+    ).toBe(2);
+    expect(
+      selectedBaseSpellCount(
+        ["spell.灵迹", "spell.凝爆", "spell.超感", "spell.隐身符"],
+        5,
+      ),
+    ).toBe(3);
+    expect(selectedBaseSpellCount(["spell.灵迹"], 5)).toBe(1);
   });
 
   it("computes specialty and ultimate quotas by insight", () => {

@@ -1,7 +1,7 @@
 import type { SoulHunterCharacter } from "../types";
 import { BASE, INSIGHT_UNLOCKS } from "./constants";
 import { derive } from "./derive";
-import { baseSpellCount, hasSoulWeapon } from "./quotas";
+import { selectedBaseSpellCount, hasSoulWeapon } from "./quotas";
 
 export type ProgressPage = "one" | "two" | "three";
 
@@ -111,7 +111,8 @@ export function buildProgress(character: SoulHunterCharacter): CharacterProgress
 
   const spellUsed = Math.max(
     0,
-    character.selections.spellIds.length - baseSpellCount(mind),
+    character.selections.spellIds.length -
+      selectedBaseSpellCount(character.selections.spellIds, mind),
   );
   if (derived.quotas.spells > 0) {
     add(

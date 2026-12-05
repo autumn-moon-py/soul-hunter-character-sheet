@@ -74,13 +74,15 @@ function costBucket(cost: string): "none" | "low" | "mid" | "high" {
   return "high";
 }
 
-/** 智慧低于 5 时，凝爆/超感只能二选一，另一张在弹窗里不可选 */
+/** 智慧低于 5 时，凝爆/超感只能二选一；替换当前二选一时允许选另一张 */
 function blockedByChosenBaseSpell(
   character: SoulHunterCharacter,
   card: AnyContentCard,
+  replaceId?: string,
 ): boolean {
   if (character.attributes.mind >= 5) return false;
   if (!CHOICE_BASE_SPELL_IDS.some((id) => id === card.id)) return false;
+  if (replaceId && CHOICE_BASE_SPELL_IDS.some((id) => id === replaceId)) return false;
   return character.selections.spellIds.some(
     (id) => id !== card.id && CHOICE_BASE_SPELL_IDS.some((choice) => choice === id),
   );
@@ -116,10 +118,11 @@ function canReplaceCard(
   character: SoulHunterCharacter,
   card: AnyContentCard,
   selected: boolean,
+  replaceId?: string,
 ): boolean {
   if (card.expansion && !character.expansions.includes(card.expansion)) return false;
   if (selected) return false;
-  if (card.kind === "spell" && blockedByChosenBaseSpell(character, card)) return false;
+  if (card.kind === "spell" && blockedByChosenBaseSpell(character, card, replaceId)) return false;
   if (card.kind === "martial" && card.secret && !isSecretAllowed("body", character.attributes.body)) {
     return false;
   }
@@ -303,7 +306,7 @@ export function CardPicker({
       if (replaceId) {
         if (selected) return false;
         // 替换时默认列出未选卡；不满足秘传门槛的保留在列表里并标为不可选
-        return onlyAvailable ? canReplaceCard(character, card, selected) : true;
+        return onlyAvailable ? canReplaceCard(character, card, selected, replaceId) : true;
       }
       return onlyAvailable
         ? canAddCard(character, kind, card, addQuota, selected) || selected
@@ -337,7 +340,7 @@ export function CardPicker({
         selected={selected}
         enabled={
           replaceId
-            ? canReplaceCard(character, card, selected)
+            ? canReplaceCard(character, card, selected, replaceId)
             : canAddCard(character, kind, card, addQuota, selected)
         }
         base={isBaseCard(kind, card.id)}

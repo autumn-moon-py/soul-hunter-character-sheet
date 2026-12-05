@@ -96,6 +96,37 @@ describe("edge karma", () => {
   });
 });
 
+describe("base spells", () => {
+  it("allows switching the low-mind innate choice", () => {
+    const store = useCharacterStore.getState();
+    store.setAttribute("mind", 4);
+    store.addCard("spell", "spell.凝爆");
+
+    store.replaceCard("spell", "spell.凝爆", "spell.超感");
+    const ids = useCharacterStore.getState().character.selections.spellIds;
+    expect(ids).toContain("spell.灵迹");
+    expect(ids).toContain("spell.超感");
+    expect(ids).not.toContain("spell.凝爆");
+  });
+
+  it("allows removing the low-mind choice but not at mind 5", () => {
+    const store = useCharacterStore.getState();
+    store.setAttribute("mind", 4);
+    store.addCard("spell", "spell.凝爆");
+    store.removeCard("spell", "spell.凝爆");
+    expect(
+      useCharacterStore.getState().character.selections.spellIds,
+    ).not.toContain("spell.凝爆");
+
+    store.setAttribute("mind", 5);
+    store.addCard("spell", "spell.凝爆");
+    store.removeCard("spell", "spell.凝爆");
+    expect(
+      useCharacterStore.getState().character.selections.spellIds,
+    ).toContain("spell.凝爆");
+  });
+});
+
 describe("stampbook", () => {
   it("adds and removes slots while keeping existing text", () => {
     const store = useCharacterStore.getState();

@@ -75,7 +75,7 @@ export function SaveDialog({
 
   const adoptImported = (imported: SoulHunterCharacter) => {
     const name = imported.saveName?.trim() || imported.identity.name.trim() || "无名";
-    const next = { ...imported, saveName: name.endsWith("（导入）") ? name : `${name}（导入）` };
+    const next = { ...imported, saveName: name };
     saveCharacter(next);
     setCharacter(next);
     setSaves(listSaves());

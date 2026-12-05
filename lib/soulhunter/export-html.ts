@@ -24,18 +24,23 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+/** 导出文件名与打印 PDF 标题统一使用存档名 */
+function exportBaseName(character: SoulHunterCharacter): string {
+  return character.saveName?.trim() || character.identity.name.trim() || "无名";
+}
+
 function documentShell(
   character: SoulHunterCharacter,
   headExtra: string,
   body: string,
 ): string {
-  const name = escapeHtml(character.identity.name || "狩魂者");
+  const name = escapeHtml(exportBaseName(character));
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${name} · 角色卡</title>
+<title>${name}</title>
 ${headExtra}
 </head>
 <body>
@@ -160,20 +165,88 @@ body > .paper { margin: 0 auto 14px; }
 .pc-combobox-static.is-center { justify-content: center; }
 .pc-combobox-static[data-placeholder] { color: #8b8474; }
 .export-locked { pointer-events: none; }
+/* 测量打印页高时临时强制桌面宽屏栅格，避免窄窗口把纸面量成单列 */
+.export-measuring body { width: 1280px; }
+.export-measuring .paper { width: 1280px; max-width: none; }
+.export-measuring .sheet-grid {
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.35fr) minmax(300px, 1fr) !important;
+  grid-template-areas: "left middle right" !important;
+}
+.export-measuring .print-two-main {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) !important;
+}
+.export-measuring .print-two-side {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.export-measuring .print-two-effects {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
 @media print {
   body { padding: 0; background: #fff; }
   .export-toolbar { display: none !important; }
   .export-dice-panel { display: none !important; }
+  /* PDF 里无法点击展开，打印时把所有折叠内容完整展开并隐藏展开按钮 */
+  [data-export-collapsible] {
+    display: block !important;
+    overflow: visible !important;
+    -webkit-line-clamp: unset !important;
+  }
+  [data-export-expand] { display: none !important; }
 }
 `;
 
 const EXPORT_SCRIPT = `
+(function () {
+  var style = document.createElement("style");
+  style.id = "export-print-page";
+  document.head.appendChild(style);
+
+  // 测量时临时切换为桌面宽屏栅格并展开折叠内容，保证页高按 1280px 版式计算
+  var measureHeight = function () {
+    var root = document.documentElement;
+    root.classList.add("export-measuring");
+    var restore = [];
+    document.querySelectorAll("[data-export-collapsible]").forEach(function (el) {
+      ["line-clamp-2", "line-clamp-3"].forEach(function (cls) {
+        if (el.classList.contains(cls)) {
+          el.classList.remove(cls);
+          restore.push([el, cls]);
+        }
+      });
+    });
+    var papers = document.querySelectorAll(".paper");
+    var height = 0;
+    for (var i = 0; i < papers.length; i++) height += papers[i].offsetHeight + 14;
+    for (var j = 0; j < restore.length; j++) restore[j][0].classList.add(restore[j][1]);
+    root.classList.remove("export-measuring");
+    return height;
+  };
+
+  var updatePageSize = function () {
+    var height = measureHeight();
+    if (!height) return;
+    // 页宽固定为纸面设计宽度，避免 A4 宽度触发响应式回流；整页纵向容纳全部纸面
+    style.textContent =
+      "@media print{@page{size:1280px " + Math.ceil(height + 24) + "px;margin:0}}";
+  };
+
+  window.addEventListener("load", updatePageSize);
+  window.addEventListener("resize", updatePageSize);
+  window.addEventListener("beforeprint", updatePageSize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updatePageSize);
+  window.__updateExportPageSize = updatePageSize;
+  updatePageSize();
+})();
+
 document.querySelectorAll('textarea[data-export-editable="true"]').forEach(function (el) {
   var resize = function () {
     el.style.height = "auto";
     el.style.height = el.scrollHeight + "px";
   };
-  el.addEventListener("input", resize);
+  el.addEventListener("input", function () {
+    resize();
+    if (window.__updateExportPageSize) window.__updateExportPageSize();
+  });
   resize();
 });
 
@@ -257,7 +330,7 @@ export function exportCharacterHtml(character: SoulHunterCharacter): void {
   const blob = new Blob([html], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  const rawName = character.saveName?.trim() || character.identity.name || "无名";
+  const rawName = exportBaseName(character);
   const name = rawName.replace(/[\\/:*?"<>|]/g, "") || "无名";
   link.href = url;
   link.download = `${name}.html`;

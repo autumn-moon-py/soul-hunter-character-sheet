@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   abilityCharLimit,
   abilityTagLimit,
+  extractEffectAbilityTags,
   gradeFromValue,
   hanLength,
   strengthFromValue,
@@ -36,5 +37,15 @@ describe("grades", () => {
     expect(hanLength("火焰，燃烧！")).toBe(4);
     expect(hanLength("【伤害】+2")).toBe(2);
     expect(hanLength("🔥")).toBe(0);
+  });
+
+  it("excludes defect-section tags from effect tags", () => {
+    const text =
+      "你可以「释放浓雾」「隐入雾中」「快速穿行」。\n缺陷：浓雾「同样遮蔽视线」。";
+    expect(extractEffectAbilityTags(text)).toEqual([
+      "释放浓雾",
+      "隐入雾中",
+      "快速穿行",
+    ]);
   });
 });

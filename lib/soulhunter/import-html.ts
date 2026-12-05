@@ -98,6 +98,7 @@ function normalizeStampbook(raw: Record<string, unknown> | null): SoulHunterStam
       dh: stringOr(item.dh, ""),
       moduleName: stringOr(item.moduleName, ""),
       date: stringOr(item.date, ""),
+      note: stringOr(item.note, ""),
     });
   }
 

@@ -13,6 +13,7 @@ export function createStampSlot(): StampSlot {
     dh: "",
     moduleName: "",
     date: "",
+    note: "",
   };
 }
 

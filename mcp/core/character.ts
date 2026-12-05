@@ -3,11 +3,11 @@ import { BASE } from "../../src/rules/constants";
 import { derive } from "../../src/rules/derive";
 import {
   abilityCharLimit,
-  extractAbilityTags,
+  extractEffectAbilityTags,
   hanLength,
 } from "../../src/rules/grades";
 import { buildProgress } from "../../src/rules/progress";
-import { baseSpellCount } from "../../src/rules/quotas";
+import { selectedBaseSpellCount } from "../../src/rules/quotas";
 import { validate, type ValidationMode } from "../../src/rules/validate";
 import type { DerivedStats, SoulHunterCharacter } from "../../src/types";
 
@@ -36,7 +36,11 @@ export function quotaUsage(
   );
   const spellUsed = Math.max(
     0,
-    character.selections.spellIds.length - baseSpellCount(character.attributes.mind),
+    character.selections.spellIds.length -
+      selectedBaseSpellCount(
+        character.selections.spellIds,
+        character.attributes.mind,
+      ),
   );
   const ultimateUsed =
     Number(Boolean(character.selections.ultimateTier1Id)) +
@@ -50,7 +54,7 @@ export function quotaUsage(
     ultimate: usage(ultimateUsed, derived.quotas.ultimates),
     styleAction: usage(character.style.actionIds.length, derived.quotas.styleActions),
     abilityTags: usage(
-      extractAbilityTags(character.ability.description).length,
+      extractEffectAbilityTags(character.ability.description).length,
       derived.quotas.abilityTags,
     ),
     abilityChars: usage(

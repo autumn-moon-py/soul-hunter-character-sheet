@@ -450,6 +450,28 @@ body {
     break-inside: avoid;
   }
 
+  /* A4 打印宽度约 794px，落在 1280 断点以下；若不固定栅格，三列纸面会在打印时
+     回流成单列/两列，内容高度成倍增加，打印预览页数远超 3 页 */
+  .sheet-grid {
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.35fr)
+      minmax(0, 1fr) !important;
+    grid-template-areas: "left middle right" !important;
+  }
+
+  .print-two-main {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) !important;
+  }
+
+  .print-two-side {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .print-two-effects {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
   /* A4 打印宽度约 794px，落在 lg 断点以下；集章册强制保持 4 列 */
   .stamp-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;

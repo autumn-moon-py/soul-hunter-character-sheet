@@ -1,4 +1,5 @@
 import type { ContentCatalog, SoulHunterStyle } from "../types";
+import { BASE_SPELL_ID, CHOICE_BASE_SPELL_IDS } from "../content";
 import {
   MARTIAL_THRESHOLDS,
   SPELL_THRESHOLDS,
@@ -48,9 +49,21 @@ export function imprintQuota(insight: number, soul: number): number {
   return strengthFromValue(soul);
 }
 
-/** 天生术法：灵迹固定；凝爆/超感在智慧 5 时补全 */
-export function baseSpellCount(mind: number): number {
-  return mind >= 5 ? 3 : 2;
+/**
+ * 已实际习得的必选天生术法数。
+ * 天生术法不占自选名额，但缺失的天生也不能被提前扣除，
+ * 否则会把一项自选术法误当成缺失的天生名额。
+ */
+export function selectedBaseSpellCount(
+  spellIds: readonly string[],
+  mind: number,
+): number {
+  const chosen = CHOICE_BASE_SPELL_IDS.filter((id) => spellIds.includes(id));
+  const required = [
+    BASE_SPELL_ID,
+    ...(mind >= 5 ? CHOICE_BASE_SPELL_IDS : chosen.slice(0, 1)),
+  ];
+  return required.filter((id) => spellIds.includes(id)).length;
 }
 
 export function universalStyleActions(

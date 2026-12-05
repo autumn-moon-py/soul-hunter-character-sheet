@@ -1,5 +1,5 @@
 import { BASE_MARTIAL_ID, BASE_SPELL_ID, CHOICE_BASE_SPELL_IDS } from "@/src/content";
-import { baseSpellCount } from "@/src/rules/quotas";
+import { selectedBaseSpellCount } from "@/src/rules/quotas";
 import type { DerivedStats, SoulHunterCharacter } from "@/src/types";
 import type { CardKind } from "./store";
 
@@ -57,7 +57,10 @@ export function getQuota(
       used: Math.max(
         0,
         character.selections.spellIds.length -
-          baseSpellCount(character.attributes.mind),
+          selectedBaseSpellCount(
+            character.selections.spellIds,
+            character.attributes.mind,
+          ),
       ),
       max: derived.quotas.spells,
     };

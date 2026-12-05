@@ -11,7 +11,7 @@ import {
 import { BASE_MARTIAL_ID } from "@/src/content";
 import { BASE } from "@/src/rules/constants";
 import { derive } from "@/src/rules/derive";
-import { baseSpellCount } from "@/src/rules/quotas";
+import { selectedBaseSpellCount } from "@/src/rules/quotas";
 import { validate } from "@/src/rules/validate";
 import { useCharacterStore } from "@/lib/soulhunter/store";
 import { QuotaBar } from "./ui-bits";
@@ -54,7 +54,11 @@ export function CheckDialog({
     (character.selections.martialArtIds.includes(BASE_MARTIAL_ID) ? 1 : 0);
   const spellUsed = Math.max(
     0,
-    character.selections.spellIds.length - baseSpellCount(character.attributes.mind),
+    character.selections.spellIds.length -
+      selectedBaseSpellCount(
+        character.selections.spellIds,
+        character.attributes.mind,
+      ),
   );
   const ultimateUsed =
     Number(Boolean(character.selections.ultimateTier1Id)) +

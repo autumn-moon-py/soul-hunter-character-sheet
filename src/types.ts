@@ -83,12 +83,14 @@ export interface SoulHunterKarmaTag {
   starting?: boolean;
 }
 
-/** 集章册里的一格：章面内填写大文豪、模组名与日期 */
+/** 集章册里的一格：章面内填写大文豪、模组名与日期，另可双击记录该格备注 */
 export interface StampSlot {
   id: string;
   dh: string;
   moduleName: string;
   date: string;
+  /** 该章格的备注，随存档保存；旧存档没有该字段 */
+  note?: string;
 }
 
 export interface SoulHunterStampbook {

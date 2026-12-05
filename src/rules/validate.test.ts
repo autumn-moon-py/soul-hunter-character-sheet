@@ -65,6 +65,18 @@ describe("validate", () => {
     expect(codes(character)).toContain("base-spell-choice-missing");
   });
 
+  it("does not subtract a missing innate spell from the free spell quota", () => {
+    const character = clone();
+    character.selections.spellIds = character.selections.spellIds.filter(
+      (id) => id !== "spell.凝爆",
+    );
+    character.selections.spellIds.push("spell.五谷符");
+
+    const result = codes(character);
+    expect(result).toContain("base-spell-choice-missing");
+    expect(result).toContain("spell-overflow");
+  });
+
   it("requires both 凝爆/超感 when mind reaches 5", () => {
     const character = clone();
     character.attributes = { body: 3, mind: 5, soul: 1 };
@@ -79,6 +91,14 @@ describe("validate", () => {
     const character = clone();
     character.ability.description = "「甲」「乙」「丙」「丁」";
     expect(codes(character)).toContain("ability-tags-overflow");
+  });
+
+  it("does not count defect-section tags toward the ability tag limit", () => {
+    const character = clone();
+    character.ability.description = "「甲」「乙」「丙」\n缺陷：「丁」";
+
+    const result = validate(character);
+    expect(result.some((issue) => issue.code === "ability-tags-overflow")).toBe(false);
   });
 
   it("rejects imprints over quota", () => {

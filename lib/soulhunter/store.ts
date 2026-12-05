@@ -62,7 +62,7 @@ interface CharacterStore {
   setPockets: (value: string) => void;
   setStampSlotField: (
     id: string,
-    field: keyof Pick<StampSlot, "dh" | "moduleName" | "date">,
+    field: keyof Pick<StampSlot, "dh" | "moduleName" | "date" | "note">,
     value: string,
   ) => void;
   addStampSlot: () => void;

@@ -40,3 +40,18 @@ export function extractAbilityTags(text: string): string[] {
   }
   return tags;
 }
+
+/** 描述里的缺陷段：从「缺陷：」或「缺陷:」开始到结尾 */
+export function splitAbilityDescription(text: string): {
+  effect: string;
+  defect: string;
+} {
+  const match = /缺陷\s*[:：]/.exec(text);
+  if (!match) return { effect: text, defect: "" };
+  return { effect: text.slice(0, match.index), defect: text.slice(match.index) };
+}
+
+/** 只统计效果段的「」标签；缺陷段的标签不占灵能力标签上限 */
+export function extractEffectAbilityTags(text: string): string[] {
+  return extractAbilityTags(splitAbilityDescription(text).effect);
+}

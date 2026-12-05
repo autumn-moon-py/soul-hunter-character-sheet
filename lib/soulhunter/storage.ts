@@ -78,9 +78,14 @@ export function loadSave(id: string): SoulHunterCharacter | null {
     window.localStorage.getItem(`${SAVE_PREFIX}${id}`),
   );
   if (parsed?.schemaVersion !== 1) return null;
-  // 旧存档没有集章册，读取时补上默认章格，随下一次自动保存写入
+  // 旧存档没有集章册时补默认章格；章格缺少备注字段时补空值，随下一次自动保存写回
   if (!parsed.stampbook) {
     parsed.stampbook = { slots: createDefaultStampSlots() };
+  } else {
+    parsed.stampbook.slots = parsed.stampbook.slots.map((slot) => ({
+      ...slot,
+      note: slot.note ?? "",
+    }));
   }
   return parsed;
 }

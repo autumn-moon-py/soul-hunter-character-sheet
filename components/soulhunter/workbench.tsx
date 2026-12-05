@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { useCharacterStore } from "@/lib/soulhunter/store";
 import { loadCharacter, saveCharacter } from "@/lib/soulhunter/storage";
 import { Sheet } from "./sheet";
+import { WebviewNotice } from "./webview-notice";
 
 export default function Workbench() {
   const character = useCharacterStore((state) => state.character);
@@ -39,6 +40,7 @@ export default function Workbench() {
 
   return (
     <div className="min-h-screen pb-28 sm:pb-24">
+      <WebviewNotice />
       <main id="workbench-main" className="mx-auto max-w-[1320px] px-4 py-5 lg:px-6">
         <Sheet />
       </main>

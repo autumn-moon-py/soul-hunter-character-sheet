@@ -18,11 +18,12 @@ import {
   abilityCharLimit,
   abilityTagLimit,
   extractAbilityTags,
+  extractEffectAbilityTags,
   isSecretAllowed,
   hanLength,
 } from "./grades";
 import {
-  baseSpellCount,
+  selectedBaseSpellCount,
   hasSoulWeapon,
   requiredStyleActionIds,
   styleActionQuota,
@@ -145,7 +146,8 @@ export function validate(
     }
   }
   const tagLimit = abilityTagLimit(attributes.soul);
-  const abilityTags = extractAbilityTags(ability.description);
+  // 缺陷段里的「」是允许的缺陷标签，不占效果标签上限
+  const abilityTags = extractEffectAbilityTags(ability.description);
   if (abilityTags.length > tagLimit) {
     add(
       "error",
@@ -154,7 +156,8 @@ export function validate(
       "ability.description",
     );
   }
-  if (new Set(abilityTags).size !== abilityTags.length) {
+  const allAbilityTags = extractAbilityTags(ability.description);
+  if (new Set(allAbilityTags).size !== allAbilityTags.length) {
     add("warning", "ability-tag-duplicate", "灵能力标签有重复", "ability.description");
   }
 
@@ -281,7 +284,8 @@ export function validate(
       "selections.spellIds",
     );
   }
-  const additionalSpells = spellIds.length - baseSpellCount(attributes.mind);
+  const additionalSpells =
+    spellIds.length - selectedBaseSpellCount(spellIds, attributes.mind);
   if (additionalSpells > derived.quotas.spells) {
     add(
       "error",

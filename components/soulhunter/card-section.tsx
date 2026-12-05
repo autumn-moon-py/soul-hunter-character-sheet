@@ -31,9 +31,16 @@ function canRemove(character: SoulHunterCharacter, kind: CardKind, id: string): 
   return true;
 }
 
-function baseIdsOf(kind: CardKind, derived: DerivedStats): string[] {
+function baseIdsOf(
+  character: SoulHunterCharacter,
+  kind: CardKind,
+  derived: DerivedStats,
+): string[] {
   if (kind === "martial") return [BASE_MARTIAL_ID];
-  if (kind === "spell") return derived.baseSpellIds;
+  if (kind === "spell") {
+    // 智慧低于 5 时，凝爆/超感是二选一，允许撤回或换成另一张；灵迹始终锁定
+    return character.attributes.mind >= 5 ? derived.baseSpellIds : [BASE_SPELL_ID];
+  }
   return [];
 }
 
@@ -192,7 +199,7 @@ export function CardSection({
 
   const derived = useMemo(() => derive(character), [character]);
   const quota = getQuota(character, kind, derived);
-  const baseIds = baseIdsOf(kind, derived);
+  const baseIds = baseIdsOf(character, kind, derived);
   const ids = getSelectedIds(character, kind);
   const cards = ids.flatMap((id) => {
     const card = catalog.byId.get(id);
