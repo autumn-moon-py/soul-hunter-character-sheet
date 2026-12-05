@@ -1071,7 +1071,7 @@
       "name": "紧急维护",
       "style": "钢铁义躯",
       "cost": 10,
-      "effect": "在任意时刻，你可以立即修复一件烧毁的【义体】。此外，你对自身造成【恢复 2】。",
+      "effect": "在任意时刻，你可以立即修复一件烧毁的义体。此外，你对自身造成【恢复 2】。",
       "expansion": "edge-runner",
       "sourceExpansion": null
     },
