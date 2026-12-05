@@ -65,6 +65,52 @@ describe("validate", () => {
     expect(codes(character)).toContain("base-spell-choice-missing");
   });
 
+  it("skips spell checks when the netrunner specialty is selected", () => {
+    const character = clone();
+    character.expansions = ["edge-runner"];
+    character.selections.specialtyIds = ["specialty.网行者"];
+    character.selections.spellIds = [];
+    character.selections.quickhackIds = [];
+
+    const result = codes(character);
+    expect(result).not.toContain("base-spell-missing");
+    expect(result).not.toContain("base-spell-choice-missing");
+    expect(result).toContain("quickhack-missing");
+  });
+
+  it("checks cyberware category limits and descriptions", () => {
+    const character = clone();
+    character.expansions = ["edge-runner"];
+    character.cyberware = [
+      {
+        id: "cw-overflow",
+        name: "双重类别",
+        slots: 1,
+        categories: ["攻击", "防御"],
+        description: "测试",
+      },
+      {
+        id: "cw-no-category",
+        name: "类别缺失",
+        slots: 1,
+        categories: [],
+        description: "测试",
+      },
+      {
+        id: "cw-no-description",
+        name: "缺少描述",
+        slots: 2,
+        categories: ["网络"],
+        description: "",
+      },
+    ];
+
+    const result = codes(character);
+    expect(result).toContain("cyberware-category-overflow");
+    expect(result).toContain("cyberware-category-missing");
+    expect(result).toContain("cyberware-description-empty");
+  });
+
   it("does not subtract a missing innate spell from the free spell quota", () => {
     const character = clone();
     character.selections.spellIds = character.selections.spellIds.filter(

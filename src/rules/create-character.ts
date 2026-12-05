@@ -33,10 +33,13 @@ export function createInitialCharacter(id = "local-character"): SoulHunterCharac
       spellIds: [BASE_SPELL_ID],
       specialtyIds: [],
       imprintIds: [],
+      quickhackIds: [],
     },
     experienceTags: [],
     karmaTags: [],
     eventKarma: 0,
+    cyberware: [],
+    netrunner: false,
     resources: {
       stylePoints: 10,
       itemPoints: 3,

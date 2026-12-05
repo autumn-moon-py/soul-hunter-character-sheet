@@ -16,6 +16,16 @@ export function spellQuota(mind: number): number {
   return 2 * SPELL_THRESHOLDS.filter((threshold) => mind >= threshold).length;
 }
 
+/** 边缘行者：快速破解沿用术法的智慧档位节奏 */
+export function quickhackQuota(mind: number): number {
+  return spellQuota(mind);
+}
+
+/** 边缘行者：义体插槽上限 = 2 + 体魄强度 */
+export function cyberwareSlotsMax(body: number): number {
+  return 2 + strengthFromValue(body);
+}
+
 export function specialtyQuota(insight: number): number {
   if (insight >= 16) return 2;
   if (insight >= 10) return 1;

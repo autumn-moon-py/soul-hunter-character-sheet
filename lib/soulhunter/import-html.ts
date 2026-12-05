@@ -1,10 +1,13 @@
-import { catalog } from "@/src/content";
+import { NETRUNNER_SPECIALTY_ID, catalog } from "@/src/content";
 import { createInitialCharacter } from "@/src/rules/create-character";
 import { SKILLS } from "@/src/rules/constants";
+import { createCyberwareId } from "@/src/rules/cyberware";
 import { expandKarmaTagNames } from "@/src/rules/karma";
 import type {
   AttributeId,
   AttributeValues,
+  CyberwareCategory,
+  CyberwareItem,
   SkillId,
   SoulHunterAbility,
   SoulHunterCharacter,
@@ -80,6 +83,45 @@ export function extractCharacterPayload(html: string): unknown | null {
   } catch {
     return null;
   }
+}
+
+const CYBERWARE_CATEGORIES = new Set<CyberwareCategory>([
+  "攻击",
+  "防御",
+  "感知",
+  "机动",
+  "网络",
+  "支援",
+]);
+
+/** 边缘行者义体容错：限制条数、过滤非法类别、保证 id 唯一 */
+function normalizeCyberware(value: unknown): CyberwareItem[] {
+  if (!Array.isArray(value)) return [];
+  const used = new Set<string>();
+  const items: CyberwareItem[] = [];
+
+  for (const raw of value.slice(0, 30)) {
+    if (!isRecord(raw)) continue;
+    let id = optionalString(raw.id)?.trim() || createCyberwareId();
+    if (used.has(id)) id = createCyberwareId();
+    used.add(id);
+    const categories = Array.isArray(raw.categories)
+      ? raw.categories.filter(
+          (category): category is CyberwareCategory =>
+            typeof category === "string" && CYBERWARE_CATEGORIES.has(category as CyberwareCategory),
+        )
+      : [];
+    items.push({
+      id,
+      name: stringOr(raw.name, ""),
+      slots: raw.slots === 2 ? 2 : 1,
+      categories,
+      description: stringOr(raw.description, ""),
+      broken: raw.broken === true,
+    });
+  }
+
+  return items;
 }
 
 /** 集章册容错：旧存档没有该字段时补默认章格，导入时限制条数并保证 id 唯一 */
@@ -181,9 +223,12 @@ export function normalizeImportedCharacter(raw: unknown): SoulHunterCharacter | 
       base.selections.specialtyIds,
     ),
     imprintIds: stringArrayOr(selectionsRaw.imprintIds, base.selections.imprintIds),
+    quickhackIds: stringArrayOr(selectionsRaw.quickhackIds, base.selections.quickhackIds),
     ultimateTier1Id: optionalString(selectionsRaw.ultimateTier1Id),
     ultimateTier2Id: optionalString(selectionsRaw.ultimateTier2Id),
   };
+  const netrunner = selections.specialtyIds.includes(NETRUNNER_SPECIALTY_ID);
+  if (!netrunner) selections.quickhackIds = [];
 
   const resources: SoulHunterResources = {};
   for (const [key, value] of Object.entries(resourcesRaw)) {
@@ -225,6 +270,8 @@ export function normalizeImportedCharacter(raw: unknown): SoulHunterCharacter | 
     experienceTags: stringArrayOr(raw.experienceTags, base.experienceTags),
     karmaTags: expandKarmaTagNames(karmaTagsFrom(raw.karmaTags), catalog.karmaTags),
     eventKarma: Math.max(0, Math.round(finiteNumber(raw.eventKarma) ?? base.eventKarma ?? 0)),
+    cyberware: normalizeCyberware(raw.cyberware),
+    netrunner,
     pockets: optionalString(raw.pockets),
     resources: {
       ...base.resources,

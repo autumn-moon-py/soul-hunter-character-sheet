@@ -6,6 +6,7 @@ import type { CardKind } from "./store";
 export const CARD_KIND_LABEL: Record<CardKind, string> = {
   martial: "武技",
   spell: "术法",
+  quickhack: "快速破解",
   specialty: "专长",
   imprint: "灵能印记",
 };
@@ -19,6 +20,8 @@ export function getSelectedIds(
       return character.selections.martialArtIds;
     case "spell":
       return character.selections.spellIds;
+    case "quickhack":
+      return character.selections.quickhackIds ?? [];
     case "specialty":
       return character.selections.specialtyIds;
     case "imprint":
@@ -63,6 +66,12 @@ export function getQuota(
           ),
       ),
       max: derived.quotas.spells,
+    };
+  }
+  if (kind === "quickhack") {
+    return {
+      used: (character.selections.quickhackIds ?? []).length,
+      max: derived.quotas.quickhacks,
     };
   }
   if (kind === "specialty") {

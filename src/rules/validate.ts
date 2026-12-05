@@ -3,6 +3,8 @@ import {
   BASE_SPELL_ID,
   CHOICE_BASE_SPELL_IDS,
   EDGE_EXPANSION_ID,
+  EDGE_RUNNER_EXPANSION_ID,
+  NETRUNNER_SPECIALTY_ID,
   catalog as defaultCatalog,
 } from "../content";
 import type {
@@ -13,6 +15,7 @@ import type {
   ValidationIssue,
 } from "../types";
 import { BASE, SKILLS } from "./constants";
+import { cyberwareSlotUsed } from "./cyberware";
 import { derive } from "./derive";
 import {
   abilityCharLimit,
@@ -187,6 +190,17 @@ export function validate(
     }
     seenExpansions.add(id);
   }
+  if (
+    character.expansions.includes(EDGE_EXPANSION_ID) &&
+    character.expansions.includes(EDGE_RUNNER_EXPANSION_ID)
+  ) {
+    add(
+      "error",
+      "expansion-exclusive",
+      "「边缘人」与「边缘行者」不能同时启用",
+      "expansions",
+    );
+  }
 
   // ===== 选择内容 =====
   const checkCards = (
@@ -221,10 +235,17 @@ export function validate(
     }
   };
 
+  const netrunnerSelected = character.selections.specialtyIds.includes(
+    NETRUNNER_SPECIALTY_ID,
+  );
   checkCards(character.selections.martialArtIds, "martial", "武技", "selections.martialArtIds");
-  checkCards(character.selections.spellIds, "spell", "术法", "selections.spellIds");
+  if (!netrunnerSelected) {
+    checkCards(character.selections.spellIds, "spell", "术法", "selections.spellIds");
+  }
   checkCards(character.selections.specialtyIds, "specialty", "专长", "selections.specialtyIds");
   checkCards(character.selections.imprintIds, "imprint", "灵能印记", "selections.imprintIds");
+  const quickhackIds = character.selections.quickhackIds ?? [];
+  checkCards(quickhackIds, "quickhack", "快速破解", "selections.quickhackIds");
 
   // 武技
   const martialIds = character.selections.martialArtIds;
@@ -253,7 +274,8 @@ export function validate(
     }
   }
 
-  // 术法
+  // 术法；网行者用快速破解替代术法，跳过整套术法校验
+  if (!netrunnerSelected) {
   const spellIds = character.selections.spellIds;
   const hasBaseSpell = spellIds.includes(BASE_SPELL_ID);
   if (!hasBaseSpell) {
@@ -304,6 +326,109 @@ export function validate(
         "selections.spellIds",
       );
     }
+  }
+  }
+
+  // 快速破解（边缘行者）
+  if (quickhackIds.length > derived.quotas.quickhacks) {
+    add(
+      "error",
+      "quickhack-overflow",
+      `快速破解 ${quickhackIds.length} 项，超过当前智慧可习得上限 ${derived.quotas.quickhacks} 项`,
+      "selections.quickhackIds",
+    );
+  }
+  for (const id of quickhackIds) {
+    const card = catalog.byId.get(id);
+    if (card?.kind === "quickhack" && attributes.mind < card.minMind) {
+      add(
+        "error",
+        "quickhack-restricted",
+        `智慧未达 ${card.minMind}，不能学习${card.rarity}快速破解「${card.name}」`,
+        "selections.quickhackIds",
+      );
+    }
+  }
+  if (netrunnerSelected && quickhackIds.length === 0 && derived.quotas.quickhacks > 0) {
+    add(
+      "warning",
+      "quickhack-missing",
+      "已选择网行者，但还没有选择快速破解",
+      "selections.quickhackIds",
+    );
+  }
+
+  // ===== 义体（边缘行者） =====
+  const cyberware = character.cyberware ?? [];
+  const runnerEnabled = character.expansions.includes(EDGE_RUNNER_EXPANSION_ID);
+  if (cyberware.length > 0 && !runnerEnabled) {
+    add(
+      "warning",
+      "cyberware-expansion-disabled",
+      "存在义体记录，但未启用「边缘行者」扩展",
+      "cyberware",
+    );
+  }
+  const cyberwareSlots = cyberwareSlotUsed(cyberware);
+  if (cyberwareSlots > derived.cyberwareSlotsMax) {
+    add(
+      "error",
+      "cyberware-overflow",
+      `义体占用 ${cyberwareSlots} 个插槽，超过上限 ${derived.cyberwareSlotsMax} 个`,
+      "cyberware",
+    );
+  }
+  for (const item of cyberware) {
+    if (!item.name.trim()) {
+      add("warning", "cyberware-name-empty", "存在未命名的义体", "cyberware");
+    }
+    if (item.slots !== 1 && item.slots !== 2) {
+      add("error", "cyberware-slots-invalid", `义体「${item.name}」的插槽必须是 1 或 2`, "cyberware");
+    }
+    const categories = item.categories ?? [];
+    const categoryLimit = item.slots === 2 ? 2 : 1;
+    if (categories.length > categoryLimit) {
+      add(
+        "error",
+        "cyberware-category-overflow",
+        `${item.slots === 2 ? "强化" : "普通"}义体「${item.name}」最多选择 ${categoryLimit} 个适用类别`,
+        "cyberware",
+      );
+    } else if (categories.length === 0) {
+      add(
+        "warning",
+        "cyberware-category-missing",
+        `义体「${item.name}」还没有选择适用类别`,
+        "cyberware",
+      );
+    }
+    if (new Set(categories).size !== categories.length) {
+      add(
+        "warning",
+        "cyberware-category-duplicate",
+        `义体「${item.name}」的适用类别有重复`,
+        "cyberware",
+      );
+    }
+    if (!item.description.trim()) {
+      add(
+        "warning",
+        "cyberware-description-empty",
+        `义体「${item.name}」还没有描述`,
+        "cyberware",
+      );
+    }
+  }
+  if (netrunnerSelected && !runnerEnabled) {
+    add("warning", "netrunner-expansion-disabled", "已选择网行者专长，但未启用「边缘行者」扩展", "selections.specialtyIds");
+  }
+  if (quickhackIds.length > 0 && !netrunnerSelected) {
+    add(
+      "warning",
+      "quickhack-without-netrunner",
+      "已选择快速破解，但未选择「网行者」专长",
+      "selections.quickhackIds",
+    );
   }
 
   // 专长
@@ -486,12 +611,13 @@ export function validate(
 
   // ===== 羁绊 =====
   const edgeEnabled = character.expansions.includes(EDGE_EXPANSION_ID);
+  const bondLabel = edgeEnabled ? "边缘人" : runnerEnabled ? "边缘行者" : "狩魂者";
   const selectedBond = character.bond;
   if (!selectedBond || !selectedBond.category) {
     add(
       "warning",
       "bond-missing",
-      `还没有选择${edgeEnabled ? "边缘人" : "狩魂者"}羁绊`,
+      `还没有选择${bondLabel}羁绊`,
     );
   } else if (!selectedBond.name) {
     add(
@@ -501,7 +627,11 @@ export function validate(
       "bond",
     );
   } else {
-    const bondPool = edgeEnabled ? catalog.edgeBonds : catalog.bonds;
+    const bondPool = edgeEnabled
+      ? catalog.edgeBonds
+      : runnerEnabled
+        ? catalog.runnerBonds
+        : catalog.bonds;
     const bond = bondPool.find(
       (candidate) =>
         candidate.category === selectedBond.category &&

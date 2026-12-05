@@ -8,8 +8,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { BASE_MARTIAL_ID } from "@/src/content";
+import {
+  BASE_MARTIAL_ID,
+  EDGE_RUNNER_EXPANSION_ID,
+  NETRUNNER_SPECIALTY_ID,
+} from "@/src/content";
 import { BASE } from "@/src/rules/constants";
+import { cyberwareSlotUsed } from "@/src/rules/cyberware";
 import { derive } from "@/src/rules/derive";
 import { selectedBaseSpellCount } from "@/src/rules/quotas";
 import { validate } from "@/src/rules/validate";
@@ -63,13 +68,31 @@ export function CheckDialog({
   const ultimateUsed =
     Number(Boolean(character.selections.ultimateTier1Id)) +
     Number(Boolean(character.selections.ultimateTier2Id));
+  const netrunner =
+    character.expansions.includes(EDGE_RUNNER_EXPANSION_ID) &&
+    character.selections.specialtyIds.includes(NETRUNNER_SPECIALTY_ID);
+  const spellQuota = netrunner
+    ? {
+        label: "快速破解",
+        used: (character.selections.quickhackIds ?? []).length,
+        max: derived.quotas.quickhacks,
+      }
+    : { label: "术法", used: spellUsed, max: derived.quotas.spells };
+  const cyberwareQuota = character.expansions.includes(EDGE_RUNNER_EXPANSION_ID)
+    ? {
+        label: "义体",
+        used: cyberwareSlotUsed(character.cyberware ?? []),
+        max: derived.cyberwareSlotsMax,
+      }
+    : null;
 
   const quotas = [
     { label: "武技", used: martialUsed, max: derived.quotas.martialArts },
-    { label: "术法", used: spellUsed, max: derived.quotas.spells },
+    spellQuota,
     { label: "专长", used: character.selections.specialtyIds.length, max: derived.quotas.specialties },
     { label: "灵能印记", used: character.selections.imprintIds.length, max: derived.quotas.imprints },
     { label: "绝技", used: ultimateUsed, max: derived.quotas.ultimates },
+    ...(cyberwareQuota ? [cyberwareQuota] : []),
   ].filter((item) => item.max > 0);
 
   return (

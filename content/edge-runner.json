@@ -1,0 +1,244 @@
+{
+  "bonds": [
+    {
+      "id": "runnerBond.关系.债务",
+      "kind": "bond",
+      "category": "关系",
+      "roll": 1,
+      "name": "债务",
+      "description": "你曾在濒死之际被一家私立医疗企业的浮空车救起，尽管保住了一命，却背上了几辈子都还不清的天价账单。为了还债，你不得不接取那些连最疯狂的雇佣兵都不愿碰的委托。",
+      "experienceTag": "你知晓一些应对高利贷催收的门道",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.关系.猎犬",
+      "kind": "bond",
+      "category": "关系",
+      "roll": 2,
+      "name": "猎犬",
+      "description": "你被某个官方机构抓住了把柄，或是为了保护某个对你极其重要的人，你被迫签下了卖身契，成为了他们处理高危事件的外编成员。",
+      "experienceTag": "你了解一些官方机构的行事逻辑",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.关系.庇护",
+      "kind": "bond",
+      "category": "关系",
+      "roll": 3,
+      "name": "庇护",
+      "description": "你在一处不见天日的贫民窟中找到了属于自己的家。为了保护这里的街坊邻居不被抓去当算奴，你化身为这里的暗夜守卫。",
+      "experienceTag": "你熟知一些贫民窟的隐蔽路线",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.关系.师徒",
+      "kind": "bond",
+      "category": "关系",
+      "roll": 4,
+      "name": "师徒",
+      "description": "你本是这个世界的普通人，却在一次事故中被一位神秘的前辈救下。他教会了你如何掌控自己的力量。如今他已失踪，你继承了他的名号。",
+      "experienceTag": "你掌握了一些未被记录的技艺",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.关系.猎物",
+      "kind": "bond",
+      "category": "关系",
+      "roll": 5,
+      "name": "猎物",
+      "description": "你原本打算放弃这份职责，成为某家巨企的员工，却在一次任务中窥见了不该看的东西。如今你从猎人沦为猎物，被昔日的雇主全力追杀。",
+      "experienceTag": "你了解一些潜伏于巨企的隐秘渠道",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.关系.盟誓",
+      "kind": "bond",
+      "category": "关系",
+      "roll": 6,
+      "name": "盟誓",
+      "description": "你曾向一位倒在公司枪口下的反抗军许下承诺，誓要将他用生命换来的真相公之于众。",
+      "experienceTag": "你知晓一些反抗组织留下的暗记",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.关系.羁旅",
+      "kind": "bond",
+      "category": "关系",
+      "roll": 7,
+      "name": "羁旅",
+      "description": "你与一个被社会排斥的流亡者（或觉醒了自我意识的仿生人）结伴而行。你们是彼此在这冰冷世界中唯一的锚点。",
+      "experienceTag": "你熟知一些与流亡者打交道的规矩",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.关系.宿敌",
+      "kind": "bond",
+      "category": "关系",
+      "roll": 8,
+      "name": "宿敌",
+      "description": "你在这个世界遇到了一位旗鼓相当的对手，你们在一次次厮杀中产生了惺惺相惜的默契。",
+      "experienceTag": "你了解一些针对特定战斗风格的反制手段",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.宿命.锚点",
+      "kind": "bond",
+      "category": "宿命",
+      "roll": 1,
+      "name": "锚点",
+      "description": "你敏锐地察觉到，自己的灵魂正在无形中稳定着周围濒临崩溃的现实。你将自己视为这片废土的基石，默默镇压着那些试图撕裂世界的混沌。",
+      "experienceTag": "你了解一些稳定现实波动的常识",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.宿命.破局",
+      "kind": "bond",
+      "category": "宿命",
+      "roll": 2,
+      "name": "破局",
+      "description": "某台失控的超级AI推演出了无数种未来，而你是唯一能够打破死局的变量。你背负着这份沉重的期待，在赛博丛林中寻找着破局的契机。",
+      "experienceTag": "你知晓一些绕开监控网络的漏洞",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.宿命.见证",
+      "kind": "bond",
+      "category": "宿命",
+      "roll": 3,
+      "name": "见证",
+      "description": "你选择成为这个疯狂时代的记录者。你穿梭于灾难与阴谋的中心，不为名利，只为将那些被资本掩盖的罪恶与悲剧刻印在灵魂深处，让它们免于被遗忘。",
+      "experienceTag": "你熟知一些被掩盖的灾难档案",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.宿命.净世",
+      "kind": "bond",
+      "category": "宿命",
+      "roll": 4,
+      "name": "净世",
+      "description": "在你眼中，那些由失控者畸变而来的怪物，是这个世界生病的脓疮。你秉持着狩魂者的信条，誓要将这些扭曲的怪物彻底净化。",
+      "experienceTag": "你拥有了识别伪装怪物的直觉",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.宿命.觉醒",
+      "kind": "bond",
+      "category": "宿命",
+      "roll": 5,
+      "name": "觉醒",
+      "description": "你一直以为自己是个随时会失控的人，直到某天你领悟了灵识的真谛。你意识到这并非诅咒，而是一份足以撕裂黑暗的天赋，你决定用它来制定属于你自己的正义。",
+      "experienceTag": "你了解一些控制精神压力的技巧",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.宿命.镇压",
+      "kind": "bond",
+      "category": "宿命",
+      "roll": 6,
+      "name": "镇压",
+      "description": "你的体内（或灵魂深处）封印着一个足以毁灭城市的怪物。你必须时刻保持高强度的战斗与精神紧绷，以此来消耗过剩的能量，防止那个怪物破体而出。",
+      "experienceTag": "你知晓一些压制体内狂躁能量的方法",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.宿命.寻源",
+      "kind": "bond",
+      "category": "宿命",
+      "roll": 7,
+      "name": "寻源",
+      "description": "你对那场改变一切的旧日灾变抱有极大的疑问。你坚信那场灾变的背后隐藏着连接多元宇宙的终极秘密，你所有的狩猎与调查，皆是为了触及那个真相。",
+      "experienceTag": "你熟知一些关于旧时代灾变的情报",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.宿命.终局",
+      "kind": "bond",
+      "category": "宿命",
+      "roll": 8,
+      "name": "终局",
+      "description": "你认为这个残酷的世界是一场针对灵魂的终极试炼。你抛弃了所有的恐惧与迷惘，将每一次生死搏杀视为通往更高境界的阶梯，渴望在战斗中迎来灵魂的升华。",
+      "experienceTag": "你了解一些绝地求生的残酷法则",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.悲悯.解脱",
+      "kind": "bond",
+      "category": "悲悯",
+      "roll": 1,
+      "name": "解脱",
+      "description": "你亲眼见过巨企是如何将捕获的怪物锁在实验室里进行无休止的活体解剖的。你抢在公司特工之前狩猎它们，是为了让它们免受那种永无止境的残酷折磨。",
+      "experienceTag": "你知晓一些快速终结痛苦的弱点",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.悲悯.代偿",
+      "kind": "bond",
+      "category": "悲悯",
+      "roll": 2,
+      "name": "代偿",
+      "description": "你初入此地时，一次力量失控意外催生了一只怪物。你背负着这份沉重的罪恶感，发誓要清理掉这世上所有的怪物。",
+      "experienceTag": "你了解一些处理畸变残骸的善后手段",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.悲悯.聆听",
+      "kind": "bond",
+      "category": "悲悯",
+      "roll": 3,
+      "name": "聆听",
+      "description": "在万事万物的喧嚣中，只有你的灵识能捕捉到怪物那被撕裂的意识在绝望地哀嚎。你狩猎它们，是为了回应这些无人理睬的求救。",
+      "experienceTag": "你熟知一些消除精神污染的技巧",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.悲悯.斩业",
+      "kind": "bond",
+      "category": "悲悯",
+      "roll": 4,
+      "name": "斩业",
+      "description": "怪物不过是资本贪婪结出的恶果。你狩猎它们，是为了顺藤摸瓜，找出制造这些悲剧的幕后黑手，为最终清算那些高高在上的公司高管做准备。",
+      "experienceTag": "你了解一些暗网常识",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.悲悯.护道",
+      "kind": "bond",
+      "category": "悲悯",
+      "roll": 5,
+      "name": "护道",
+      "description": "你找到了一处罕见的净土，你化身为暗夜中的清道夫，狩猎一切试图靠近这里的怪物。",
+      "experienceTag": "你知晓一些布置隐蔽安全屋的门道",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.悲悯.共情",
+      "kind": "bond",
+      "category": "悲悯",
+      "roll": 6,
+      "name": "共情",
+      "description": "你自身也曾在失控的边缘摇摇欲坠，狩猎怪物就像是在凝视一面镜子，你试图在斩杀它们的瞬间，寻找拯救它们，同时也拯救你自己的方法。",
+      "experienceTag": "你熟知一些安抚濒临崩溃者的言辞",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.悲悯.守望",
+      "kind": "bond",
+      "category": "悲悯",
+      "roll": 7,
+      "name": "守望",
+      "description": "一位曾对你施以援手的同伴最终没能逃过失控的诅咒，扭曲成了怪物。你没能救下对方，只好立誓荡平这世间的怪物，绝不让同样的悲剧再次上演。",
+      "experienceTag": "你掌握了一些预防同伴失控的预警征兆",
+      "expansion": "edge-runner"
+    },
+    {
+      "id": "runnerBond.悲悯.遗愿",
+      "kind": "bond",
+      "category": "悲悯",
+      "roll": 8,
+      "name": "遗愿",
+      "description": "你的导师或挚友在一次事故中不幸陨落。对方留下的最后一句话，便是叮嘱你无论身处何方，都绝不能遗忘狩魂者的职责。你用每一次挥刃来践行这份承诺。",
+      "experienceTag": "你了解一些逝者留下的隐秘遗产线索",
+      "expansion": "edge-runner"
+    }
+  ]
+}

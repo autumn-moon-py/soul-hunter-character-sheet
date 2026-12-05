@@ -58,6 +58,7 @@ const renTiansi: SoulHunterCharacter = {
     ],
     specialtyIds: ["specialty.灵力觉醒"],
     imprintIds: ["imprint.智能", "imprint.守护"],
+    quickhackIds: [],
   },
   soulWeapon: {
     name: "通灵卷",

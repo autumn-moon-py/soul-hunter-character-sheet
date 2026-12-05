@@ -19,7 +19,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { EDGE_EXPANSION_ID, catalog } from "@/src/content";
+import {
+  EDGE_EXPANSION_ID,
+  EDGE_RUNNER_EXPANSION_ID,
+  NETRUNNER_SPECIALTY_ID,
+  catalog,
+} from "@/src/content";
 import {
   ABILITY_SPECIALTIES,
   BASE,
@@ -33,6 +38,7 @@ import type { AttributeId, BondDefinition, SkillId } from "@/src/types";
 import { useCharacterStore } from "@/lib/soulhunter/store";
 import { cn } from "@/lib/utils";
 import { CardSection } from "./card-section";
+import { CyberwareBlock } from "./cyberware-block";
 import { ExperienceBlock } from "./experience-block";
 import { PocketsBlock } from "./pockets-block";
 import { Block, Line, Paper, PaperStepper } from "./paper-kit";
@@ -168,7 +174,12 @@ function InfoBlock() {
   }, [character.identity.background]);
 
   const edgeEnabled = character.expansions.includes(EDGE_EXPANSION_ID);
-  const bondPool = edgeEnabled ? catalog.edgeBonds : catalog.bonds;
+  const runnerEnabled = character.expansions.includes(EDGE_RUNNER_EXPANSION_ID);
+  const bondPool = edgeEnabled
+    ? catalog.edgeBonds
+    : runnerEnabled
+      ? catalog.runnerBonds
+      : catalog.bonds;
   const categories = Array.from(new Set(bondPool.map((bond) => bond.category)));
   const bondOptions = bondPool.filter((bond) => bond.category === character.bond?.category);
   // 选中具体关系后，把该羁绊的说明作为背景故事的灰色提示
@@ -620,6 +631,11 @@ function WeaponBlock() {
 }
 
 export function PageOne() {
+  const character = useCharacterStore((state) => state.character);
+  const useQuickhacks =
+    character.expansions.includes(EDGE_RUNNER_EXPANSION_ID) &&
+    character.selections.specialtyIds.includes(NETRUNNER_SPECIALTY_ID);
+
   return (
     <Paper>
       <div className="sheet-grid">
@@ -638,8 +654,13 @@ export function PageOne() {
         </div>
 
         <div className="sheet-col-right space-y-3">
-          <CardSection kind="spell" />
+          {useQuickhacks ? (
+            <CardSection kind="quickhack" />
+          ) : (
+            <CardSection kind="spell" />
+          )}
           <CardSection kind="martial" />
+          <CyberwareBlock />
         </div>
       </div>
     </Paper>

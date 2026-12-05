@@ -41,6 +41,11 @@ export function StyleBlock() {
   const mode = character.style.mode ?? "preset";
   const selectedStyleIds = character.style.styleIds ?? [];
   const selectedStyles = styleOptions.filter((style) => selectedStyleIds.includes(style.id));
+  const presetStyle = character.style.styleId
+    ? styleOptions.find((style) => style.id === character.style.styleId)
+    : undefined;
+  const activeStyles = mode === "combined" ? selectedStyles : presetStyle ? [presetStyle] : [];
+  const styleNotes = activeStyles.filter((style) => style.description?.trim());
   const showEditor = editing || selectedStyleIds.length === 0;
   const universalActions = catalog.styleActions.filter((action) => action.style === "通用");
   const actions = character.style.actionIds
@@ -193,6 +198,19 @@ export function StyleBlock() {
           </div>
         ) : null}
       </div>
+
+      {styleNotes.length > 0 ? (
+        <div className="mb-1.5 space-y-1 rounded border border-dashed border-paper-line bg-paper-hover px-1.5 py-1 text-pc-xs leading-snug text-ink-soft">
+          {styleNotes.map((style) => (
+            <p key={style.id}>
+              {mode === "combined" ? (
+                <span className="font-semibold">{style.name} · </span>
+              ) : null}
+              {style.description}
+            </p>
+          ))}
+        </div>
+      ) : null}
 
       {mode === "combined" ? (
         showEditor ? (

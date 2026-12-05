@@ -2,6 +2,9 @@ import {
   BASE_MARTIAL_ID,
   BASE_SPELL_ID,
   CHOICE_BASE_SPELL_IDS,
+  EDGE_EXPANSION_ID,
+  EDGE_RUNNER_EXPANSION_ID,
+  NETRUNNER_SPECIALTY_ID,
   catalog as defaultCatalog,
 } from "../content";
 import type {
@@ -12,7 +15,7 @@ import type {
 } from "../types";
 import { requiredStyleActionIds } from "./quotas";
 
-export type CardOperationKind = "martial" | "spell" | "specialty" | "imprint";
+export type CardOperationKind = "martial" | "spell" | "quickhack" | "specialty" | "imprint";
 
 /**
  * 受控变更操作：MCP 提案与网页面板共用。
@@ -48,7 +51,12 @@ export interface SimulateResult {
   warnings: string[];
 }
 
-type SelectionKey = "martialArtIds" | "spellIds" | "specialtyIds" | "imprintIds";
+type SelectionKey =
+  | "martialArtIds"
+  | "spellIds"
+  | "quickhackIds"
+  | "specialtyIds"
+  | "imprintIds";
 
 function selectionKey(kind: CardOperationKind): SelectionKey {
   switch (kind) {
@@ -56,6 +64,8 @@ function selectionKey(kind: CardOperationKind): SelectionKey {
       return "martialArtIds";
     case "spell":
       return "spellIds";
+    case "quickhack":
+      return "quickhackIds";
     case "specialty":
       return "specialtyIds";
     case "imprint":
@@ -74,6 +84,7 @@ export function simulateOps(
 ): SimulateResult {
   const catalog = options.catalog ?? defaultCatalog;
   const next = structuredClone(character);
+  next.selections.quickhackIds ??= [];
   const warnings: string[] = [];
 
   for (const op of operations) {
@@ -107,6 +118,9 @@ export function simulateOps(
           if (isChoice && otherChosen) break;
         }
         next.selections[key] = [...next.selections[key], op.id];
+        if (op.kind === "specialty" && op.id === NETRUNNER_SPECIALTY_ID) {
+          next.netrunner = true;
+        }
         break;
       }
       case "removeCard": {
@@ -121,6 +135,10 @@ export function simulateOps(
         }
         const key = selectionKey(op.kind);
         next.selections[key] = next.selections[key].filter((id) => id !== op.id);
+        if (op.kind === "specialty" && op.id === NETRUNNER_SPECIALTY_ID) {
+          next.netrunner = false;
+          next.selections.quickhackIds = [];
+        }
         break;
       }
       case "replaceCard": {
@@ -135,6 +153,10 @@ export function simulateOps(
         next.selections[key] = next.selections[key].map((id) =>
           id === op.oldId ? op.newId : id,
         );
+        if (op.kind === "specialty") {
+          next.netrunner = next.selections.specialtyIds.includes(NETRUNNER_SPECIALTY_ID);
+          if (!next.netrunner) next.selections.quickhackIds = [];
+        }
         break;
       }
       case "setUltimate": {
@@ -182,8 +204,13 @@ export function simulateOps(
           clearPrevious();
           break;
         }
+        const bondPool = next.expansions.includes(EDGE_EXPANSION_ID)
+          ? catalog.edgeBonds
+          : next.expansions.includes(EDGE_RUNNER_EXPANSION_ID)
+            ? catalog.runnerBonds
+            : catalog.bonds;
         const bond = op.name
-          ? catalog.bonds.find(
+          ? bondPool.find(
               (candidate) => candidate.category === op.category && candidate.name === op.name,
             )
           : undefined;

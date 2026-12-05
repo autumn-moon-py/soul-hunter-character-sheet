@@ -6,15 +6,19 @@ import {
   BASE_SPELL_ID,
   CHOICE_BASE_SPELL_IDS,
   EDGE_EXPANSION_ID,
+  EDGE_RUNNER_EXPANSION_ID,
+  NETRUNNER_SPECIALTY_ID,
   catalog,
 } from "@/src/content";
 import { createInitialCharacter } from "@/src/rules/create-character";
+import { createCyberwareItem } from "@/src/rules/cyberware";
 import { derive } from "@/src/rules/derive";
 import { expandKarmaTagNames } from "@/src/rules/karma";
 import { requiredStyleActionIds } from "@/src/rules/quotas";
 import { createDefaultStampSlots, createStampSlot } from "@/src/rules/stampbook";
 import type {
   AttributeId,
+  CyberwareItem,
   SkillId,
   SoulHunterAbility,
   SoulHunterCharacter,
@@ -23,7 +27,7 @@ import type {
   StampSlot,
 } from "@/src/types";
 
-export type CardKind = "martial" | "spell" | "specialty" | "imprint";
+export type CardKind = "martial" | "spell" | "quickhack" | "specialty" | "imprint";
 
 interface CharacterStore {
   character: SoulHunterCharacter;
@@ -39,6 +43,9 @@ interface CharacterStore {
   setAbilityField: (field: keyof SoulHunterAbility, value: string) => void;
   setStyle: (styleId: string) => void;
   setExpansionEnabled: (expansionId: string, enabled: boolean) => void;
+  addCyberware: (input?: Partial<Omit<CyberwareItem, "id">>) => void;
+  updateCyberware: (id: string, patch: Partial<Omit<CyberwareItem, "id">>) => void;
+  removeCyberware: (id: string) => void;
   setStartingKarmaTag: (name: string) => void;
   addEmptyKarmaTag: () => void;
   renameKarmaTag: (index: number, name: string) => void;
@@ -76,6 +83,7 @@ function clone(character: SoulHunterCharacter): SoulHunterCharacter {
 type ArraySelectionKey =
   | "martialArtIds"
   | "spellIds"
+  | "quickhackIds"
   | "specialtyIds"
   | "imprintIds";
 
@@ -94,6 +102,8 @@ function selectionKey(kind: CardKind): ArraySelectionKey {
       return "martialArtIds";
     case "spell":
       return "spellIds";
+    case "quickhack":
+      return "quickhackIds";
     case "specialty":
       return "specialtyIds";
     case "imprint":
@@ -106,13 +116,22 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
   hydrated: false,
 
   setHydrated: (value) => set({ hydrated: value }),
-  setCharacter: (character) =>
+  setCharacter: (character) => {
+    const netrunner = character.selections.specialtyIds.includes(NETRUNNER_SPECIALTY_ID);
     set({
       character: {
         ...character,
+        selections: {
+          ...character.selections,
+          // 未选「网行者」时不留快速破解，避免切换专长后残留
+          quickhackIds: netrunner ? (character.selections.quickhackIds ?? []) : [],
+        },
+        cyberware: character.cyberware ?? [],
+        netrunner,
         karmaTags: expandKarmaTagNames(character.karmaTags ?? [], catalog.karmaTags),
       },
-    }),
+    });
+  },
 
   update: (mutator) =>
     set((state) => {
@@ -130,6 +149,12 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
   setBond: (category, name) =>
     get().update((draft) => {
       const edgeEnabled = draft.expansions.includes(EDGE_EXPANSION_ID);
+      const runnerEnabled = draft.expansions.includes(EDGE_RUNNER_EXPANSION_ID);
+      const bondPool = edgeEnabled
+        ? catalog.edgeBonds
+        : runnerEnabled
+          ? catalog.runnerBonds
+          : catalog.bonds;
       const previousTag = draft.bond?.experienceTag;
       const clearPreviousTag = () => {
         if (previousTag) {
@@ -145,7 +170,7 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
       }
 
       const bond = name
-        ? (edgeEnabled ? catalog.edgeBonds : catalog.bonds).find(
+        ? bondPool.find(
             (candidate) => candidate.category === category && candidate.name === name,
           )
         : undefined;
@@ -217,50 +242,102 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
 
   setExpansionEnabled: (expansionId, enabled) =>
     get().update((draft) => {
-      draft.expansions = enabled
-        ? Array.from(new Set([...draft.expansions, expansionId]))
-        : draft.expansions.filter((id) => id !== expansionId);
-
-      // 边缘人切换羁绊体系，同时清理业力数据，避免两套字段混用
-      if (expansionId === EDGE_EXPANSION_ID) {
+      // 两个扮演扩展互斥，切换时连同旧数据一起清掉，避免羁绊体系混用
+      const resetBond = () => {
         const previousTag = draft.bond?.experienceTag;
         if (previousTag) {
           draft.experienceTags = draft.experienceTags.filter((tag) => tag !== previousTag);
         }
         draft.bond = undefined;
+      };
+      const clearRunnerData = () => {
+        draft.selections.quickhackIds = [];
+        draft.cyberware = [];
+        draft.netrunner = false;
+      };
+      const clearEdgeData = () => {
         draft.karmaTags = [];
         draft.eventKarma = 0;
-      }
-      if (enabled) return;
+      };
+      // 清掉某个扩展下的已选卡牌与风格，避免留下无法解释的存档
+      const clearExpansionCards = (expId: string) => {
+        const isExpansionCard = (cardId: string) =>
+          catalog.byId.get(cardId)?.expansion === expId;
+        draft.selections.martialArtIds = draft.selections.martialArtIds.filter(
+          (id) => !isExpansionCard(id),
+        );
+        draft.selections.spellIds = draft.selections.spellIds.filter((id) => !isExpansionCard(id));
+        draft.selections.quickhackIds = (draft.selections.quickhackIds ?? []).filter(
+          (id) => !isExpansionCard(id),
+        );
+        draft.selections.specialtyIds = draft.selections.specialtyIds.filter(
+          (id) => !isExpansionCard(id),
+        );
+        draft.selections.imprintIds = draft.selections.imprintIds.filter(
+          (id) => !isExpansionCard(id),
+        );
+        draft.style.actionIds = draft.style.actionIds.filter((id) => !isExpansionCard(id));
 
-      // 关闭拓展时清掉它下面的已选内容，避免留下无法解释的存档
-      const isExpansionCard = (cardId: string) =>
-        catalog.byId.get(cardId)?.expansion === expansionId;
-      draft.selections.martialArtIds = draft.selections.martialArtIds.filter(
-        (id) => !isExpansionCard(id),
-      );
-      draft.selections.spellIds = draft.selections.spellIds.filter((id) => !isExpansionCard(id));
-      draft.selections.specialtyIds = draft.selections.specialtyIds.filter(
-        (id) => !isExpansionCard(id),
-      );
-      draft.selections.imprintIds = draft.selections.imprintIds.filter(
-        (id) => !isExpansionCard(id),
-      );
-      draft.style.actionIds = draft.style.actionIds.filter((id) => !isExpansionCard(id));
+        if (draft.style.mode === "combined") {
+          draft.style.styleIds = (draft.style.styleIds ?? []).filter((styleId) => {
+            const style = catalog.styles.find((item) => item.id === styleId);
+            return style?.expansion !== expId;
+          });
+          return;
+        }
+        const preset = draft.style.styleId
+          ? catalog.styles.find((item) => item.id === draft.style.styleId)
+          : undefined;
+        if (preset?.expansion === expId) {
+          draft.style = { mode: "preset", styleId: "", actionIds: [] };
+        }
+      };
 
-      if (draft.style.mode === "combined") {
-        draft.style.styleIds = (draft.style.styleIds ?? []).filter((styleId) => {
-          const style = catalog.styles.find((item) => item.id === styleId);
-          return style?.expansion !== expansionId;
-        });
+      if (enabled) {
+        draft.expansions = Array.from(new Set([...draft.expansions, expansionId]));
+        const opponent =
+          expansionId === EDGE_EXPANSION_ID
+            ? EDGE_RUNNER_EXPANSION_ID
+            : expansionId === EDGE_RUNNER_EXPANSION_ID
+              ? EDGE_EXPANSION_ID
+              : null;
+        if (opponent) {
+          draft.expansions = draft.expansions.filter((id) => id !== opponent);
+          if (opponent === EDGE_EXPANSION_ID) clearEdgeData();
+          if (opponent === EDGE_RUNNER_EXPANSION_ID) clearRunnerData();
+          clearExpansionCards(opponent);
+          resetBond();
+        }
+        if (expansionId === EDGE_EXPANSION_ID) clearEdgeData();
+        if (expansionId === EDGE_RUNNER_EXPANSION_ID) clearRunnerData();
         return;
       }
-      const preset = draft.style.styleId
-        ? catalog.styles.find((item) => item.id === draft.style.styleId)
-        : undefined;
-      if (preset?.expansion === expansionId) {
-        draft.style = { mode: "preset", styleId: "", actionIds: [] };
+
+      draft.expansions = draft.expansions.filter((id) => id !== expansionId);
+      if (expansionId === EDGE_EXPANSION_ID || expansionId === EDGE_RUNNER_EXPANSION_ID) {
+        resetBond();
       }
+      if (expansionId === EDGE_EXPANSION_ID) clearEdgeData();
+      if (expansionId === EDGE_RUNNER_EXPANSION_ID) clearRunnerData();
+      clearExpansionCards(expansionId);
+    }),
+
+  addCyberware: (input) =>
+    get().update((draft) => {
+      if (!draft.expansions.includes(EDGE_RUNNER_EXPANSION_ID)) return;
+      draft.cyberware = [...(draft.cyberware ?? []), { ...createCyberwareItem(), ...input }];
+    }),
+
+  updateCyberware: (id, patch) =>
+    get().update((draft) => {
+      const item = draft.cyberware?.find((entry) => entry.id === id);
+      if (!item) return;
+      Object.assign(item, patch);
+    }),
+
+  removeCyberware: (id) =>
+    get().update((draft) => {
+      draft.cyberware = (draft.cyberware ?? []).filter((item) => item.id !== id);
     }),
 
   setStartingKarmaTag: (name) =>
@@ -341,6 +418,9 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
       }
 
       draft.selections[key] = [...draft.selections[key], id];
+      if (kind === "specialty" && id === NETRUNNER_SPECIALTY_ID) {
+        draft.netrunner = true;
+      }
     }),
 
   removeCard: (kind, id) =>
@@ -359,6 +439,10 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
       draft.selections[key] = draft.selections[key].filter(
         (candidate) => candidate !== id,
       );
+      if (kind === "specialty" && id === NETRUNNER_SPECIALTY_ID) {
+        draft.netrunner = false;
+        draft.selections.quickhackIds = [];
+      }
     }),
 
   replaceCard: (kind, oldId, newId) =>
@@ -370,6 +454,10 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
       const ids = draft.selections[key];
       if (!ids.includes(oldId) || ids.includes(newId)) return;
       draft.selections[key] = ids.map((id) => (id === oldId ? newId : id));
+      if (kind === "specialty") {
+        draft.netrunner = draft.selections.specialtyIds.includes(NETRUNNER_SPECIALTY_ID);
+        if (!draft.netrunner) draft.selections.quickhackIds = [];
+      }
     }),
 
   setUltimate: (tier, id) =>

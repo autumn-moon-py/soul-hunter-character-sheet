@@ -59,4 +59,4 @@ curl -s https://sh-cf.subrecovery.top/ | grep app-version
 
 ## 拓展
 
-边缘人扮演指南、侠界之旅联动、刘航的枪术大全、韦迟的符咒手册。
+边缘人、边缘行者、侠界之旅联动、刘航的枪术大全、韦迟的符咒手册。

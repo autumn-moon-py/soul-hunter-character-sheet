@@ -41,6 +41,7 @@ describe("derive", () => {
     expect(derived.quotas).toEqual({
       martialArts: 2,
       spells: 4,
+      quickhacks: 4,
       specialties: 0,
       ultimates: 0,
       imprints: 0,

@@ -18,9 +18,11 @@ import {
   strengthFromValue,
 } from "./grades";
 import {
+  cyberwareSlotsMax,
   freeImprintQuota,
   imprintQuota,
   martialQuota,
+  quickhackQuota,
   spellQuota,
   specialtyQuota,
   styleActionQuota,
@@ -122,7 +124,9 @@ export function derive(
         character.style,
         character.expansions,
       ),
+      quickhacks: quickhackQuota(mind),
     },
+    cyberwareSlotsMax: cyberwareSlotsMax(body),
     baseSpellIds,
     unlocked,
   };

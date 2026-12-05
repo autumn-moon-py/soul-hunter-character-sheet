@@ -6,15 +6,17 @@ describe("content catalog", () => {
   it("contains the expected number of entries", () => {
     expect(catalog.martialArts).toHaveLength(71);
     expect(catalog.spells).toHaveLength(145);
+    expect(catalog.quickhacks).toHaveLength(18);
     expect(catalog.imprints).toHaveLength(26);
-    expect(catalog.specialties).toHaveLength(29);
+    expect(catalog.specialties).toHaveLength(30);
     expect(catalog.ultimates).toHaveLength(10);
-    expect(catalog.styleActions).toHaveLength(71);
-    expect(catalog.styles).toHaveLength(15);
+    expect(catalog.styleActions).toHaveLength(82);
+    expect(catalog.styles).toHaveLength(17);
     expect(catalog.bonds).toHaveLength(48);
     expect(catalog.edgeBonds).toHaveLength(32);
+    expect(catalog.runnerBonds).toHaveLength(24);
     expect(catalog.karmaTags).toHaveLength(16);
-    expect(catalog.expansions).toHaveLength(1);
+    expect(catalog.expansions).toHaveLength(2);
   });
 
   it("marks default expansion content with its source", () => {
@@ -30,6 +32,7 @@ describe("content catalog", () => {
     const total =
       catalog.martialArts.length +
       catalog.spells.length +
+      catalog.quickhacks.length +
       catalog.imprints.length +
       catalog.specialties.length +
       catalog.ultimates.length +

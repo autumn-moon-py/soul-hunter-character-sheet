@@ -35,6 +35,8 @@ function cardsOfKind(kind: CardKind): AnyContentCard[] {
       return catalog.martialArts;
     case "spell":
       return catalog.spells;
+    case "quickhack":
+      return catalog.quickhacks;
     case "specialty":
       return catalog.specialties;
     case "imprint":
@@ -51,6 +53,9 @@ function cardText(card: AnyContentCard): string {
   if (card.kind === "spell") {
     return [card.name, card.category, card.type, card.cost, card.target, card.effect, card.flavor ?? ""].join(" ");
   }
+  if (card.kind === "quickhack") {
+    return [card.name, card.rarity, card.type, card.cost, card.target, card.effect].join(" ");
+  }
   if (card.kind === "specialty" || card.kind === "imprint") {
     return [card.name, card.description].join(" ");
   }
@@ -58,6 +63,7 @@ function cardText(card: AnyContentCard): string {
 }
 
 const SPELL_CATEGORIES = ["符箓", "祷诀", "凭术", "阵法", "基础"] as const;
+const QUICKHACK_RARITIES = ["罕见", "稀有", "史诗", "传说"] as const;
 
 /** 混合型术法（如「效果术法/攻击术法【体魄】」）同时归入两类 */
 function matchesSpellType(type: string, filter: "effect" | "attack"): boolean {
@@ -109,6 +115,9 @@ function canAddCard(
   if (card.kind === "spell" && card.secret && !isSecretAllowed("mind", character.attributes.mind)) {
     return false;
   }
+  if (card.kind === "quickhack" && character.attributes.mind < card.minMind) {
+    return false;
+  }
   return true;
 }
 
@@ -128,6 +137,9 @@ function canReplaceCard(
   if (card.kind === "spell" && card.secret && !isSecretAllowed("mind", character.attributes.mind)) {
     return false;
   }
+  if (card.kind === "quickhack" && character.attributes.mind < card.minMind) {
+    return false;
+  }
   return true;
 }
 
@@ -145,7 +157,7 @@ const CardRow = memo(function CardRow({
   onToggle: (id: string) => void;
 }) {
   const effect =
-    card.kind === "martial" || card.kind === "spell"
+    card.kind === "martial" || card.kind === "spell" || card.kind === "quickhack"
       ? card.effect
       : card.kind === "specialty" || card.kind === "imprint"
         ? card.description
@@ -170,6 +182,8 @@ const CardRow = memo(function CardRow({
             {expansionName ? <MetaBadge>{expansionName}</MetaBadge> : null}
             {card.kind === "spell" ? <MetaBadge>{card.category}</MetaBadge> : null}
             {card.kind === "spell" ? <MetaBadge>{card.type}</MetaBadge> : null}
+            {card.kind === "quickhack" ? <MetaBadge>{card.rarity}</MetaBadge> : null}
+            {card.kind === "quickhack" ? <MetaBadge>{card.type}</MetaBadge> : null}
           </div>
           <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
             {"cost" in card ? <span>消耗：{card.cost}</span> : null}
@@ -231,6 +245,7 @@ export function CardPicker({
   const [spellTypeFilter, setSpellTypeFilter] = useState("all");
   const [secretFilter, setSecretFilter] = useState("all");
   const [costFilter, setCostFilter] = useState("all");
+  const [rarityFilter, setRarityFilter] = useState("all");
   const showTypeFilters = kind === "spell" || kind === "martial";
   const [isTwoColumn, setIsTwoColumn] = useState(true);
 
@@ -244,6 +259,7 @@ export function CardPicker({
     setSpellTypeFilter("all");
     setSecretFilter("all");
     setCostFilter("all");
+    setRarityFilter("all");
   }, [open]);
 
   useEffect(() => {
@@ -288,6 +304,14 @@ export function CardPicker({
       ) {
         return false;
       }
+      if (
+        kind === "quickhack" &&
+        card.kind === "quickhack" &&
+        rarityFilter !== "all" &&
+        card.rarity !== rarityFilter
+      ) {
+        return false;
+      }
       if (kind === "martial" && card.kind === "martial") {
         if (typeFilter === "support" && !card.support) return false;
         if (typeFilter === "normal" && card.support) return false;
@@ -311,7 +335,7 @@ export function CardPicker({
         ? canAddCard(character, kind, card, addQuota, selected) || selected
         : true;
     });
-  }, [addQuota, allCards, character, hideSelected, kind, onlyAvailable, query, replaceId, showTypeFilters, secretFilter, spellTypeFilter, typeFilter, costFilter]);
+  }, [addQuota, allCards, character, hideSelected, kind, onlyAvailable, query, replaceId, showTypeFilters, secretFilter, spellTypeFilter, typeFilter, costFilter, rarityFilter]);
 
   const handleToggle = useCallback(
     (cardId: string) => {
@@ -362,6 +386,21 @@ export function CardPicker({
         </DialogHeader>
 
         <div className="flex flex-wrap items-center gap-2 border-b px-5 py-3">
+          {kind === "quickhack" ? (
+            <Select value={rarityFilter} onValueChange={setRarityFilter}>
+              <SelectTrigger className="h-9 w-[108px] text-xs" aria-label="稀有度筛选">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">全部稀有度</SelectItem>
+                {QUICKHACK_RARITIES.map((rarity) => (
+                  <SelectItem key={rarity} value={rarity}>
+                    {rarity}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          ) : null}
           {showTypeFilters ? (
             <>
               <Select value={typeFilter} onValueChange={setTypeFilter}>

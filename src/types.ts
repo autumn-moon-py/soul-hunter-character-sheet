@@ -57,8 +57,24 @@ export interface SoulHunterSelections {
   spellIds: string[];
   specialtyIds: string[];
   imprintIds: string[];
+  /** 边缘行者：快速破解；旧存档没有这个字段 */
+  quickhackIds: string[];
   ultimateTier1Id?: string;
   ultimateTier2Id?: string;
+}
+
+export type CyberwareCategory = "攻击" | "防御" | "感知" | "机动" | "网络" | "支援";
+
+/** 边缘行者：玩家自定义的义体 */
+export interface CyberwareItem {
+  id: string;
+  name: string;
+  /** 普通义体 1 槽，强化义体 2 槽 */
+  slots: 1 | 2;
+  categories: CyberwareCategory[];
+  description: string;
+  /** 过载协议后烧毁；义体医生修复前无法再次激活 */
+  broken?: boolean;
 }
 
 export interface SoulHunterSoulWeapon {
@@ -117,6 +133,10 @@ export interface SoulHunterCharacter {
   karmaTags?: SoulHunterKarmaTag[];
   /** 边缘人：本次狩魂事件累计的事件业力，事件结束后清零 */
   eventKarma?: number;
+  /** 边缘行者：义体列表；旧存档没有这个字段 */
+  cyberware?: CyberwareItem[];
+  /** 边缘行者：网行者以快速破解替代术法 */
+  netrunner?: boolean;
   /** 狩魂者口袋：自由记录的携带物 */
   pockets?: string;
   resources: SoulHunterResources;
@@ -141,6 +161,8 @@ export interface Quotas {
   experienceTags: number;
   /** 风格动作 + 通用超灵觉醒 */
   styleActions: number;
+  /** 边缘行者：快速破解数量上限 */
+  quickhacks: number;
 }
 
 export interface DerivedStats {
@@ -158,6 +180,8 @@ export interface DerivedStats {
   skillPointsSpent: number;
   skillPointsRemaining: number;
   quotas: Quotas;
+  /** 边缘行者：义体插槽上限 = 2 + 体魄强度 */
+  cyberwareSlotsMax: number;
   /** 当前角色应具备的天生术法 ID */
   baseSpellIds: string[];
   /** 当前灵识/属性解锁的里程碑 */
@@ -201,6 +225,20 @@ export interface SpellCard extends ContentCardBase {
   target: string;
   effect: string;
   flavor?: string;
+}
+
+export type QuickhackRarity = "罕见" | "稀有" | "史诗" | "传说";
+
+/** 边缘行者：快速破解，独立于术法的卡池 */
+export interface QuickhackCard extends ContentCardBase {
+  kind: "quickhack";
+  rarity: QuickhackRarity;
+  /** 学习所需的智慧下限 */
+  minMind: number;
+  cost: string;
+  target: string;
+  type: string;
+  effect: string;
 }
 
 export interface ImprintCard extends ContentCardBase {
@@ -265,6 +303,7 @@ export interface KarmaTagDefinition {
 export type AnyContentCard =
   | MartialCard
   | SpellCard
+  | QuickhackCard
   | ImprintCard
   | SpecialtyCard
   | UltimateCard
@@ -274,6 +313,7 @@ export type AnyContentCard =
 export interface ContentCatalog {
   martialArts: MartialCard[];
   spells: SpellCard[];
+  quickhacks: QuickhackCard[];
   imprints: ImprintCard[];
   specialties: SpecialtyCard[];
   ultimates: UltimateCard[];
@@ -281,6 +321,7 @@ export interface ContentCatalog {
   styles: StyleDefinition[];
   bonds: BondDefinition[];
   edgeBonds: BondDefinition[];
+  runnerBonds: BondDefinition[];
   karmaTags: KarmaTagDefinition[];
   expansions: Array<{ id: string; name: string }>;
   byId: Map<string, AnyContentCard>;

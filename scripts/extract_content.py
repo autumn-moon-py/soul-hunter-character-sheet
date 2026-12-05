@@ -36,7 +36,7 @@ OUT = Path(__file__).resolve().parent.parent / "content"
 EDGE_EXPANSION = "edge-dweller"
 
 EXPANSIONS = [
-    {"id": EDGE_EXPANSION, "name": "边缘人扮演指南"},
+    {"id": EDGE_EXPANSION, "name": "边缘人"},
 ]
 
 RULES_META = {

@@ -79,6 +79,16 @@ export function cardSummary(entry: CatalogEntry): Record<string, unknown> {
         target: entry.target,
         effect: truncate(entry.effect),
       };
+    case "quickhack":
+      return {
+        ...base,
+        rarity: entry.rarity,
+        minMind: entry.minMind,
+        type: entry.type,
+        cost: entry.cost,
+        target: entry.target,
+        effect: truncate(entry.effect),
+      };
     case "imprint":
     case "specialty":
       return { ...base, description: truncate(entry.description) };

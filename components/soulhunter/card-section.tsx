@@ -50,11 +50,16 @@ function cardMeta(card: AnyContentCard): string {
   if (card.kind === "spell") {
     return `${card.type} · ${card.category} · 消耗 ${card.cost} · 目标 ${card.target}`;
   }
+  if (card.kind === "quickhack") {
+    return `${card.rarity} · ${card.type} · 消耗 ${card.cost} · 目标 ${card.target}`;
+  }
   return "";
 }
 
 function cardBody(card: AnyContentCard): string {
-  if (card.kind === "martial" || card.kind === "spell") return card.effect;
+  if (card.kind === "martial" || card.kind === "spell" || card.kind === "quickhack") {
+    return card.effect;
+  }
   if (card.kind === "specialty" || card.kind === "imprint") return card.description;
   return "";
 }
@@ -79,6 +84,8 @@ function CardEntry({
   const [expanded, setExpanded] = useState(false);
   const body = cardBody(card);
   const long = body.length > 48;
+  // 专长的展开/收起放到标题右侧，紧挨替换按钮
+  const topExpand = compact && kind === "specialty" && long;
 
   return (
     <article className={cn("group rounded border border-paper-line", compact ? "p-1" : "p-1.5")}>
@@ -90,6 +97,17 @@ function CardEntry({
           ) : null}
           {"secret" in card && card.secret ? (
             <span className="text-pc-xs text-ink-hint">秘传</span>
+          ) : null}
+          {topExpand ? (
+            <button
+              type="button"
+              data-export-expand
+              data-export-label
+              className="shrink-0 text-pc-xs text-ink-hint hover:text-ink-soft"
+              onClick={() => setExpanded((value) => !value)}
+            >
+              {expanded ? "收起" : "展开"}
+            </button>
           ) : null}
           {removable ? (
             <span className="hidden items-center gap-1 group-hover:flex">
@@ -114,10 +132,10 @@ function CardEntry({
       </div>
 
       {compact ? (
-        (meta || long) ? (
+        (meta || (long && !topExpand)) ? (
           <div className="flex items-baseline justify-between gap-2 text-pc-xs text-ink-muted">
             <span className="min-w-0">{meta}</span>
-            {long ? (
+            {long && !topExpand ? (
               <button
                 type="button"
                 data-export-expand
@@ -282,6 +300,7 @@ export function CardSection({
           <span className="tabular-nums">
             {kind === "martial" ? `强度 ${derived.strengths.body} · ` : null}
             {kind === "spell" ? `强度 ${derived.strengths.mind} · ` : null}
+            {kind === "quickhack" ? `强度 ${derived.strengths.mind} · ` : null}
             {quota.used} / {quota.max}
           </span>
         }

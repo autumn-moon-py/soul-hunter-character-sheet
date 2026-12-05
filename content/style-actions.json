@@ -994,6 +994,116 @@
         "sheet": "时髦动作",
         "row": 95
       }
+    },
+    {
+      "id": "styleAction.通用.运算超载",
+      "kind": "styleAction",
+      "name": "运算超载",
+      "style": "通用",
+      "cost": 1,
+      "effect": "在任何需要进行行动检定的时刻，当你发觉常规的力量已不足以撕裂眼前的绝境时，你可以主动宣告进行【算力汲取】。\n【算力汲取】：你每主动消耗 1 点生命值，便能立即获得 2 点临时的灵力值。这些灵力值可以突破你的灵力上限，但必须在当前行动内使用完毕，行动结束后未消耗的临时灵力值将直接消散。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
+    },
+    {
+      "id": "styleAction.逆秩狂澜.藏怒宿怨",
+      "kind": "styleAction",
+      "name": "藏怒宿怨",
+      "style": "逆秩狂澜",
+      "cost": 5,
+      "effect": "在任意时刻，你使自己的逆秩点数归为 0 点，对自身造成【强化攻击 X】（X=一半逆秩点数，向下取整）。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
+    },
+    {
+      "id": "styleAction.逆秩狂澜.逆流而上",
+      "kind": "styleAction",
+      "name": "逆流而上",
+      "style": "逆秩狂澜",
+      "cost": 10,
+      "effect": "在任意时刻，你获得 3 点逆秩点数。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
+    },
+    {
+      "id": "styleAction.逆秩狂澜.绝地反噬",
+      "kind": "styleAction",
+      "name": "绝地反噬",
+      "style": "逆秩狂澜",
+      "cost": 15,
+      "effect": "当你即将退场时，你将自己的逆秩点数归为 0 点，对自身造成 X 次【恢复 1】（X=逆秩点数）。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
+    },
+    {
+      "id": "styleAction.逆秩狂澜.以血还牙",
+      "kind": "styleAction",
+      "name": "以血还牙",
+      "style": "逆秩狂澜",
+      "cost": 20,
+      "effect": "当你的逆秩点数增加时，你可以立即执行一次行动。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
+    },
+    {
+      "id": "styleAction.逆秩狂澜.血债血偿",
+      "kind": "styleAction",
+      "name": "血债血偿",
+      "style": "逆秩狂澜",
+      "cost": 25,
+      "effect": "在任意时刻，你使自己的逆秩点数减半，你的其他时髦动作的时髦值消耗减半（向下取整），且无法再获取逆秩点数直到你完成一次断章。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
+    },
+    {
+      "id": "styleAction.钢铁义躯.过载点火",
+      "kind": "styleAction",
+      "name": "过载点火",
+      "style": "钢铁义躯",
+      "cost": 5,
+      "effect": "在任意时刻，你对自身造成【强化防御 2】。若你在本场景中已经激活过至少一个防御类别的【义体标签】，你改为对自身造成【强化防御 4】。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
+    },
+    {
+      "id": "styleAction.钢铁义躯.紧急维护",
+      "kind": "styleAction",
+      "name": "紧急维护",
+      "style": "钢铁义躯",
+      "cost": 10,
+      "effect": "在任意时刻，你可以立即修复一件烧毁的【义体】。此外，你对自身造成【恢复 2】。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
+    },
+    {
+      "id": "styleAction.钢铁义躯.义体轰鸣",
+      "kind": "styleAction",
+      "name": "义体轰鸣",
+      "style": "钢铁义躯",
+      "cost": 15,
+      "effect": "你进行一次攻击检定时，可以额外激活一件义体，即使它本场景已经激活过。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
+    },
+    {
+      "id": "styleAction.钢铁义躯.钢铁洪流",
+      "kind": "styleAction",
+      "name": "钢铁洪流",
+      "style": "钢铁义躯",
+      "cost": 20,
+      "effect": "你可以立即激活一件义体（即使它本场景已经激活过），同时在本轮次内，你受到的所有【物理伤害】的效果等级减少 2 级。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
+    },
+    {
+      "id": "styleAction.钢铁义躯.至高机躯",
+      "kind": "styleAction",
+      "name": "至高机躯",
+      "style": "钢铁义躯",
+      "cost": 25,
+      "effect": "当你的生命值将要变为 0，你可以启动此时髦动作。你本场景中激活过的所有义体全部烧毁，每 1 件烧毁的义体都会对你造成【恢复 1】与【强化攻击 1】。",
+      "expansion": "edge-runner",
+      "sourceExpansion": null
     }
   ],
   "styles": [
@@ -1005,9 +1115,11 @@
       "sourceExpansion": null,
       "description": "",
       "actionIds": [
-        "styleAction.通用.超灵觉醒"
+        "styleAction.通用.超灵觉醒",
+        "styleAction.通用.运算超载"
       ],
       "costs": [
+        1,
         50
       ]
     },
@@ -1310,6 +1422,50 @@
         "styleAction.大巧不工.诛心真言",
         "styleAction.大巧不工.杀局已定",
         "styleAction.大巧不工.凌绝九霄"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.逆秩狂澜",
+      "kind": "style",
+      "name": "逆秩狂澜",
+      "expansion": "edge-runner",
+      "sourceExpansion": null,
+      "description": "逆秩计数器：选择本风格后，当你受到其他敌对单位造成的【伤害】效果后，你获得等同于效果等级的逆秩点数。",
+      "actionIds": [
+        "styleAction.逆秩狂澜.藏怒宿怨",
+        "styleAction.逆秩狂澜.逆流而上",
+        "styleAction.逆秩狂澜.绝地反噬",
+        "styleAction.逆秩狂澜.以血还牙",
+        "styleAction.逆秩狂澜.血债血偿"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "id": "style.钢铁义躯",
+      "kind": "style",
+      "name": "钢铁义躯",
+      "expansion": "edge-runner",
+      "sourceExpansion": null,
+      "description": "",
+      "actionIds": [
+        "styleAction.钢铁义躯.过载点火",
+        "styleAction.钢铁义躯.紧急维护",
+        "styleAction.钢铁义躯.义体轰鸣",
+        "styleAction.钢铁义躯.钢铁洪流",
+        "styleAction.钢铁义躯.至高机躯"
       ],
       "costs": [
         5,

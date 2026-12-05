@@ -51,6 +51,7 @@ export function createLegalCharacter(): SoulHunterCharacter {
       ],
       specialtyIds: [],
       imprintIds: [],
+      quickhackIds: [],
     },
     experienceTags: ["你能够预判一些鬼怪的行动。"],
     resources: {

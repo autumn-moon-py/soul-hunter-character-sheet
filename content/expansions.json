@@ -2,7 +2,11 @@
   "items": [
     {
       "id": "edge-dweller",
-      "name": "边缘人扮演指南"
+      "name": "边缘人"
+    },
+    {
+      "id": "edge-runner",
+      "name": "边缘行者"
     }
   ]
 }

@@ -49,6 +49,7 @@ export function quotaUsage(
   return {
     martial: usage(martialUsed, derived.quotas.martialArts),
     spell: usage(spellUsed, derived.quotas.spells),
+    quickhack: usage((character.selections.quickhackIds ?? []).length, derived.quotas.quickhacks),
     specialty: usage(character.selections.specialtyIds.length, derived.quotas.specialties),
     imprint: usage(character.selections.imprintIds.length, derived.quotas.imprints),
     ultimate: usage(ultimateUsed, derived.quotas.ultimates),
