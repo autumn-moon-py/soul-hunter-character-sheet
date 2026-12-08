@@ -43,14 +43,20 @@ export function hasSoulWeapon(insight: number, soul: number): boolean {
   return insight >= 12 || soul >= 3;
 }
 
-/** 免费印记：获得灵魂武器时自带 1 枚，之后只能消耗经验锻造 */
+/**
+ * 免费印记：
+ * - 获得灵魂武器时（灵识 12 或心魂 3）自带 1 枚；
+ * - 心魂达到 5（A级）时再获得 1 枚；
+ * - 之后只能消耗经验锻造。
+ */
 export function freeImprintQuota(insight: number, soul: number): number {
+  if (soul >= 5) return 2;
   return hasSoulWeapon(insight, soul) ? 1 : 0;
 }
 
 /**
  * 灵能印记总数上限：不超过心魂强度（规则书 2.6）。
- * 心魂只决定可持有上限，不会额外赠送免费印记。
+ * 心魂 5 之前若觉醒武器保底为 1，心魂达到 5 之后上限为心魂强度。
  */
 export function imprintQuota(insight: number, soul: number): number {
   if (!hasSoulWeapon(insight, soul)) return 0;

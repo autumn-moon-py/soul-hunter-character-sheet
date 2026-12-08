@@ -9,7 +9,7 @@
       "name": "族誉",
       "description": "你的家族在狩魂界中颇有威望，作为一个狩魂者家族，你和你的家人都将这份责任作为最崇高使命执行，而你的行为也总是遵循着家族的教诲。",
       "expansion": null,
-      "experienceTag": ""
+      "experienceTag": "你熟知正统狩魂世家的教诲"
     },
     {
       "id": "bond.家族.衣钵",
@@ -19,7 +19,7 @@
       "name": "衣钵",
       "description": "你在一次整理家族遗物的活动中，得知你久远的祖上曾经有人担任过狩魂者。你继承了这份遗产，希望能够追寻先人的足迹。",
       "expansion": null,
-      "experienceTag": ""
+      "experienceTag": "你掌握一些祖上流传的狩魂心得"
     },
     {
       "id": "bond.家族.家学",
@@ -29,7 +29,7 @@
       "name": "家学",
       "description": "你出生于一个具有狩魂知识体系的家族，从小浸润在家学环境中，被灌输了家族独特的思想、世界观和价值观，看待灵体和狩魂的方式也带有强烈的家族烙印。",
       "expansion": null,
-      "experienceTag": ""
+      "experienceTag": "你熟知世代传承的家族狩魂理论"
     },
     {
       "id": "bond.家族.族宝",
@@ -39,7 +39,7 @@
       "name": "族宝",
       "description": "你的家族拥有一件(或一套)具有特殊力量的核心器物/族宝，其存在与家族的命运紧密交织。族宝的力量是家族的依仗，但其带来力量与庇护的同时，也必然伴随着沉重的代价，这个代价也将伴随你的一生。",
       "expansion": null,
-      "experienceTag": ""
+      "experienceTag": "你了解一些驾驭神秘族宝的诀窍"
     },
     {
       "id": "bond.家族.镇厄",
@@ -49,7 +49,7 @@
       "name": "镇厄",
       "description": "你的家族世代守护着一个邪恶存在的封印，你也即将继承这一使命。为了对抗这个邪恶存在——无论是维持这个封印，或是以防万一要与之战斗，你都必须增强自己的实力。",
       "expansion": null,
-      "experienceTag": ""
+      "experienceTag": "你熟知一些维持古老封印的技巧"
     },
     {
       "id": "bond.家族.遗志",
@@ -59,7 +59,7 @@
       "name": "遗志",
       "description": "你的家人向你揭露了他们作为狩魂者期间秘密进行的一项远大任务，现在这份责任交到你的手上，你承诺要继续完成他们未能完成的这项任务。",
       "expansion": null,
-      "experienceTag": ""
+      "experienceTag": "你了解一些机密狩魂任务的线索"
     },
     {
       "id": "bond.家族.复兴",
@@ -69,7 +69,7 @@
       "name": "复兴",
       "description": "你的家族曾经在狩魂界中极具名望，但一次意外或误会导致你的家族名誉受损，你认为必须恢复自己家族的荣光——以一个出色的狩魂者的身份。",
       "expansion": null,
-      "experienceTag": ""
+      "experienceTag": "你了解一些狩魂名门的过往秘辛"
     },
     {
       "id": "bond.家族.血仇",
@@ -79,7 +79,7 @@
       "name": "血仇",
       "description": "你的家族毁于一个强大的敌人之手。作为家族中唯一的幸存者，你必须找到你家族的仇人，并为你的族人报仇雪恨。",
       "expansion": null,
-      "experienceTag": ""
+      "experienceTag": "你熟悉致命强敌留下的灵力痕迹"
     },
     {
       "id": "bond.关系.引路",
@@ -89,7 +89,7 @@
       "name": "引路",
       "description": "你被意外卷入一次狩魂活动中，但幸运得到了一位强劲的狩魂者的帮助。通过他，你了解到狩魂界，为了能够成为和他一样的人，你开始进行自我训练。",
       "expansion": null,
-      "experienceTag": ""
+      "experienceTag": "你掌握一些前辈指点的避险技巧"
     },
     {
       "id": "bond.关系.孽缘",
@@ -99,7 +99,7 @@
       "name": "孽缘",
       "description": "你和你一位重要之人失去了联系，你发现他的失踪和灵异现象或神秘事件有关。在寻找他的过程中你逐渐觉醒了灵识，并成为一名狩魂者。",
       "expansion": null,
-      "experienceTag": ""
+      "experienceTag": "你熟悉追查离奇失踪事件的线索"
     },
     {
       "id": "bond.关系.仰慕",

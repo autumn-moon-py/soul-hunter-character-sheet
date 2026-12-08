@@ -362,11 +362,27 @@ def parse_styles(wb: openpyxl.Workbook) -> tuple[list[dict[str, Any]], list[dict
     return actions, derived
 
 
+FALLBACK_BOND_TAGS: dict[str, str] = {
+    "族誉": "你熟知正统狩魂世家的教诲",
+    "衣钵": "你掌握一些祖上流传的狩魂心得",
+    "家学": "你熟知世代传承的家族狩魂理论",
+    "族宝": "你了解一些驾驭神秘族宝的诀窍",
+    "镇厄": "你熟知一些维持古老封印的技巧",
+    "遗志": "你了解一些机密狩魂任务的线索",
+    "复兴": "你了解一些狩魂名门的过往秘辛",
+    "血仇": "你熟悉致命强敌留下的灵力痕迹",
+    "引路": "你掌握一些前辈指点的避险技巧",
+    "孽缘": "你熟悉追查离奇失踪事件的线索",
+}
+
+
 def parse_bond_tags() -> dict[str, str]:
     """2.6 的羁绊—经历标签示例表，用于建卡时自动带入标签"""
     path = RULES / "2 第二章 成为狩魂者" / "2.6 提升你的狩魂者.md"
+    tags: dict[str, str] = dict(FALLBACK_BOND_TAGS)
+    if not path.exists():
+        return tags
     text = path.read_text(encoding="utf-8")
-    tags: dict[str, str] = {}
     in_table = False
     for line in text.splitlines():
         if line.startswith("| 羁绊 |"):

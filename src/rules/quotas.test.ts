@@ -60,12 +60,12 @@ describe("quotas", () => {
     expect(imprintQuota(18, 9)).toBe(4);
   });
 
-  it("grants a single free imprint when the soul weapon awakens", () => {
+  it("grants free imprints upon soul weapon awakening and soul reaching 5", () => {
     expect(freeImprintQuota(9, 2)).toBe(0);
     expect(freeImprintQuota(12, 1)).toBe(1);
     expect(freeImprintQuota(9, 4)).toBe(1);
-    expect(freeImprintQuota(9, 5)).toBe(1);
-    expect(freeImprintQuota(18, 9)).toBe(1);
+    expect(freeImprintQuota(9, 5)).toBe(2);
+    expect(freeImprintQuota(18, 9)).toBe(2);
   });
 
   it("counts style actions with universal actions", () => {
