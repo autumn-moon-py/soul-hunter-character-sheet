@@ -427,7 +427,7 @@ function AttributesBlock() {
           <span className={resourceClass}>{character.resources.stylePoints ?? 0}</span>
         </Line>
         <Line label="道具" labelWidth={44}>
-          <span className={resourceClass}>{character.resources.itemPoints ?? 0}</span>
+          <span className={resourceClass}>{derived.itemPointsMax}</span>
         </Line>
       </div>
     </Block>

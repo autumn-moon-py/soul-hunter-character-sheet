@@ -164,7 +164,10 @@ body > .paper { margin: 0 auto 14px; }
 }
 .pc-combobox-static.is-center { justify-content: center; }
 .pc-combobox-static[data-placeholder] { color: #8b8474; }
-.export-locked { pointer-events: none; }
+/* 导出页允许划选文本：只读字段保留指针事件，禁用编辑靠 readonly */
+body { user-select: text; -webkit-user-select: text; }
+.paper input:not([type="checkbox"]), .paper textarea { user-select: text; -webkit-user-select: text; }
+.export-locked { pointer-events: auto; cursor: text; }
 /* 测量打印页高时临时强制桌面宽屏栅格，避免窄窗口把纸面量成单列 */
 .export-measuring body { width: 1280px; }
 .export-measuring .paper { width: 1280px; max-width: none; }

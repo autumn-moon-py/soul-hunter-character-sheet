@@ -29,4 +29,11 @@ describe("骰娘录卡指令", () => {
 
     expect(buildDiceBotCommand(character)).toContain("事件业力4");
   });
+
+  it("有备而来时道具点上限提升为 4 并写入指令", () => {
+    const character = createLegalCharacter();
+    character.selections.specialtyIds = ["specialty.有备而来"];
+
+    expect(buildDiceBotCommand(character)).toContain("道具点4");
+  });
 });

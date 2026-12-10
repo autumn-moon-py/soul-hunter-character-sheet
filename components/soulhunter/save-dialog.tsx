@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type DragEvent } from "react";
 import { Copy, FileCode2, Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,6 +40,14 @@ function formatTime(timestamp: number): string {
   });
 }
 
+function isHtmlFile(file: File): boolean {
+  return /\.html?$/i.test(file.name);
+}
+
+function hasFilePayload(event: DragEvent): boolean {
+  return Array.from(event.dataTransfer?.types ?? []).includes("Files");
+}
+
 export function SaveDialog({
   open,
   onOpenChange,
@@ -54,6 +62,7 @@ export function SaveDialog({
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [importError, setImportError] = useState<string | null>(null);
+  const [dropActive, setDropActive] = useState(false);
   const htmlInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -62,6 +71,7 @@ export function SaveDialog({
     setCurrentId(getCurrentSaveId());
     setRenamingId(null);
     setImportError(null);
+    setDropActive(false);
   }, [open]);
 
   const createNew = () => {
@@ -90,6 +100,44 @@ export function SaveDialog({
       return;
     }
     adoptImported(result.character);
+  };
+
+  const handleDragEnter = (event: DragEvent<HTMLDivElement>) => {
+    if (!hasFilePayload(event)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setDropActive(true);
+  };
+
+  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
+    if (!hasFilePayload(event)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+    setDropActive(true);
+  };
+
+  const handleDragLeave = (event: DragEvent<HTMLDivElement>) => {
+    if (!hasFilePayload(event)) return;
+    event.stopPropagation();
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setDropActive(false);
+    }
+  };
+
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
+    const files = Array.from(event.dataTransfer?.files ?? []);
+    if (!files.length) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setDropActive(false);
+
+    const file = files.find(isHtmlFile);
+    if (!file) {
+      setImportError("请拖入导出的角色卡 HTML 文件。");
+      return;
+    }
+    void handleHtmlFile(file);
   };
 
   const switchTo = (id: string) => {
@@ -153,7 +201,18 @@ export function SaveDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="dialog-surface grid-cols-1 gap-0 w-[min(560px,calc(100vw-1rem))] p-0">
+      <DialogContent
+        className="dialog-surface grid-cols-1 gap-0 w-[min(560px,calc(100vw-1rem))] p-0"
+        onDragEnter={handleDragEnter}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+      >
+        {dropActive ? (
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-lg border-2 border-dashed border-sky-400 bg-sky-50/90 text-sm font-medium text-sky-700">
+            松开以导入角色卡 HTML
+          </div>
+        ) : null}
         <DialogHeader className="border-b px-5 py-3">
           <DialogTitle className="text-base">存档管理</DialogTitle>
         </DialogHeader>
@@ -300,6 +359,9 @@ export function SaveDialog({
           {importError ? (
             <p className="mt-2 text-xs text-destructive">{importError}</p>
           ) : null}
+          <p className="mt-2 text-center text-[11px] text-muted-foreground">
+            也可以把导出的 HTML 存档直接拖入此窗口导入。
+          </p>
         </div>
 
         <input
