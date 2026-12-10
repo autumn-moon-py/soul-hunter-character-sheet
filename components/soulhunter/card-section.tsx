@@ -43,6 +43,15 @@ function baseIdsOf(
   return [];
 }
 
+/** 凝爆/超感还没按智慧档位选齐：低于 5 时二选一，高于等于 5 时两张都要 */
+function hasUnchosenBaseSpell(character: SoulHunterCharacter): boolean {
+  const ids = character.selections.spellIds;
+  if (character.attributes.mind >= 5) {
+    return CHOICE_BASE_SPELL_IDS.some((id) => !ids.includes(id));
+  }
+  return !CHOICE_BASE_SPELL_IDS.some((id) => ids.includes(id));
+}
+
 function cardMeta(card: AnyContentCard): string {
   if (card.kind === "martial") {
     return `消耗 ${card.cost} · 目标 ${card.target} · 灵能力辅助：${card.support ? "可" : "不可"}`;
@@ -224,7 +233,10 @@ export function CardSection({
   });
   // 灵能印记：只有免费位可以在角色卡上直接选，其余需在成长面板花经验锻造
   const freeMax = kind === "imprint" ? derived.quotas.freeImprints : quota.max;
-  const canAdd = quota.used < freeMax;
+  // 天生术法不占自选名额，即使自选已满也要保留入口，避免卡在“先删一张再补天生”
+  const canAdd =
+    quota.used < freeMax ||
+    (kind === "spell" && hasUnchosenBaseSpell(character));
 
   const openPicker = (target?: string) => {
     setReplaceId(target);
