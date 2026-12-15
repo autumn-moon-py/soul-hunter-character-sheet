@@ -39,6 +39,7 @@ export function createInitialCharacter(id = "local-character"): SoulHunterCharac
     karmaTags: [],
     eventKarma: 0,
     cyberware: [],
+    items: [],
     netrunner: false,
     resources: {
       stylePoints: 10,

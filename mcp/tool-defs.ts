@@ -1,5 +1,6 @@
 import { validate } from "../src/rules/validate";
 import { simulateOps, type CharacterOperation } from "../src/rules/operations";
+import { createCyberwareId } from "../src/rules/cyberware";
 import type { SoulHunterCharacter, ValidationIssue } from "../src/types";
 import { analyzeBuild } from "./core/analyze";
 import { getCards, searchCards, type CardKind } from "./core/catalog";
@@ -221,7 +222,10 @@ export const TOOL_DEFS: ToolDef[] = [
       const snapshot = ctx.getSnapshot();
       if (!snapshot) return { ok: false, error: "网页尚未连接，无法提交提案。" };
 
-      const ops = args.ops as unknown as CharacterOperation[];
+      // 新增义体在这里补一个稳定 id，网页应用时沿用，后续才能按 id 编辑或移除
+      const ops = (args.ops as unknown as CharacterOperation[]).map((op) =>
+        op.op === "addCyberware" && !op.id ? { ...op, id: createCyberwareId() } : op,
+      );
       const simulated = simulateOps(snapshot.character, ops);
       const before = snapshot.character;
       const after = simulated.character;

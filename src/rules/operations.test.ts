@@ -97,4 +97,70 @@ describe("simulateOps", () => {
     expect(character.selections.spellIds).toEqual(base.selections.spellIds);
     expect(warnings).toHaveLength(1);
   });
+
+  it("可写入灵魂武器名称、形态与外观", () => {
+    const base = createLegalCharacter();
+    const { character } = simulateOps(base, [
+      { op: "setSoulWeaponField", field: "name", value: "回响" },
+      { op: "setSoulWeaponField", field: "form", value: "短棍" },
+      { op: "setSoulWeaponField", field: "appearance", value: "缠着胶带的旧麦克风" },
+    ]);
+
+    expect(character.soulWeapon).toEqual({
+      name: "回响",
+      form: "短棍",
+      appearance: "缠着胶带的旧麦克风",
+    });
+  });
+
+  it("未启用边缘行者时不写入义体", () => {
+    const base = createLegalCharacter();
+    const { character, warnings } = simulateOps(base, [
+      {
+        op: "addCyberware",
+        id: "c1",
+        name: "皮下护甲",
+        slots: 1,
+        categories: ["防御"],
+        description: "植入皮下的复合装甲层。",
+      },
+    ]);
+
+    expect(character.cyberware ?? []).toHaveLength(0);
+    expect(warnings.length).toBeGreaterThan(0);
+  });
+
+  it("启用边缘行者后可以新增、编辑与移除义体", () => {
+    const base = createLegalCharacter();
+    base.expansions = ["edge-runner"];
+
+    const added = simulateOps(base, [
+      {
+        op: "addCyberware",
+        id: "c1",
+        name: "歧路司义眼",
+        slots: 1,
+        categories: ["感知"],
+        description: "扫描追踪目标。",
+      },
+    ]).character;
+    expect(added.cyberware).toEqual([
+      {
+        id: "c1",
+        name: "歧路司义眼",
+        slots: 1,
+        categories: ["感知"],
+        description: "扫描追踪目标。",
+        broken: false,
+      },
+    ]);
+
+    const updated = simulateOps(added, [
+      { op: "updateCyberware", id: "c1", broken: true, description: "过载烧毁。" },
+    ]).character;
+    expect(updated.cyberware?.[0]).toMatchObject({ broken: true, description: "过载烧毁。" });
+
+    const removed = simulateOps(updated, [{ op: "removeCyberware", id: "c1" }]).character;
+    expect(removed.cyberware ?? []).toHaveLength(0);
+  });
 });

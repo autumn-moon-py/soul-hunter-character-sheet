@@ -4,6 +4,7 @@ import { ABILITY_SPECIALTIES } from "@/src/rules/constants";
 import { CompactUltimateBlock } from "./compact-ultimate";
 import { GrowthPanel } from "./growth-panel";
 import { Block, Paper } from "./paper-kit";
+import { SoulItemsBlock } from "./soul-items-block";
 import { StyleBlock } from "./style-block";
 
 export function PageTwo() {
@@ -12,9 +13,12 @@ export function PageTwo() {
       <div className="space-y-3">
         <div className="print-two-main grid gap-3 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
           <StyleBlock />
-          <div className="print-two-side grid content-start gap-3 sm:grid-cols-2 xl:grid-cols-1">
-            <CompactUltimateBlock tier={1} />
-            <CompactUltimateBlock tier={2} />
+          <div className="print-two-side-wrap">
+            <div className="print-two-side grid content-start gap-3 sm:grid-cols-2 xl:grid-cols-1">
+              <CompactUltimateBlock tier={1} />
+              <CompactUltimateBlock tier={2} />
+              <SoulItemsBlock />
+            </div>
           </div>
         </div>
         <GrowthPanel />

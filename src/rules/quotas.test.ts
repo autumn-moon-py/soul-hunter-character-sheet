@@ -9,6 +9,7 @@ import {
   specialtyQuota,
   styleActionQuota,
   ultimateQuota,
+  universalStyleActions,
 } from "./quotas";
 
 describe("quotas", () => {
@@ -77,5 +78,19 @@ describe("quotas", () => {
     ).toBe(1);
     expect(styleActionQuota(catalog, { mode: "preset", actionIds: [] }, [])).toBe(1);
     expect(styleActionQuota(catalog, { mode: "combined", actionIds: [] }, [])).toBe(6);
+  });
+
+  it("only includes universal actions from enabled expansions", () => {
+    expect(universalStyleActions(catalog, [])).toEqual(["styleAction.通用.超灵觉醒"]);
+    expect(universalStyleActions(catalog, ["edge-runner"])).toEqual([
+      "styleAction.通用.超灵觉醒",
+      "styleAction.通用.运算超载",
+    ]);
+    expect(styleActionQuota(catalog, { mode: "combined", actionIds: [] }, ["edge-runner"])).toBe(7);
+    expect(
+      styleActionQuota(catalog, { mode: "preset", styleId: "style.通用", actionIds: [] }, [
+        "edge-runner",
+      ]),
+    ).toBe(2);
   });
 });

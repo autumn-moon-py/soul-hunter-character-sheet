@@ -18,6 +18,7 @@ export function Block({
   tone = "plain",
   flush = false,
   className,
+  bodyClassName,
 }: {
   title: string;
   meta?: ReactNode;
@@ -26,9 +27,10 @@ export function Block({
   tone?: "plain" | "dark";
   flush?: boolean;
   className?: string;
+  bodyClassName?: string;
 }) {
   return (
-    <section className={cn("paper-block", className)}>
+    <section className={cn("paper-block", className)} data-paper-block={title}>
       <div className={cn("paper-block-title", tone === "dark" && "is-dark")}>
         <span className="truncate">{title}</span>
         {meta || action ? (
@@ -38,7 +40,7 @@ export function Block({
           </span>
         ) : null}
       </div>
-      <div className={cn("paper-block-body", flush && "is-flush")}>{children}</div>
+      <div className={cn("paper-block-body", flush && "is-flush", bodyClassName)}>{children}</div>
     </section>
   );
 }

@@ -10,9 +10,12 @@ import {
 import type {
   AttributeId,
   ContentCatalog,
+  CyberwareCategory,
+  CyberwareItem,
   SkillId,
   SoulHunterCharacter,
 } from "../types";
+import { createCyberwareId } from "./cyberware";
 import { requiredStyleActionIds } from "./quotas";
 
 export type CardOperationKind = "martial" | "spell" | "quickhack" | "specialty" | "imprint";
@@ -39,6 +42,26 @@ export type CharacterOperation =
     }
   | { op: "setExperienceTags"; tags: string[] }
   | { op: "setSoulWeaponName"; value: string }
+  | { op: "setSoulWeaponField"; field: "name" | "form" | "appearance"; value: string }
+  | {
+      op: "addCyberware";
+      id?: string;
+      name: string;
+      slots: 1 | 2;
+      categories: CyberwareCategory[];
+      description: string;
+      broken?: boolean;
+    }
+  | {
+      op: "updateCyberware";
+      id: string;
+      name?: string;
+      slots?: 1 | 2;
+      categories?: CyberwareCategory[];
+      description?: string;
+      broken?: boolean;
+    }
+  | { op: "removeCyberware"; id: string }
   | { op: "setPockets"; value: string }
   | {
       op: "setIdentityField";
@@ -243,6 +266,50 @@ export function simulateOps(
       }
       case "setSoulWeaponName": {
         next.soulWeapon = { ...(next.soulWeapon ?? { name: "" }), name: op.value };
+        break;
+      }
+      case "setSoulWeaponField": {
+        next.soulWeapon = {
+          ...(next.soulWeapon ?? { name: "" }),
+          [op.field]: op.value,
+        };
+        break;
+      }
+      case "addCyberware": {
+        if (!next.expansions.includes(EDGE_RUNNER_EXPANSION_ID)) {
+          warnings.push("未启用边缘行者，跳过义体");
+          break;
+        }
+        const item: CyberwareItem = {
+          id: op.id ?? createCyberwareId(),
+          name: op.name,
+          slots: op.slots,
+          categories: [...op.categories],
+          description: op.description,
+          broken: op.broken ?? false,
+        };
+        next.cyberware = [...(next.cyberware ?? []), item];
+        break;
+      }
+      case "updateCyberware": {
+        const item = next.cyberware?.find((entry) => entry.id === op.id);
+        if (!item) {
+          warnings.push(`跳过不存在的义体：${op.id}`);
+          break;
+        }
+        if (op.name !== undefined) item.name = op.name;
+        if (op.slots !== undefined) item.slots = op.slots;
+        if (op.categories !== undefined) item.categories = [...op.categories];
+        if (op.description !== undefined) item.description = op.description;
+        if (op.broken !== undefined) item.broken = op.broken;
+        break;
+      }
+      case "removeCyberware": {
+        if (!next.cyberware?.some((entry) => entry.id === op.id)) {
+          warnings.push(`跳过不存在的义体：${op.id}`);
+          break;
+        }
+        next.cyberware = next.cyberware.filter((entry) => entry.id !== op.id);
         break;
       }
       case "setPockets": {

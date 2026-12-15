@@ -276,6 +276,31 @@ export function applyOperations(ops: readonly CharacterOperation[]): void {
       case "setSoulWeaponName":
         store.setSoulWeaponField("name", op.value);
         break;
+      case "setSoulWeaponField":
+        store.setSoulWeaponField(op.field, op.value);
+        break;
+      case "addCyberware":
+        store.addCyberware({
+          id: op.id,
+          name: op.name,
+          slots: op.slots,
+          categories: op.categories,
+          description: op.description,
+          broken: op.broken,
+        });
+        break;
+      case "updateCyberware":
+        store.updateCyberware(op.id, {
+          ...(op.name !== undefined ? { name: op.name } : {}),
+          ...(op.slots !== undefined ? { slots: op.slots } : {}),
+          ...(op.categories !== undefined ? { categories: op.categories } : {}),
+          ...(op.description !== undefined ? { description: op.description } : {}),
+          ...(op.broken !== undefined ? { broken: op.broken } : {}),
+        });
+        break;
+      case "removeCyberware":
+        store.removeCyberware(op.id);
+        break;
       case "setPockets":
         store.setPockets(op.value);
         break;

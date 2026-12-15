@@ -36,4 +36,11 @@ describe("骰娘录卡指令", () => {
 
     expect(buildDiceBotCommand(character)).toContain("道具点4");
   });
+
+  it("人名树影时时髦值至少为 20 并写入指令", () => {
+    const character = createLegalCharacter();
+    character.selections.specialtyIds = ["specialty.人名树影"];
+
+    expect(buildDiceBotCommand(character)).toContain("shm20");
+  });
 });

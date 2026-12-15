@@ -1,15 +1,24 @@
 #requires -Version 7.0
 <#
-  狩魂者车卡器本地启动脚本，由根目录 start.bat 调用。
-  用法：pwsh -File scripts\dev.ps1 [menu|start|check|web|ai|stop|logs|health]
+  狩魂者车卡器本地启动脚本，由根目录启动.bat 调用。
+  用法：pwsh -File scripts\dev.ps1 [menu|start|check|web|ai|stop|logs|health] [--clean]
+  --clean：启动网页前先清掉 .next 缓存，用于 dev 卡死或页面反复整页重载
 #>
 
 param(
-  [ValidateSet('menu', 'start', 'check', 'web', 'ai', 'stop', 'logs', 'health')]
-  [string]$Mode = 'menu'
+  [Parameter(Position = 0)]
+  [string]$Mode = 'menu',
+  [Parameter(ValueFromRemainingArguments = $true)]
+  [string[]]$Extra = @()
 )
 
 $ErrorActionPreference = 'Stop'
+
+# --clean 可能跟在模式后面，也可能单独出现，两种都认
+$RawArgs = @($Mode) + @($Extra)
+$Clean = [bool]($RawArgs | Where-Object { $_ -match '^--?clean$' })
+$ValidModes = @('menu', 'start', 'check', 'web', 'ai', 'stop', 'logs', 'health')
+if ($Mode -notin $ValidModes) { $Mode = 'menu' }
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 $LogDir = Join-Path $ProjectRoot 'logs'
@@ -17,6 +26,8 @@ $WebPort = 3000
 $AiPort = 4317
 $WebBase = "http://localhost:$WebPort"
 $AiBase = "http://127.0.0.1:$AiPort"
+# 限制 dev 进程的 V8 堆，避免异常编译时单个进程吃掉几十 GB
+$WebNodeOptions = '--max-old-space-size=4096'
 
 Set-Location $ProjectRoot
 try {
@@ -50,6 +61,47 @@ function Write-Err {
 function Write-Info {
   param([string]$Text)
   Write-Host "      $Text" -ForegroundColor DarkGray
+}
+
+# dev 被强杀或混用 next build 后，.next 缓存可能变脏，导致反复编译、postcss 子进程堆积
+function Clear-NextCache {
+  $nextDir = Join-Path $ProjectRoot '.next'
+  if (-not (Test-Path $nextDir)) {
+    Write-Info '.next 不存在，无需清理'
+    return
+  }
+  $owner = Get-PortOwner -Port $WebPort
+  if ($owner) {
+    Write-Warn "网页仍在运行（PID $($owner.Pid)），先运行 stop 再清理 .next"
+    return
+  }
+  try {
+    Remove-Item -Path $nextDir -Recurse -Force -ErrorAction Stop
+    Write-Ok '已清理 .next 缓存'
+  } catch {
+    Write-Err "清理 .next 失败：$($_.Exception.Message)"
+  }
+}
+
+# 残留的 dev lock 或晚于 dev 缓存的 build 产物，都说明 .next 状态可能不一致
+function Test-NextCacheDirty {
+  $nextDir = Join-Path $ProjectRoot '.next'
+  if (-not (Test-Path $nextDir)) { return $false }
+  # 调用前已确认网页未运行，此时存在 lock 说明上次 dev 异常退出
+  if (Test-Path (Join-Path $nextDir 'dev\lock')) { return $true }
+
+  $buildId = Join-Path $nextDir 'BUILD_ID'
+  $devManifest = Join-Path $nextDir 'dev\build-manifest.json'
+  if (-not (Test-Path $buildId)) { return $false }
+  if (-not (Test-Path $devManifest)) { return $true }
+  return (Get-Item -LiteralPath $buildId).LastWriteTime -gt (Get-Item -LiteralPath $devManifest).LastWriteTime
+}
+
+# 默认启动时自动处理脏缓存，不依赖用户记得传 --clean
+function Clear-NextCacheIfDirty {
+  if (-not (Test-NextCacheDirty)) { return }
+  Write-Warn '检测到 .next 缓存状态不一致，自动清理以避免反复编译和子进程堆积'
+  Clear-NextCache
 }
 
 function Invoke-Npm {
@@ -118,7 +170,7 @@ function Test-Environment {
     }
     Write-Ok '依赖安装完成'
   } else {
-    Write-Warn '依赖未安装，运行 start.bat 或 npm install 安装'
+    Write-Warn '依赖未安装，运行 启动.bat 或 npm install 安装'
   }
 
   $distEntry = Join-Path $ProjectRoot 'mcp\dist\server.js'
@@ -173,6 +225,48 @@ function Get-PortOwner {
     }
   }
   return $null
+}
+
+function Stop-ProcessTree {
+  param([int]$ProcessId)
+  try {
+    taskkill /PID $ProcessId /T /F 2>&1 | Out-Null
+  } catch {
+    Stop-Process -Id $ProcessId -Force -ErrorAction SilentlyContinue
+  }
+}
+
+function Get-DescendantCount {
+  param([int]$RootProcessId)
+
+  $all = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue
+  if (-not $all) { return 0 }
+
+  $children = @{}
+  foreach ($item in $all) {
+    $parentId = [int]$item.ParentProcessId
+    if (-not $children.ContainsKey($parentId)) {
+      $children[$parentId] = [System.Collections.Generic.List[int]]::new()
+    }
+    $children[$parentId].Add([int]$item.ProcessId)
+  }
+
+  $count = 0
+  $stack = [System.Collections.Generic.Stack[int]]::new()
+  $seen = [System.Collections.Generic.HashSet[int]]::new()
+  $stack.Push($RootProcessId)
+  [void]$seen.Add($RootProcessId)
+  while ($stack.Count -gt 0) {
+    $current = $stack.Pop()
+    if (-not $children.ContainsKey($current)) { continue }
+    foreach ($childId in $children[$current]) {
+      if ($seen.Add($childId)) {
+        $count += 1
+        $stack.Push($childId)
+      }
+    }
+  }
+  return $count
 }
 
 function Resolve-PortConflict {
@@ -236,7 +330,8 @@ function Start-BackgroundService {
   param(
     [string]$Name,
     [string[]]$NpmArguments,
-    [string]$LogName
+    [string]$LogName,
+    [string]$NodeOptions
   )
 
   New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
@@ -247,9 +342,21 @@ function Start-BackgroundService {
   $npm = Get-Command npm.cmd -ErrorAction SilentlyContinue
   if (-not $npm) { throw '未找到 npm.cmd，请确认 Node.js 安装完整。' }
 
-  $process = Start-Process -FilePath $npm.Source -ArgumentList $NpmArguments `
-    -WorkingDirectory $ProjectRoot -RedirectStandardOutput $stdout `
-    -RedirectStandardError $stderr -WindowStyle Hidden -PassThru
+  $previousNodeOptions = $env:NODE_OPTIONS
+  if ($NodeOptions) {
+    if ([string]::IsNullOrWhiteSpace($env:NODE_OPTIONS)) {
+      $env:NODE_OPTIONS = $NodeOptions
+    } elseif ($env:NODE_OPTIONS -notmatch '--max-old-space-size') {
+      $env:NODE_OPTIONS = "$($env:NODE_OPTIONS) $NodeOptions"
+    }
+  }
+  try {
+    $process = Start-Process -FilePath $npm.Source -ArgumentList $NpmArguments `
+      -WorkingDirectory $ProjectRoot -RedirectStandardOutput $stdout `
+      -RedirectStandardError $stderr -WindowStyle Hidden -PassThru
+  } finally {
+    $env:NODE_OPTIONS = $previousNodeOptions
+  }
 
   Set-Content -Path (Join-Path $LogDir "$LogName.pid") -Value $process.Id -Encoding ascii
   Write-Info "$Name 启动中，PID $($process.Id)，日志 logs\$LogName.log"
@@ -278,16 +385,32 @@ function Wait-AiReady {
 function Wait-WebReady {
   param(
     [System.Diagnostics.Process]$Process,
-    [int]$TimeoutSeconds = 120
+    [int]$TimeoutSeconds = 120,
+    [int]$MaxChildProcesses = 25,
+    [double]$MinFreeMemoryGB = 4
   )
 
   $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
   while ((Get-Date) -lt $deadline) {
     $status = Get-WebStatus
     if ($status) { return $status }
-    if ($Process -and $Process.HasExited) {
-      Write-Warn "网页进程提前退出（退出码 $($Process.ExitCode)）"
-      return $null
+    if ($Process) {
+      if ($Process.HasExited) {
+        Write-Warn "网页进程提前退出（退出码 $($Process.ExitCode)）"
+        return $null
+      }
+      $childCount = Get-DescendantCount -RootProcessId $Process.Id
+      $freeGB = 0
+      try {
+        $freeGB = (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).FreePhysicalMemory / 1MB
+      } catch {
+        $freeGB = $MinFreeMemoryGB
+      }
+      if ($childCount -gt $MaxChildProcesses -or $freeGB -lt $MinFreeMemoryGB) {
+        Write-Warn ("网页启动异常：子进程 {0} 个，可用内存 {1:N1} GB，已终止进程树" -f $childCount, $freeGB)
+        Stop-ProcessTree -ProcessId $Process.Id
+        return $null
+      }
     }
     Start-Sleep -Milliseconds 800
   }
@@ -327,6 +450,11 @@ function Invoke-StartAll {
     throw '环境检查未通过，请按上面的提示处理后重试。'
   }
 
+  if ($Clean) {
+    Write-Title '清理缓存'
+    Clear-NextCache
+  }
+
   Write-Title '端口与服务检查'
   $health = Get-AiHealth
   $reuseAi = $false
@@ -363,6 +491,7 @@ function Invoke-StartAll {
     $aiProcess = Start-BackgroundService -Name 'AI 服务' -NpmArguments @('run', 'ai') -LogName 'ai'
     $aiHealth = Wait-AiReady -Process $aiProcess -TimeoutSeconds 40
     if (-not $aiHealth) {
+      if (-not $aiProcess.HasExited) { Stop-ProcessTree -ProcessId $aiProcess.Id }
       Write-Err 'AI 服务未能正常启动。'
       Show-LogTail -FileName 'ai.err.log'
       Show-LogTail -FileName 'ai.log'
@@ -372,13 +501,15 @@ function Invoke-StartAll {
   Write-Ok "AI 服务就绪：$AiBase"
 
   if (-not $reuseWeb) {
-    $webProcess = Start-BackgroundService -Name '网页' -NpmArguments @('run', 'dev') -LogName 'web'
+    Clear-NextCacheIfDirty
+    $webProcess = Start-BackgroundService -Name '网页' -NpmArguments @('run', 'dev') -LogName 'web' -NodeOptions $WebNodeOptions
     $webReady = Wait-WebReady -Process $webProcess -TimeoutSeconds 120
     if (-not $webReady) {
+      if (-not $webProcess.HasExited) { Stop-ProcessTree -ProcessId $webProcess.Id }
       Write-Err '网页未能正常启动。'
       Show-LogTail -FileName 'web.err.log'
       Show-LogTail -FileName 'web.log'
-      throw '网页启动失败（AI 服务仍在后台运行，可运行 start.bat stop 停止）。'
+      throw '网页启动失败（AI 服务仍在后台运行，可运行 启动.bat stop 停止）。'
     }
   }
   Write-Ok "网页就绪：$WebBase"
@@ -392,13 +523,18 @@ function Invoke-StartAll {
   Write-Info "AI revision：$($aiHealth.revision)，面板已连接：$($aiHealth.panelConnected)"
   Write-Info "日志目录：$LogDir"
   Write-Info 'MCP：编辑器中的 soul-hunter-ai 会复用此 AI 服务，stdio 入口为 mcp\dist\server.js'
-  Write-Info '停止服务：start.bat stop，或重新运行后选择 6'
+  Write-Info '停止服务：启动.bat stop，或重新运行后选择 6'
 }
 
 function Invoke-StartWeb {
   Write-Title '环境检查'
   if (-not (Test-Environment -AutoFix)) {
     throw '环境检查未通过，请按上面的提示处理后重试。'
+  }
+
+  if ($Clean) {
+    Write-Title '清理缓存'
+    Clear-NextCache
   }
 
   $webStatus = Get-WebStatus
@@ -414,9 +550,11 @@ function Invoke-StartWeb {
   }
 
   Write-Title '启动网页'
-  $webProcess = Start-BackgroundService -Name '网页' -NpmArguments @('run', 'dev') -LogName 'web'
+  Clear-NextCacheIfDirty
+  $webProcess = Start-BackgroundService -Name '网页' -NpmArguments @('run', 'dev') -LogName 'web' -NodeOptions $WebNodeOptions
   $webReady = Wait-WebReady -Process $webProcess -TimeoutSeconds 120
   if (-not $webReady) {
+    if (-not $webProcess.HasExited) { Stop-ProcessTree -ProcessId $webProcess.Id }
     Write-Err '网页未能正常启动。'
     Show-LogTail -FileName 'web.err.log'
     Show-LogTail -FileName 'web.log'
@@ -450,6 +588,7 @@ function Invoke-StartAi {
   $aiProcess = Start-BackgroundService -Name 'AI 服务' -NpmArguments @('run', 'ai') -LogName 'ai'
   $health = Wait-AiReady -Process $aiProcess -TimeoutSeconds 40
   if (-not $health) {
+    if (-not $aiProcess.HasExited) { Stop-ProcessTree -ProcessId $aiProcess.Id }
     Write-Err 'AI 服务未能正常启动。'
     Show-LogTail -FileName 'ai.err.log'
     Show-LogTail -FileName 'ai.log'
@@ -466,7 +605,7 @@ function Invoke-Check {
   Write-Title '环境'
   $envOk = Test-Environment -NeedMcp
   if (-not $envOk) {
-    Write-Warn '环境检查未通过，重新运行 start.bat 可自动补齐依赖。'
+    Write-Warn '环境检查未通过，重新运行 启动.bat 可自动补齐依赖。'
   }
 
   Write-Title '端口'

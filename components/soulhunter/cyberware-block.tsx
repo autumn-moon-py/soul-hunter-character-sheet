@@ -238,12 +238,6 @@ export function CyberwareBlock() {
           />
         ))}
 
-        {!netrunner ? (
-          <div className="rounded border border-dashed border-paper-line px-1.5 py-1 text-pc-xs leading-snug text-ink-hint">
-            在「专长」中选择「网行者」后，可用快速破解替代术法。
-          </div>
-        ) : null}
-
         {remaining > 0 ? (
           <button
             type="button"

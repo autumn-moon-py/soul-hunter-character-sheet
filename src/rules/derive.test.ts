@@ -105,6 +105,17 @@ describe("derive", () => {
     expect(derive(character).itemPointsMax).toBe(4);
   });
 
+  it("applies specialty 人名树影 by raising style points to at least 20", () => {
+    const base = createLegalCharacter();
+    expect(derive(base).stylePoints).toBe(10);
+    const character: SoulHunterCharacter = {
+      ...base,
+      selections: { ...base.selections, specialtyIds: ["specialty.人名树影"] },
+    };
+    expect(derive(character).stylePoints).toBe(20);
+    expect(derive({ ...character, resources: { ...character.resources, stylePoints: 25 } }).stylePoints).toBe(25);
+  });
+
   it("gives a fallback grade for invalid values but keeps raw strengths", () => {
     const character = withAttributes(createLegalCharacter(), { body: 0, mind: 10, soul: 2 }, 9);
     const derived = derive(character);

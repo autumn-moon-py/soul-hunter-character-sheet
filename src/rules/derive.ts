@@ -83,6 +83,11 @@ export function derive(
   // 专长「有备而来」：道具点上限 +1
   const itemPointsMax =
     BASE.itemPoints + (character.selections.specialtyIds.includes("specialty.有备而来") ? 1 : 0);
+  // 专长「人名树影」：每场聚会开始时时髦值低于 20 点则变为 20 点
+  const storedStylePoints = character.resources.stylePoints ?? 0;
+  const stylePoints = character.selections.specialtyIds.includes("specialty.人名树影")
+    ? Math.max(storedStylePoints, 20)
+    : storedStylePoints;
 
   const unlocked = INSIGHT_UNLOCKS.filter(
     (entry) => character.insight >= entry.insight,
@@ -103,6 +108,7 @@ export function derive(
     hpMax,
     mpMax,
     itemPointsMax,
+    stylePoints,
     defense,
     skillBase,
     skills,

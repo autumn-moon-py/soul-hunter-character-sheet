@@ -96,6 +96,27 @@ describe("edge karma", () => {
   });
 });
 
+describe("style universal actions", () => {
+  it("adds 运算超载 when edge-runner is enabled and removes it when disabled", () => {
+    const store = useCharacterStore.getState();
+    store.setCombinedStyle({
+      name: "测试组合",
+      styleIds: ["style.策定山河", "style.玩世不恭"],
+      actionIds: ["styleAction.通用.超灵觉醒"],
+    });
+
+    store.setExpansionEnabled("edge-runner", true);
+    expect(useCharacterStore.getState().character.style.actionIds).toContain(
+      "styleAction.通用.运算超载",
+    );
+
+    store.setExpansionEnabled("edge-runner", false);
+    expect(useCharacterStore.getState().character.style.actionIds).not.toContain(
+      "styleAction.通用.运算超载",
+    );
+  });
+});
+
 describe("base spells", () => {
   it("allows switching the low-mind innate choice", () => {
     const store = useCharacterStore.getState();
@@ -141,5 +162,25 @@ describe("stampbook", () => {
 
     store.removeStampSlot(slots[4].id);
     expect(useCharacterStore.getState().character.stampbook!.slots).toHaveLength(4);
+  });
+});
+
+describe("soul items", () => {
+  it("adds, updates, removes and caps at five items", () => {
+    const store = useCharacterStore.getState();
+    for (let index = 0; index < 6; index += 1) {
+      store.addItem({ name: `道具${index}`, description: "", effect: "效果" });
+    }
+
+    let items = useCharacterStore.getState().character.items!;
+    expect(items).toHaveLength(5);
+    expect(items[0].name).toBe("道具0");
+
+    store.updateItem(items[0].id, { name: "改名", description: "描述" });
+    items = useCharacterStore.getState().character.items!;
+    expect(items[0]).toMatchObject({ name: "改名", description: "描述", effect: "效果" });
+
+    store.removeItem(items[0].id);
+    expect(useCharacterStore.getState().character.items).toHaveLength(4);
   });
 });

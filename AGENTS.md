@@ -16,6 +16,16 @@ npm run ai:build   # 打包 MCP 服务到 mcp/dist
 
 交付前至少跑 `typecheck`、`test`、`build`；涉及界面的改动再用浏览器实际点一遍。
 
+## 本地开发环境与缓存规范
+
+- 本机统一使用 `D:\develop\node` 下的 Node.js 24（v24.14.1），不要切回 nvm 的 Node 22。
+- `next dev` 与 `next build` 不要同时运行；dev 运行期间禁止执行 `npm run build`。
+- 出现以下任一情况时，先停掉占用 3000 端口的 dev 进程，再删除项目根目录的 `.next`，然后重新启动 dev：
+  - 刚执行过 `npm run build`，接下来要启动 dev；
+  - dev 被强杀、崩溃或非正常退出（`.next/dev/lock` 残留）；
+  - 页面反复整页重载、dev 卡死、内存或子进程数异常上涨。
+- 代理排查或启动本地开发时，直接执行对应的清理命令即可，不必调用 `启动.bat`/`scripts/dev.ps1`；也可以使用 `启动.bat start --clean`。`scripts/dev.ps1` 默认启动时也会自动检测脏缓存并清理。
+
 ## 目录
 
 - `app/`：App Router 入口与全局样式 `globals.css`

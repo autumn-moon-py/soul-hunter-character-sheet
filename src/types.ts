@@ -77,6 +77,15 @@ export interface CyberwareItem {
   broken?: boolean;
 }
 
+/** 狩魂道具：玩家自定义物品，名称与效果描述必填 */
+export interface SoulHunterItem {
+  id: string;
+  name: string;
+  /** 可为空；为空时导出 HTML 不展示该字段 */
+  description: string;
+  effect: string;
+}
+
 export interface SoulHunterSoulWeapon {
   name: string;
   form?: string;
@@ -135,6 +144,8 @@ export interface SoulHunterCharacter {
   eventKarma?: number;
   /** 边缘行者：义体列表；旧存档没有这个字段 */
   cyberware?: CyberwareItem[];
+  /** 狩魂道具：旧存档没有这个字段，读取时补空数组 */
+  items?: SoulHunterItem[];
   /** 边缘行者：网行者以快速破解替代术法 */
   netrunner?: boolean;
   /** 狩魂者口袋：自由记录的携带物 */
@@ -173,6 +184,8 @@ export interface DerivedStats {
   mpMax: number;
   /** 道具点上限，受专长影响 */
   itemPointsMax: number;
+  /** 生效的时髦值：专长「人名树影」使聚会开始时至少为 20 点 */
+  stylePoints: number;
   defense: number;
   skillBase: Record<SkillId, number>;
   skills: Record<SkillId, number>;

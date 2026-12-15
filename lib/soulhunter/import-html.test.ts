@@ -28,6 +28,37 @@ describe("character HTML round trip", () => {
     expect(imported?.resources.exp).toBe(3);
   });
 
+  it("round trips soul items, caps at five and defaults legacy saves to empty", () => {
+    const source = createLegalCharacter();
+    source.items = [
+      { id: "item-a", name: "护符", description: "", effect: "抵挡一次伤害" },
+    ];
+
+    const imported = normalizeImportedCharacter(
+      extractCharacterPayload(buildCharacterHtml(source)),
+    );
+    expect(imported?.items).toEqual([
+      { id: "item-a", name: "护符", description: "", effect: "抵挡一次伤害" },
+    ]);
+
+    const legacy = createLegalCharacter();
+    delete legacy.items;
+    expect(
+      normalizeImportedCharacter(extractCharacterPayload(buildCharacterHtml(legacy)))?.items,
+    ).toEqual([]);
+
+    const many = createLegalCharacter();
+    many.items = Array.from({ length: 6 }, (_, index) => ({
+      id: `item-${index}`,
+      name: `道具${index}`,
+      description: "",
+      effect: "效果",
+    }));
+    expect(
+      normalizeImportedCharacter(extractCharacterPayload(buildCharacterHtml(many)))?.items,
+    ).toHaveLength(5);
+  });
+
   it("round trips the stampbook and falls back to four slots", () => {
     const source = createLegalCharacter();
     source.stampbook = {

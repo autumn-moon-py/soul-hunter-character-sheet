@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { catalog } from "../content";
 import type { SoulHunterCharacter } from "../types";
 import { createLegalCharacter } from "./fixtures";
 import { validate } from "./validate";
@@ -9,6 +10,24 @@ function clone(): SoulHunterCharacter {
 
 function codes(character: SoulHunterCharacter): string[] {
   return validate(character).map((issue) => issue.code);
+}
+
+/** 组合风格：从所选基础风格中每档取一个动作，外加通用动作 */
+function combinedStyleActionIds(extraUniversal: string[] = []): string[] {
+  const comboStyleIds = ["style.策定山河", "style.玩世不恭"];
+  const comboStyles = comboStyleIds.map(
+    (id) => catalog.styles.find((style) => style.id === id)!,
+  );
+  const tiers = [5, 10, 15, 20, 25].flatMap((cost) => {
+    const action = catalog.styleActions.find(
+      (candidate) =>
+        candidate.style !== "通用" &&
+        candidate.cost === cost &&
+        comboStyles.some((style) => style.actionIds.includes(candidate.id)),
+    );
+    return action ? [action.id] : [];
+  });
+  return [...tiers, "styleAction.通用.超灵觉醒", ...extraUniversal];
 }
 
 describe("validate", () => {
@@ -169,6 +188,46 @@ describe("validate", () => {
     const character = clone();
     character.style.actionIds = character.style.actionIds.slice(0, 5);
     expect(codes(character)).toContain("style-actions-missing");
+  });
+
+  it("allows 7 combined actions when edge-runner adds a second universal action", () => {
+    const character = clone();
+    character.expansions = ["edge-runner"];
+    character.style = {
+      mode: "combined",
+      name: "测试组合",
+      styleIds: ["style.策定山河", "style.玩世不恭"],
+      actionIds: combinedStyleActionIds(["styleAction.通用.运算超载"]),
+    };
+
+    const result = codes(character);
+    expect(result).not.toContain("style-actions-overflow");
+    expect(result).not.toContain("style-action-expansion-disabled");
+  });
+
+  it("rejects 运算超载 in a combined style when edge-runner is disabled", () => {
+    const character = clone();
+    character.style = {
+      mode: "combined",
+      name: "测试组合",
+      styleIds: ["style.策定山河", "style.玩世不恭"],
+      actionIds: combinedStyleActionIds(["styleAction.通用.运算超载"]),
+    };
+
+    const result = codes(character);
+    expect(result).toContain("style-action-expansion-disabled");
+    expect(result).toContain("style-actions-overflow");
+  });
+
+  it("ignores experience tags when edge-dweller is enabled", () => {
+    const character = clone();
+    character.expansions = ["edge-dweller"];
+    character.experienceTags = ["重复", "重复", "", "甲", "乙"];
+
+    const result = codes(character);
+    expect(result).not.toContain("experience-tags-overflow");
+    expect(result).not.toContain("experience-tag-empty");
+    expect(result).not.toContain("experience-tag-duplicate");
   });
 
   it("treats unknown bonds as self-authored", () => {

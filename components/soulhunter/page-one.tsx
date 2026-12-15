@@ -424,7 +424,7 @@ function AttributesBlock() {
           <span className={bigClass}>{derived.defense}</span>
         </Line>
         <Line label="时髦" labelWidth={44} className="border-r border-paper-line">
-          <span className={resourceClass}>{character.resources.stylePoints ?? 0}</span>
+          <span className={resourceClass}>{derived.stylePoints}</span>
         </Line>
         <Line label="道具" labelWidth={44}>
           <span className={resourceClass}>{derived.itemPointsMax}</span>

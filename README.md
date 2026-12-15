@@ -12,6 +12,16 @@ npx vitest run
 npm run build
 ```
 
+本地也可以用根目录的 `启动.bat`（内部调用 `scripts/dev.ps1`）一键起网页与 AI 服务：
+
+```bash
+启动.bat start           # 启动网页 + AI 服务
+启动.bat stop            # 停止本机服务，连同子进程
+启动.bat start --clean   # 启动前清掉 .next 缓存
+```
+
+页面反复整页重载、dev 卡死或内存暴涨时，多半是 `.next` 缓存脏了（比如 dev 被强杀、或在 dev 运行期间跑过 `npm run build`）：先 `启动.bat stop`，再 `启动.bat start --clean`。
+
 ## 结构
 
 - `components/soulhunter/`：角色卡页面、卡牌选择、升级区、集章册、导出与存档弹窗

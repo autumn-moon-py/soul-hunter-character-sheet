@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/select";
 import { EXPANSION_NAMES, catalog } from "@/src/content";
 import { derive } from "@/src/rules/derive";
+import { universalStyleActions } from "@/src/rules/quotas";
 import { useCharacterStore } from "@/lib/soulhunter/store";
 import { cn } from "@/lib/utils";
 import { Block, Line } from "./paper-kit";
@@ -47,7 +48,11 @@ export function StyleBlock() {
   const activeStyles = mode === "combined" ? selectedStyles : presetStyle ? [presetStyle] : [];
   const styleNotes = activeStyles.filter((style) => style.description?.trim());
   const showEditor = editing || selectedStyleIds.length === 0;
-  const universalActions = catalog.styleActions.filter((action) => action.style === "通用");
+  const universalActionIds = universalStyleActions(catalog, character.expansions);
+  const universalActions = universalActionIds.flatMap((id) => {
+    const card = catalog.byId.get(id);
+    return card && card.kind === "styleAction" ? [card] : [];
+  });
   const actions = character.style.actionIds
     .flatMap((id) => {
       const card = catalog.byId.get(id);
@@ -110,7 +115,7 @@ export function StyleBlock() {
   const setCostAction = (cost: number, actionId: string) => {
     const universalIds = character.style.actionIds.filter((id) => {
       const action = catalog.byId.get(id);
-      return action?.kind === "styleAction" && action.style === "通用";
+      return action?.kind === "styleAction" && universalActionIds.includes(id);
     });
     const others = character.style.actionIds.filter((id) => {
       const action = catalog.byId.get(id);

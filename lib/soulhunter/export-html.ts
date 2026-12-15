@@ -77,11 +77,13 @@ function collectStyles(): string {
 function clonePaper(paper: Element): string {
   const clone = paper.cloneNode(true) as HTMLElement;
 
-  // 升级卡片只用于成长操作，不随角色卡导出
-  clone.querySelectorAll(".paper-block").forEach((block) => {
-    const title = block.querySelector(".paper-block-title")?.textContent?.replace(/\s+/g, "");
-    if (title === "升级") block.remove();
-  });
+  // 升级卡片只用于成长操作，不随角色卡导出；狩魂道具迁移到升级卡片的位置并完整展示
+  const growthBlock = clone.querySelector('[data-paper-block="升级"]');
+  const soulItemsBlock = clone.querySelector('[data-paper-block="狩魂道具"]');
+  if (growthBlock) {
+    if (soulItemsBlock) growthBlock.replaceWith(soulItemsBlock);
+    else growthBlock.remove();
+  }
 
   // 仅用于编辑的辅助控件不导出
   clone.querySelectorAll("[data-export-hide]").forEach((node) => node.remove());
@@ -164,6 +166,11 @@ body > .paper { margin: 0 auto 14px; }
 }
 .pc-combobox-static.is-center { justify-content: center; }
 .pc-combobox-static[data-placeholder] { color: #8b8474; }
+.soul-items-detail {
+  display: grid !important;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
 /* 导出页允许划选文本：只读字段保留指针事件，禁用编辑靠 readonly */
 body { user-select: text; -webkit-user-select: text; }
 .paper input:not([type="checkbox"]), .paper textarea { user-select: text; -webkit-user-select: text; }

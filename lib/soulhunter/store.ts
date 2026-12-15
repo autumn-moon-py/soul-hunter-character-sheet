@@ -13,6 +13,7 @@ import {
 import { createInitialCharacter } from "@/src/rules/create-character";
 import { createCyberwareItem } from "@/src/rules/cyberware";
 import { derive } from "@/src/rules/derive";
+import { MAX_SOUL_ITEMS, createSoulItem } from "@/src/rules/items";
 import { expandKarmaTagNames } from "@/src/rules/karma";
 import { requiredStyleActionIds } from "@/src/rules/quotas";
 import { createDefaultStampSlots, createStampSlot } from "@/src/rules/stampbook";
@@ -23,6 +24,7 @@ import type {
   SoulHunterAbility,
   SoulHunterCharacter,
   SoulHunterIdentity,
+  SoulHunterItem,
   SoulHunterResources,
   StampSlot,
 } from "@/src/types";
@@ -43,9 +45,12 @@ interface CharacterStore {
   setAbilityField: (field: keyof SoulHunterAbility, value: string) => void;
   setStyle: (styleId: string) => void;
   setExpansionEnabled: (expansionId: string, enabled: boolean) => void;
-  addCyberware: (input?: Partial<Omit<CyberwareItem, "id">>) => void;
+  addCyberware: (input?: Partial<Omit<CyberwareItem, "id">> & { id?: string }) => void;
   updateCyberware: (id: string, patch: Partial<Omit<CyberwareItem, "id">>) => void;
   removeCyberware: (id: string) => void;
+  addItem: (input?: Partial<Omit<SoulHunterItem, "id">> & { id?: string }) => void;
+  updateItem: (id: string, patch: Partial<Omit<SoulHunterItem, "id">>) => void;
+  removeItem: (id: string) => void;
   setStartingKarmaTag: (name: string) => void;
   addEmptyKarmaTag: () => void;
   renameKarmaTag: (index: number, name: string) => void;
@@ -127,6 +132,7 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
           quickhackIds: netrunner ? (character.selections.quickhackIds ?? []) : [],
         },
         cyberware: character.cyberware ?? [],
+        items: character.items ?? [],
         netrunner,
         karmaTags: expandKarmaTagNames(character.karmaTags ?? [], catalog.karmaTags),
       },
@@ -310,6 +316,11 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
         }
         if (expansionId === EDGE_EXPANSION_ID) clearEdgeData();
         if (expansionId === EDGE_RUNNER_EXPANSION_ID) clearRunnerData();
+        // 启用拓展后补齐新可用的通用时髦动作，避免已有风格缺少动作
+        if (draft.style.actionIds.length > 0) {
+          const required = requiredStyleActionIds(catalog, draft.style, draft.expansions);
+          draft.style.actionIds = Array.from(new Set([...draft.style.actionIds, ...required]));
+        }
         return;
       }
 
@@ -338,6 +349,25 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
   removeCyberware: (id) =>
     get().update((draft) => {
       draft.cyberware = (draft.cyberware ?? []).filter((item) => item.id !== id);
+    }),
+
+  addItem: (input) =>
+    get().update((draft) => {
+      const items = draft.items ?? (draft.items = []);
+      if (items.length >= MAX_SOUL_ITEMS) return;
+      items.push({ ...createSoulItem(), ...input });
+    }),
+
+  updateItem: (id, patch) =>
+    get().update((draft) => {
+      const item = draft.items?.find((entry) => entry.id === id);
+      if (!item) return;
+      Object.assign(item, patch);
+    }),
+
+  removeItem: (id) =>
+    get().update((draft) => {
+      draft.items = (draft.items ?? []).filter((item) => item.id !== id);
     }),
 
   setStartingKarmaTag: (name) =>

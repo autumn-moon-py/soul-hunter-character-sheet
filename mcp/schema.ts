@@ -38,6 +38,19 @@ const abilityFieldSchema = z.enum([
   "specialization2",
 ]);
 
+const soulWeaponFieldSchema = z.enum(["name", "form", "appearance"]);
+
+const cyberwareCategorySchema = z.enum([
+  "攻击",
+  "防御",
+  "感知",
+  "机动",
+  "网络",
+  "支援",
+]);
+
+const cyberwareSlotsSchema = z.union([z.literal(1), z.literal(2)]);
+
 export const operationSchema = z.discriminatedUnion("op", [
   z.object({ op: z.literal("setAttribute"), attribute: attributeSchema, value: z.number() }),
   z.object({ op: z.literal("setInsight"), value: z.number() }),
@@ -66,6 +79,30 @@ export const operationSchema = z.discriminatedUnion("op", [
   }),
   z.object({ op: z.literal("setExperienceTags"), tags: z.array(z.string()) }),
   z.object({ op: z.literal("setSoulWeaponName"), value: z.string() }),
+  z.object({
+    op: z.literal("setSoulWeaponField"),
+    field: soulWeaponFieldSchema,
+    value: z.string(),
+  }),
+  z.object({
+    op: z.literal("addCyberware"),
+    id: z.string().optional(),
+    name: z.string(),
+    slots: cyberwareSlotsSchema,
+    categories: z.array(cyberwareCategorySchema),
+    description: z.string(),
+    broken: z.boolean().optional(),
+  }),
+  z.object({
+    op: z.literal("updateCyberware"),
+    id: z.string(),
+    name: z.string().optional(),
+    slots: cyberwareSlotsSchema.optional(),
+    categories: z.array(cyberwareCategorySchema).optional(),
+    description: z.string().optional(),
+    broken: z.boolean().optional(),
+  }),
+  z.object({ op: z.literal("removeCyberware"), id: z.string() }),
   z.object({ op: z.literal("setPockets"), value: z.string() }),
   z.object({
     op: z.literal("setIdentityField"),

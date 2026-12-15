@@ -165,17 +165,21 @@ export function validate(
   }
 
   // ===== 经历标签 =====
-  if (character.experienceTags.length > 3) {
-    add("error", "experience-tags-overflow", "经历标签不能超过 3 个", "experienceTags");
-  }
-  if (character.experienceTags.some((tag) => !tag.trim())) {
-    add("warning", "experience-tag-empty", "存在空的经历标签", "experienceTags");
-  }
-  if (
-    new Set(character.experienceTags.filter(Boolean)).size !==
-    character.experienceTags.filter(Boolean).length
-  ) {
-    add("warning", "experience-tag-duplicate", "经历标签有重复", "experienceTags");
+  const edgeEnabled = character.expansions.includes(EDGE_EXPANSION_ID);
+  // 边缘人启用后以业力标签代替经历标签，不再校验旧经历标签
+  if (!edgeEnabled) {
+    if (character.experienceTags.length > 3) {
+      add("error", "experience-tags-overflow", "经历标签不能超过 3 个", "experienceTags");
+    }
+    if (character.experienceTags.some((tag) => !tag.trim())) {
+      add("warning", "experience-tag-empty", "存在空的经历标签", "experienceTags");
+    }
+    if (
+      new Set(character.experienceTags.filter(Boolean)).size !==
+      character.experienceTags.filter(Boolean).length
+    ) {
+      add("warning", "experience-tag-duplicate", "经历标签有重复", "experienceTags");
+    }
   }
 
   // ===== 扩展 =====
@@ -610,7 +614,6 @@ export function validate(
   }
 
   // ===== 羁绊 =====
-  const edgeEnabled = character.expansions.includes(EDGE_EXPANSION_ID);
   const bondLabel = edgeEnabled ? "边缘人" : runnerEnabled ? "边缘行者" : "狩魂者";
   const selectedBond = character.bond;
   if (!selectedBond || !selectedBond.category) {

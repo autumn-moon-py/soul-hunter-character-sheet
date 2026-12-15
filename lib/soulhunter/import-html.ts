@@ -2,6 +2,7 @@ import { NETRUNNER_SPECIALTY_ID, catalog } from "@/src/content";
 import { createInitialCharacter } from "@/src/rules/create-character";
 import { SKILLS } from "@/src/rules/constants";
 import { createCyberwareId } from "@/src/rules/cyberware";
+import { MAX_SOUL_ITEMS, createSoulItemId } from "@/src/rules/items";
 import { expandKarmaTagNames } from "@/src/rules/karma";
 import type {
   AttributeId,
@@ -12,6 +13,7 @@ import type {
   SoulHunterAbility,
   SoulHunterCharacter,
   SoulHunterIdentity,
+  SoulHunterItem,
   SoulHunterKarmaTag,
   SoulHunterResources,
   SoulHunterSelections,
@@ -118,6 +120,28 @@ function normalizeCyberware(value: unknown): CyberwareItem[] {
       categories,
       description: stringOr(raw.description, ""),
       broken: raw.broken === true,
+    });
+  }
+
+  return items;
+}
+
+/** 狩魂道具容错：限制最多 5 个，保证 id 唯一 */
+function normalizeItems(value: unknown): SoulHunterItem[] {
+  if (!Array.isArray(value)) return [];
+  const used = new Set<string>();
+  const items: SoulHunterItem[] = [];
+
+  for (const raw of value.slice(0, MAX_SOUL_ITEMS)) {
+    if (!isRecord(raw)) continue;
+    let id = optionalString(raw.id)?.trim() || createSoulItemId();
+    if (used.has(id)) id = createSoulItemId();
+    used.add(id);
+    items.push({
+      id,
+      name: stringOr(raw.name, ""),
+      description: stringOr(raw.description, ""),
+      effect: stringOr(raw.effect, ""),
     });
   }
 
@@ -271,6 +295,7 @@ export function normalizeImportedCharacter(raw: unknown): SoulHunterCharacter | 
     karmaTags: expandKarmaTagNames(karmaTagsFrom(raw.karmaTags), catalog.karmaTags),
     eventKarma: Math.max(0, Math.round(finiteNumber(raw.eventKarma) ?? base.eventKarma ?? 0)),
     cyberware: normalizeCyberware(raw.cyberware),
+    items: normalizeItems(raw.items),
     netrunner,
     pockets: optionalString(raw.pockets),
     resources: {
