@@ -164,8 +164,3 @@ export function duplicateSave(id: string): string | null {
   return nextId;
 }
 
-export function clearCharacter(): void {
-  if (typeof window === "undefined") return;
-  const id = getCurrentSaveId();
-  if (id) deleteSave(id);
-}

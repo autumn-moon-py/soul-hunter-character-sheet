@@ -67,50 +67,6 @@ export function Line({
   );
 }
 
-/** 资源格：窄标签 + 值，横向排列，多个用 grid 并排 */
-export function ResourceBox({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="pc-field">
-      <span className="pc-label" style={{ width: 38 }}>
-        {label}
-      </span>
-      <span className="pc-value justify-center gap-1">{children}</span>
-    </div>
-  );
-}
-
-/** 属性格：标签 + 大数值 + 等级强度，底部一行配额 */
-export function StatBox({
-  label,
-  grade,
-  strength,
-  quota,
-  children,
-}: {
-  label: string;
-  grade: string;
-  strength: number;
-  quota: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex flex-col">
-      <div className="pc-field">
-        <span className="pc-label">{label}</span>
-        <span className="pc-value justify-between">
-          {children}
-          <span className="text-pc-xs text-ink-hint">
-            {grade} · 强度 {strength}
-          </span>
-        </span>
-      </div>
-      <div className="bg-paper-hover px-1 py-0.5 text-center text-pc-xs leading-tight text-ink-muted">
-        {quota}
-      </div>
-    </div>
-  );
-}
-
 /** 纸面步进器：无边框，只有数字与两侧按钮 */
 export function PaperStepper({
   value,

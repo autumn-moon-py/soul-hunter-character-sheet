@@ -51,12 +51,6 @@ body {
   background: rgba(24, 24, 27, 0.12);
 }
 
-.font-display {
-  font-family: var(--font-body);
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
 /* ===== Paper sheet（黑白线稿纸卡） ===== */
 .paper {
   --pc-ink: #232323;
@@ -539,24 +533,6 @@ body {
   margin: 10mm;
 }
 
-.stat-tile {
-  border: 1px solid hsl(var(--border));
-  border-radius: 6px;
-  background: hsl(var(--muted) / 0.35);
-}
-
-/* Compact form controls inside the sheet */
-.sheet-card input:not([type="checkbox"]),
-.sheet-card button[role="combobox"] {
-  height: 2.25rem;
-  font-size: 13px;
-}
-
-.sheet-card textarea {
-  min-height: 3.25rem;
-  font-size: 13px;
-}
-
 .entry-row {
   border: 1px solid #d4d4d8;
   background: #fff;
@@ -576,12 +552,6 @@ body {
 .entry-row[data-selected="true"] {
   border-color: #a1a1aa;
   background: hsl(var(--muted) / 0.5);
-}
-
-/* Keep long card lists light when scrolling */
-.card-row {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 88px;
 }
 
 /* ===== Dialogs ===== */

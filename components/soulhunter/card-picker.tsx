@@ -169,7 +169,7 @@ const CardRow = memo(function CardRow({
     <div
       data-selected={selected}
       className={cn(
-        "entry-row card-row rounded-lg p-3",
+        "entry-row rounded-lg p-3",
         !enabled && !selected && "opacity-55",
       )}
     >

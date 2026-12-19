@@ -34,7 +34,7 @@ import {
 
 export type ValidationMode = "creation" | "advancement";
 
-export interface ValidateOptions {
+interface ValidateOptions {
   mode?: ValidationMode;
   catalog?: ContentCatalog;
 }

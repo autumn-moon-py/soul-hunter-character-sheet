@@ -1,11 +1,10 @@
 import { catalog } from "../../src/content";
 import type {
   AnyContentCard,
-  BondDefinition,
   StyleDefinition,
 } from "../../src/types";
 
-export type CatalogEntry = AnyContentCard | StyleDefinition;
+type CatalogEntry = AnyContentCard | StyleDefinition;
 
 export type CardKind =
   | "martial"
@@ -51,7 +50,7 @@ function truncate(text: string, length = 180): string {
   return normalized.length > length ? `${normalized.slice(0, length)}…` : normalized;
 }
 
-export function cardSummary(entry: CatalogEntry): Record<string, unknown> {
+function cardSummary(entry: CatalogEntry): Record<string, unknown> {
   const base = {
     id: entry.id,
     kind: entry.kind,
@@ -125,7 +124,7 @@ export function cardSummary(entry: CatalogEntry): Record<string, unknown> {
   }
 }
 
-export interface SearchInput {
+interface SearchInput {
   kind?: CardKind;
   query?: string;
   expansion?: string;
@@ -175,8 +174,4 @@ export function getCards(ids: readonly string[]): Record<string, unknown> {
   }
 
   return { items, missing };
-}
-
-export function allBonds(): BondDefinition[] {
-  return catalog.bonds;
 }

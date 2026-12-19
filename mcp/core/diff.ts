@@ -4,7 +4,7 @@ function isRecord(value: unknown): value is JsonRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-export interface DiffChange {
+interface DiffChange {
   path: string;
   before: unknown;
   after: unknown;

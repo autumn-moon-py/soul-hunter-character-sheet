@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-export const attributeSchema = z.enum(["body", "mind", "soul"]);
-export const skillSchema = z.enum([
+const attributeSchema = z.enum(["body", "mind", "soul"]);
+const skillSchema = z.enum([
   "athletics",
   "operation",
   "stealth",
@@ -10,7 +10,7 @@ export const skillSchema = z.enum([
   "persuasion",
   "hunter-lore",
 ]);
-export const cardKindSchema = z.enum([
+const cardKindSchema = z.enum([
   "martial",
   "spell",
   "specialty",
@@ -20,7 +20,7 @@ export const cardKindSchema = z.enum([
   "style",
   "bond",
 ]);
-export const selectionKindSchema = z.enum(["martial", "spell", "specialty", "imprint"]);
+const selectionKindSchema = z.enum(["martial", "spell", "specialty", "imprint"]);
 
 const identityFieldSchema = z.enum([
   "name",
@@ -51,7 +51,7 @@ const cyberwareCategorySchema = z.enum([
 
 const cyberwareSlotsSchema = z.union([z.literal(1), z.literal(2)]);
 
-export const operationSchema = z.discriminatedUnion("op", [
+const operationSchema = z.discriminatedUnion("op", [
   z.object({ op: z.literal("setAttribute"), attribute: attributeSchema, value: z.number() }),
   z.object({ op: z.literal("setInsight"), value: z.number() }),
   z.object({ op: z.literal("setSkill"), skill: skillSchema, value: z.number() }),

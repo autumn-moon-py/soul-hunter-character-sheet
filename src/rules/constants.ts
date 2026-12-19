@@ -1,6 +1,6 @@
 import type { AttributeId, Grade, SkillId } from "../types";
 
-export interface SkillDefinition {
+interface SkillDefinition {
   id: SkillId;
   name: string;
   attribute: AttributeId | null;

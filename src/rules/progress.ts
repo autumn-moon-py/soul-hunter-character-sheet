@@ -3,9 +3,9 @@ import { BASE, INSIGHT_UNLOCKS } from "./constants";
 import { derive } from "./derive";
 import { selectedBaseSpellCount, hasSoulWeapon } from "./quotas";
 
-export type ProgressPage = "one" | "two" | "three";
+type ProgressPage = "one" | "two" | "three";
 
-export interface ProgressItem {
+interface ProgressItem {
   id: string;
   label: string;
   hint: string;
@@ -13,7 +13,7 @@ export interface ProgressItem {
   page: ProgressPage;
 }
 
-export interface CharacterProgress {
+interface CharacterProgress {
   percent: number;
   done: number;
   total: number;

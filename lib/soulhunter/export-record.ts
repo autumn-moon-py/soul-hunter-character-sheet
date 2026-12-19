@@ -36,30 +36,6 @@ export function buildDiceBotCommand(character: SoulHunterCharacter): string {
   return `.st ${displayName(character)}-${fields.join("")}`;
 }
 
-/** 按空白卡的回声岛录卡模板生成 .st 指令 */
-export function buildEchoIslandCommand(character: SoulHunterCharacter): string {
-  const derived = derive(character);
-  const karmaFields = character.expansions.includes(EDGE_EXPANSION_ID)
-    ? [`事件业力${character.eventKarma ?? 0}`]
-    : [];
-  return [
-    ".st ",
-    `hp${character.resources.hpCurrent ?? derived.hpMax}`,
-    `mp${character.resources.mpCurrent ?? derived.mpMax}`,
-    `时髦值${derived.stylePoints}`,
-    `exp${character.resources.exp ?? 0}`,
-    `道具点${derived.itemPointsMax}`,
-    `体魄${character.attributes.body}`,
-    `武技强度${derived.strengths.body}`,
-    `智慧${character.attributes.mind}`,
-    `术法强度${derived.strengths.mind}`,
-    `心魂${character.attributes.soul}`,
-    `灵能力强度${derived.strengths.soul}`,
-    ...SKILLS.map((skill) => `${skill.name}${derived.skills[skill.id]}`),
-    ...karmaFields,
-  ].join("");
-}
-
 export async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);

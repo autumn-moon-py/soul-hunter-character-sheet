@@ -7,7 +7,7 @@ import { useCharacterStore } from "./store";
 const BASE_KEY = "soul-hunter.ai.base";
 const DEFAULT_BASE = "http://127.0.0.1:4317";
 
-export interface BridgeHealth {
+interface BridgeHealth {
   ok: boolean;
   token: string;
   revision: number;
@@ -19,7 +19,7 @@ export interface BridgeHealth {
   backupDir: string;
 }
 
-export interface ProposalIssue {
+interface ProposalIssue {
   level: string;
   code: string;
   message: string;
@@ -37,7 +37,7 @@ export interface ProposalView {
   issues: ProposalIssue[];
 }
 
-export interface BridgeHandlers {
+interface BridgeHandlers {
   onProposal: (proposal: ProposalView) => void;
   onApplyRequested: (id: string) => void;
   onCharacterUpdated: (revision: number) => void;
@@ -51,7 +51,7 @@ function storageGet(key: string): string | null {
   }
 }
 
-export function bridgeBase(): string {
+function bridgeBase(): string {
   return storageGet(BASE_KEY) ?? DEFAULT_BASE;
 }
 
@@ -158,7 +158,7 @@ export async function pushCharacter(
   }
 }
 
-export interface ApplyResult {
+interface ApplyResult {
   ok: boolean;
   status: number;
   error?: string;
@@ -212,18 +212,6 @@ export async function ackApply(
     };
   } catch (error) {
     return { ok: false, error: String(error) };
-  }
-}
-
-export async function rejectProposal(id: string, token: string): Promise<void> {
-  try {
-    await fetch(`${bridgeBase()}/proposals/${id}/reject`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-sh-token": token },
-      body: "{}",
-    });
-  } catch {
-    // 本地服务已断开时忽略
   }
 }
 

@@ -5,7 +5,6 @@ import { createCyberwareId } from "@/src/rules/cyberware";
 import { MAX_SOUL_ITEMS, createSoulItemId } from "@/src/rules/items";
 import { expandKarmaTagNames } from "@/src/rules/karma";
 import type {
-  AttributeId,
   AttributeValues,
   CyberwareCategory,
   CyberwareItem,
@@ -25,7 +24,7 @@ import type {
 import { createDefaultStampSlots, createStampSlotId } from "@/src/rules/stampbook";
 import { CHARACTER_DATA_SCRIPT_ID } from "./export-html";
 
-export type ImportResult =
+type ImportResult =
   | { ok: true; character: SoulHunterCharacter }
   | { ok: false; error: string };
 

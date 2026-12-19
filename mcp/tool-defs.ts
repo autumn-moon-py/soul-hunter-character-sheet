@@ -317,7 +317,7 @@ export const TOOL_DEFS: ToolDef[] = [
     description:
       "读取指定 HTML 或 JSON 存档，走网页相同的归一化逻辑，报告失败原因与 id 变化警告。",
     inputShape: toolInputs.check_save_compat.shape,
-    run: async (args, ctx) => ({
+    run: async (args) => ({
       ok: true,
       data: await checkSaveCompatibility(args.paths as string[]),
     }),
@@ -338,7 +338,7 @@ export const TOOL_DEFS: ToolDef[] = [
   },
 ];
 
-export const TOOL_MAP = new Map(TOOL_DEFS.map((def) => [def.name, def]));
+const TOOL_MAP = new Map(TOOL_DEFS.map((def) => [def.name, def]));
 
 export async function runTool(
   name: string,

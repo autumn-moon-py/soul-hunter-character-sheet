@@ -10,7 +10,7 @@ import {
 
 const execFileAsync = promisify(execFile);
 
-export const ALLOWED_CHECKS = ["typecheck", "test", "validate:content"] as const;
+const ALLOWED_CHECKS = ["typecheck", "test", "validate:content"] as const;
 export type ProjectCheckName = (typeof ALLOWED_CHECKS)[number];
 
 /** Windows 下 execFile 直接调用 npm 会 ENOENT，改用 node 执行 npm-cli.js，仍不经过 shell */

@@ -7,7 +7,7 @@ import type {
 import { BASE, GROWTH_COSTS } from "./constants";
 import { derive } from "./derive";
 
-export interface GrowthResult {
+interface GrowthResult {
   ok: boolean;
   character: SoulHunterCharacter;
   error?: string;

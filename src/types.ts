@@ -27,7 +27,7 @@ export interface SoulHunterIdentity {
   background?: string;
 }
 
-export interface SoulHunterBond {
+interface SoulHunterBond {
   category: string;
   name: string;
   description?: string;
@@ -156,7 +156,7 @@ export interface SoulHunterCharacter {
   stampbook?: SoulHunterStampbook;
 }
 
-export interface Quotas {
+interface Quotas {
   /** 常规攻击之外的武技数量 */
   martialArts: number;
   /** 天生术法之外的自选术法数量 */
@@ -210,7 +210,7 @@ export interface ValidationIssue {
   path?: string;
 }
 
-export interface ContentCardBase {
+interface ContentCardBase {
   id: string;
   kind: string;
   name: string;
@@ -240,7 +240,7 @@ export interface SpellCard extends ContentCardBase {
   flavor?: string;
 }
 
-export type QuickhackRarity = "罕见" | "稀有" | "史诗" | "传说";
+type QuickhackRarity = "罕见" | "稀有" | "史诗" | "传说";
 
 /** 边缘行者：快速破解，独立于术法的卡池 */
 export interface QuickhackCard extends ContentCardBase {

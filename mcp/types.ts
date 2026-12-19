@@ -8,7 +8,7 @@ export interface CharacterSnapshot {
   source: "web" | "file" | "none";
 }
 
-export type ProposalStatus = "pending" | "applied" | "rejected" | "expired";
+type ProposalStatus = "pending" | "applied" | "rejected" | "expired";
 
 export interface ProposalRecord {
   id: string;

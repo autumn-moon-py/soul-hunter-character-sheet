@@ -18,7 +18,7 @@ import type {
 import { createCyberwareId } from "./cyberware";
 import { requiredStyleActionIds } from "./quotas";
 
-export type CardOperationKind = "martial" | "spell" | "quickhack" | "specialty" | "imprint";
+type CardOperationKind = "martial" | "spell" | "quickhack" | "specialty" | "imprint";
 
 /**
  * 受控变更操作：MCP 提案与网页面板共用。
@@ -69,7 +69,7 @@ export type CharacterOperation =
       value: string;
     };
 
-export interface SimulateResult {
+interface SimulateResult {
   character: SoulHunterCharacter;
   warnings: string[];
 }

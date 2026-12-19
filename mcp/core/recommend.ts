@@ -6,7 +6,7 @@ import { quotaUsage } from "./character";
 
 export type RecommendKind = "martial" | "spell" | "specialty" | "imprint" | "ultimate";
 
-export interface RecommendInput {
+interface RecommendInput {
   kind: RecommendKind;
   intent?: string;
   limit?: number;

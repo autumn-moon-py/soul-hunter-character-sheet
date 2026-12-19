@@ -2,7 +2,7 @@ import type { SoulHunterCharacter } from "@/src/types";
 import { buildDiceBotCommand } from "./export-record";
 
 export const CHARACTER_DATA_SCRIPT_ID = "soul-hunter-character";
-export const DICE_COMMAND_SCRIPT_ID = "soul-hunter-dice";
+const DICE_COMMAND_SCRIPT_ID = "soul-hunter-dice";
 
 /** 内嵌 JSON：转义 < 以免提前闭合 script，同时保持合法 JSON */
 function serializeJson(value: unknown): string {
@@ -12,7 +12,7 @@ function serializeJson(value: unknown): string {
     .replace(/\u2029/g, "\\u2029");
 }
 
-export function serializeCharacter(character: SoulHunterCharacter): string {
+function serializeCharacter(character: SoulHunterCharacter): string {
   return serializeJson(character);
 }
 
@@ -317,7 +317,7 @@ document.querySelectorAll('button[data-export-expand]').forEach(function (button
 `;
 
 /** 以实时纸面 DOM 生成导出 HTML，保证与编辑预览一致 */
-export function buildCharacterPageHtml(character: SoulHunterCharacter): string {
+function buildCharacterPageHtml(character: SoulHunterCharacter): string {
   const papers = Array.from(document.querySelectorAll(".paper")).map(clonePaper).join("\n");
   return documentShell(
     character,

@@ -29,7 +29,7 @@ import {
   ultimateQuota,
 } from "./quotas";
 
-export interface DeriveOptions {
+interface DeriveOptions {
   catalog?: ContentCatalog;
 }
 

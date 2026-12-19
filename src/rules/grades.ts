@@ -42,7 +42,7 @@ export function extractAbilityTags(text: string): string[] {
 }
 
 /** 描述里的缺陷段：从「缺陷：」或「缺陷:」开始到结尾 */
-export function splitAbilityDescription(text: string): {
+function splitAbilityDescription(text: string): {
   effect: string;
   defect: string;
 } {

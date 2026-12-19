@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-export const DEFAULT_WEB_ORIGINS = [
+const DEFAULT_WEB_ORIGINS = [
   "http://localhost:3000",
   "http://127.0.0.1:3000",
 ];
@@ -25,7 +25,7 @@ function isLoopbackOrigin(origin: string): boolean {
   }
 }
 
-export function isOriginAllowed(
+function isOriginAllowed(
   origin: string | undefined,
   allowed: Set<string>,
 ): boolean {

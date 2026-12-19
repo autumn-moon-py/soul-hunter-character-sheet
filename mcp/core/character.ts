@@ -15,7 +15,7 @@ export function validationModeOf(character: SoulHunterCharacter): ValidationMode
   return character.insight > BASE.insight ? "advancement" : "creation";
 }
 
-export interface QuotaUsage {
+interface QuotaUsage {
   used: number;
   max: number;
   remaining: number;
