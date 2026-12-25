@@ -252,6 +252,12 @@ export function applyOperations(ops: readonly CharacterOperation[]): void {
           actionIds: op.actionIds,
         });
         break;
+      case "setExpansion":
+        store.setExpansionEnabled(op.expansionId, op.enabled);
+        break;
+      case "setStartingKarmaTag":
+        store.setStartingKarmaTag(op.name);
+        break;
       case "setBond":
         store.setBond(op.category, op.name);
         break;

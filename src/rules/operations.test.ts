@@ -163,4 +163,70 @@ describe("simulateOps", () => {
     const removed = simulateOps(updated, [{ op: "removeCyberware", id: "c1" }]).character;
     expect(removed.cyberware ?? []).toHaveLength(0);
   });
+
+  it("可以通过操作启用边缘人，并清理互斥的边缘行者数据", () => {
+    const base = createLegalCharacter();
+    base.expansions = ["edge-runner"];
+    base.cyberware = [
+      {
+        id: "c1",
+        name: "歧路司义眼",
+        slots: 1,
+        categories: ["感知"],
+        description: "扫描追踪目标。",
+      },
+    ];
+
+    const { character } = simulateOps(base, [
+      { op: "setExpansion", expansionId: "edge-dweller", enabled: true },
+    ]);
+
+    expect(character.expansions).toEqual(["edge-dweller"]);
+    expect(character.cyberware ?? []).toHaveLength(0);
+  });
+
+  it("禁用边缘人时会移除该扩展下的风格动作", () => {
+    const base = createLegalCharacter();
+    base.expansions = ["edge-dweller"];
+    base.style = {
+      mode: "preset",
+      styleId: "style.为所欲为.edge-dweller",
+      actionIds: ["styleAction.为所欲为.横行无忌"],
+    };
+
+    const { character } = simulateOps(base, [
+      { op: "setExpansion", expansionId: "edge-dweller", enabled: false },
+    ]);
+
+    expect(character.expansions).toEqual([]);
+    expect(character.style.actionIds).toEqual([]);
+    expect(character.style.styleId).toBe("");
+  });
+
+  it("启用边缘人后可以设置与羁绊类别对应的起始业力标签", () => {
+    const base = createLegalCharacter();
+    base.expansions = ["edge-dweller"];
+    base.bond = { category: "性格", name: "自由" };
+
+    const { character } = simulateOps(base, [
+      { op: "setStartingKarmaTag", name: "狂傲" },
+    ]);
+
+    expect(character.karmaTags?.[0]).toMatchObject({ starting: true });
+    expect(character.karmaTags?.[0]?.name.startsWith("狂傲：")).toBe(true);
+  });
+
+  it("起始业力标签可以写入自定义文本", () => {
+    const base = createLegalCharacter();
+    base.expansions = ["edge-dweller"];
+
+    const { character } = simulateOps(base, [
+      { op: "setStartingKarmaTag", name: "星蚀：你的灵魂是古老星神的容器。" },
+    ]);
+
+    expect(character.karmaTags?.[0]).toEqual({
+      name: "星蚀：你的灵魂是古老星神的容器。",
+      starting: true,
+    });
+  });
 });

@@ -34,6 +34,8 @@ export type CharacterOperation =
   | { op: "setUltimate"; tier: 1 | 2; id?: string }
   | { op: "setStyle"; styleId: string }
   | { op: "setCombinedStyle"; name: string; styleIds: string[]; actionIds: string[] }
+  | { op: "setExpansion"; expansionId: string; enabled: boolean }
+  | { op: "setStartingKarmaTag"; name: string }
   | { op: "setBond"; category: string; name: string }
   | {
       op: "setAbilityField";
@@ -94,6 +96,104 @@ function selectionKey(kind: CardOperationKind): SelectionKey {
     case "imprint":
       return "imprintIds";
   }
+}
+
+/**
+ * 启用或禁用扩展，并清理与扩展绑定的数据。
+ * MCP 操作、网页 store 与预演共用同一套逻辑，避免两边行为漂移。
+ */
+export function applyExpansionChange(
+  draft: SoulHunterCharacter,
+  expansionId: string,
+  enabled: boolean,
+  catalog: ContentCatalog = defaultCatalog,
+): boolean {
+  if (!catalog.expansions.some((item) => item.id === expansionId)) return false;
+
+  // 两个扮演扩展互斥，切换时连同旧数据一起清掉，避免羁绊体系混用
+  const resetBond = () => {
+    const previousTag = draft.bond?.experienceTag;
+    if (previousTag) {
+      draft.experienceTags = draft.experienceTags.filter((tag) => tag !== previousTag);
+    }
+    draft.bond = undefined;
+  };
+  const clearRunnerData = () => {
+    draft.selections.quickhackIds = [];
+    draft.cyberware = [];
+    draft.netrunner = false;
+  };
+  const clearEdgeData = () => {
+    draft.karmaTags = [];
+    draft.eventKarma = 0;
+  };
+  // 清掉某个扩展下的已选卡牌与风格，避免留下无法解释的存档
+  const clearExpansionCards = (expId: string) => {
+    const isExpansionCard = (cardId: string) =>
+      catalog.byId.get(cardId)?.expansion === expId;
+    draft.selections.martialArtIds = draft.selections.martialArtIds.filter(
+      (id) => !isExpansionCard(id),
+    );
+    draft.selections.spellIds = draft.selections.spellIds.filter((id) => !isExpansionCard(id));
+    draft.selections.quickhackIds = (draft.selections.quickhackIds ?? []).filter(
+      (id) => !isExpansionCard(id),
+    );
+    draft.selections.specialtyIds = draft.selections.specialtyIds.filter(
+      (id) => !isExpansionCard(id),
+    );
+    draft.selections.imprintIds = draft.selections.imprintIds.filter(
+      (id) => !isExpansionCard(id),
+    );
+    draft.style.actionIds = draft.style.actionIds.filter((id) => !isExpansionCard(id));
+
+    if (draft.style.mode === "combined") {
+      draft.style.styleIds = (draft.style.styleIds ?? []).filter((styleId) => {
+        const style = catalog.styles.find((item) => item.id === styleId);
+        return style?.expansion !== expId;
+      });
+      return;
+    }
+    const preset = draft.style.styleId
+      ? catalog.styles.find((item) => item.id === draft.style.styleId)
+      : undefined;
+    if (preset?.expansion === expId) {
+      draft.style = { mode: "preset", styleId: "", actionIds: [] };
+    }
+  };
+
+  if (enabled) {
+    draft.expansions = Array.from(new Set([...draft.expansions, expansionId]));
+    const opponent =
+      expansionId === EDGE_EXPANSION_ID
+        ? EDGE_RUNNER_EXPANSION_ID
+        : expansionId === EDGE_RUNNER_EXPANSION_ID
+          ? EDGE_EXPANSION_ID
+          : null;
+    if (opponent) {
+      draft.expansions = draft.expansions.filter((id) => id !== opponent);
+      if (opponent === EDGE_EXPANSION_ID) clearEdgeData();
+      if (opponent === EDGE_RUNNER_EXPANSION_ID) clearRunnerData();
+      clearExpansionCards(opponent);
+      resetBond();
+    }
+    if (expansionId === EDGE_EXPANSION_ID) clearEdgeData();
+    if (expansionId === EDGE_RUNNER_EXPANSION_ID) clearRunnerData();
+    // 启用拓展后补齐新可用的通用时髦动作，避免已有风格缺少动作
+    if (draft.style.actionIds.length > 0) {
+      const required = requiredStyleActionIds(catalog, draft.style, draft.expansions);
+      draft.style.actionIds = Array.from(new Set([...draft.style.actionIds, ...required]));
+    }
+    return true;
+  }
+
+  draft.expansions = draft.expansions.filter((id) => id !== expansionId);
+  if (expansionId === EDGE_EXPANSION_ID || expansionId === EDGE_RUNNER_EXPANSION_ID) {
+    resetBond();
+  }
+  if (expansionId === EDGE_EXPANSION_ID) clearEdgeData();
+  if (expansionId === EDGE_RUNNER_EXPANSION_ID) clearRunnerData();
+  clearExpansionCards(expansionId);
+  return true;
 }
 
 /**
@@ -213,6 +313,27 @@ export function simulateOps(
           styleIds: [...op.styleIds],
           actionIds: [...op.actionIds],
         };
+        break;
+      }
+      case "setExpansion": {
+        if (!applyExpansionChange(next, op.expansionId, op.enabled, catalog)) {
+          warnings.push(`跳过不存在的扩展：${op.expansionId}`);
+        }
+        break;
+      }
+      case "setStartingKarmaTag": {
+        if (!next.expansions.includes(EDGE_EXPANSION_ID)) break;
+        const raw = op.name.trim();
+        if (!raw) break;
+        const category = next.bond?.category;
+        const definition = category
+          ? catalog.karmaTags.find((tag) => tag.category === category && tag.name === raw)
+          : undefined;
+        const name = definition
+          ? `${definition.name}：${definition.description}`
+          : raw;
+        const others = (next.karmaTags ?? []).filter((tag) => !tag.starting);
+        next.karmaTags = [{ name, starting: true }, ...others];
         break;
       }
       case "setBond": {

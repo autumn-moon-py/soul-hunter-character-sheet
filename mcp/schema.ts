@@ -71,6 +71,8 @@ const operationSchema = z.discriminatedUnion("op", [
     styleIds: z.array(z.string()),
     actionIds: z.array(z.string()),
   }),
+  z.object({ op: z.literal("setExpansion"), expansionId: z.string(), enabled: z.boolean() }),
+  z.object({ op: z.literal("setStartingKarmaTag"), name: z.string() }),
   z.object({ op: z.literal("setBond"), category: z.string(), name: z.string() }),
   z.object({
     op: z.literal("setAbilityField"),

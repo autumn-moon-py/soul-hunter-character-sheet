@@ -15,6 +15,7 @@ import { createCyberwareItem } from "@/src/rules/cyberware";
 import { derive } from "@/src/rules/derive";
 import { MAX_SOUL_ITEMS, createSoulItem } from "@/src/rules/items";
 import { expandKarmaTagNames } from "@/src/rules/karma";
+import { applyExpansionChange } from "@/src/rules/operations";
 import { requiredStyleActionIds } from "@/src/rules/quotas";
 import { createDefaultStampSlots, createStampSlot } from "@/src/rules/stampbook";
 import type {
@@ -248,89 +249,7 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
 
   setExpansionEnabled: (expansionId, enabled) =>
     get().update((draft) => {
-      // 两个扮演扩展互斥，切换时连同旧数据一起清掉，避免羁绊体系混用
-      const resetBond = () => {
-        const previousTag = draft.bond?.experienceTag;
-        if (previousTag) {
-          draft.experienceTags = draft.experienceTags.filter((tag) => tag !== previousTag);
-        }
-        draft.bond = undefined;
-      };
-      const clearRunnerData = () => {
-        draft.selections.quickhackIds = [];
-        draft.cyberware = [];
-        draft.netrunner = false;
-      };
-      const clearEdgeData = () => {
-        draft.karmaTags = [];
-        draft.eventKarma = 0;
-      };
-      // 清掉某个扩展下的已选卡牌与风格，避免留下无法解释的存档
-      const clearExpansionCards = (expId: string) => {
-        const isExpansionCard = (cardId: string) =>
-          catalog.byId.get(cardId)?.expansion === expId;
-        draft.selections.martialArtIds = draft.selections.martialArtIds.filter(
-          (id) => !isExpansionCard(id),
-        );
-        draft.selections.spellIds = draft.selections.spellIds.filter((id) => !isExpansionCard(id));
-        draft.selections.quickhackIds = (draft.selections.quickhackIds ?? []).filter(
-          (id) => !isExpansionCard(id),
-        );
-        draft.selections.specialtyIds = draft.selections.specialtyIds.filter(
-          (id) => !isExpansionCard(id),
-        );
-        draft.selections.imprintIds = draft.selections.imprintIds.filter(
-          (id) => !isExpansionCard(id),
-        );
-        draft.style.actionIds = draft.style.actionIds.filter((id) => !isExpansionCard(id));
-
-        if (draft.style.mode === "combined") {
-          draft.style.styleIds = (draft.style.styleIds ?? []).filter((styleId) => {
-            const style = catalog.styles.find((item) => item.id === styleId);
-            return style?.expansion !== expId;
-          });
-          return;
-        }
-        const preset = draft.style.styleId
-          ? catalog.styles.find((item) => item.id === draft.style.styleId)
-          : undefined;
-        if (preset?.expansion === expId) {
-          draft.style = { mode: "preset", styleId: "", actionIds: [] };
-        }
-      };
-
-      if (enabled) {
-        draft.expansions = Array.from(new Set([...draft.expansions, expansionId]));
-        const opponent =
-          expansionId === EDGE_EXPANSION_ID
-            ? EDGE_RUNNER_EXPANSION_ID
-            : expansionId === EDGE_RUNNER_EXPANSION_ID
-              ? EDGE_EXPANSION_ID
-              : null;
-        if (opponent) {
-          draft.expansions = draft.expansions.filter((id) => id !== opponent);
-          if (opponent === EDGE_EXPANSION_ID) clearEdgeData();
-          if (opponent === EDGE_RUNNER_EXPANSION_ID) clearRunnerData();
-          clearExpansionCards(opponent);
-          resetBond();
-        }
-        if (expansionId === EDGE_EXPANSION_ID) clearEdgeData();
-        if (expansionId === EDGE_RUNNER_EXPANSION_ID) clearRunnerData();
-        // 启用拓展后补齐新可用的通用时髦动作，避免已有风格缺少动作
-        if (draft.style.actionIds.length > 0) {
-          const required = requiredStyleActionIds(catalog, draft.style, draft.expansions);
-          draft.style.actionIds = Array.from(new Set([...draft.style.actionIds, ...required]));
-        }
-        return;
-      }
-
-      draft.expansions = draft.expansions.filter((id) => id !== expansionId);
-      if (expansionId === EDGE_EXPANSION_ID || expansionId === EDGE_RUNNER_EXPANSION_ID) {
-        resetBond();
-      }
-      if (expansionId === EDGE_EXPANSION_ID) clearEdgeData();
-      if (expansionId === EDGE_RUNNER_EXPANSION_ID) clearRunnerData();
-      clearExpansionCards(expansionId);
+      applyExpansionChange(draft, expansionId, enabled);
     }),
 
   addCyberware: (input) =>
@@ -373,17 +292,17 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
   setStartingKarmaTag: (name) =>
     get().update((draft) => {
       if (!draft.expansions.includes(EDGE_EXPANSION_ID)) return;
+      const raw = name.trim();
+      if (!raw) return;
       const category = draft.bond?.category;
-      if (!category) return;
-      const definition = catalog.karmaTags.find(
-        (tag) => tag.category === category && tag.name === name,
-      );
-      if (!definition) return;
+      const definition = category
+        ? catalog.karmaTags.find((tag) => tag.category === category && tag.name === raw)
+        : undefined;
+      const text = definition
+        ? `${definition.name}：${definition.description}`
+        : raw;
       const others = (draft.karmaTags ?? []).filter((tag) => !tag.starting);
-      draft.karmaTags = [
-        { name: `${definition.name}：${definition.description}`, starting: true },
-        ...others,
-      ];
+      draft.karmaTags = [{ name: text, starting: true }, ...others];
     }),
 
   addEmptyKarmaTag: () =>
