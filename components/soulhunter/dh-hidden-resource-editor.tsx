@@ -988,9 +988,7 @@ export function DhHiddenResourceEditor({
       </div>
 
       {!editable ? (
-        <p className="border-b border-paper-line px-3.5 py-2 text-xs text-ink-muted">
-          线上只读；本地运行 npm run dev 后可编辑并写入 content/hidden-resources.json
-        </p>
+        <p></p>
       ) : message ? (
         <p
           role="status"
