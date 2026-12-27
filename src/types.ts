@@ -50,6 +50,8 @@ export interface SoulHunterStyle {
   styleIds?: string[];
   name?: string;
   actionIds: string[];
+  /** 黑市购买后替换对应档位的时髦动作，切换风格时保留 */
+  purchasedActionIds?: string[];
 }
 
 export interface SoulHunterSelections {
@@ -77,6 +79,23 @@ export interface CyberwareItem {
   broken?: boolean;
 }
 
+export type SoulItemZone = "green" | "yellow" | "red";
+
+/** 图鉴里的狩魂道具条目（content/soul-items.json） */
+export interface SoulItemDefinition {
+  id: string;
+  name: string;
+  zone: SoulItemZone;
+  /** 鬼币价格 */
+  price: number;
+  description: string;
+  effect: string;
+  /** 是否允许固化；消耗品与标注不可固化的条目为 false */
+  fixable: boolean;
+  /** 原文注明可反复使用或被动的条目，添加时直接视为已固化 */
+  autoFixed: boolean;
+}
+
 /** 狩魂道具：玩家自定义物品，名称与效果描述必填 */
 export interface SoulHunterItem {
   id: string;
@@ -84,6 +103,12 @@ export interface SoulHunterItem {
   /** 可为空；为空时导出 HTML 不展示该字段 */
   description: string;
   effect: string;
+  /** 来自图鉴的条目记录来源 id；手填自定义道具没有该字段 */
+  catalogId?: string;
+  /** 图鉴来源区域 */
+  zone?: SoulItemZone;
+  /** 是否已固化；每件固化道具占用 1 点道具点上限 */
+  fixed?: boolean;
 }
 
 export interface SoulHunterSoulWeapon {
@@ -130,6 +155,12 @@ export interface SoulHunterCharacter {
   identity: SoulHunterIdentity;
   bond?: SoulHunterBond;
   insight: number;
+  /** 鬼币：仅记录在纸面上的数值，不参与推导，也不进入骰娘指令 */
+  ghostCoins?: number;
+  /** 固化道具：每 1 点占用 1 点道具点上限，不进入骰娘指令 */
+  fixedItems?: number;
+  /** 主持人「拓展口袋」的次数：每 1 次使道具点上限 +1 */
+  expandedPockets?: number;
   attributes: AttributeValues;
   /** 自由分配的技能点；基础值由属性推导，不存这里 */
   skills: Partial<Record<SkillId, number>>;
@@ -182,8 +213,10 @@ export interface DerivedStats {
   strengths: Record<AttributeId, number>;
   hpMax: number;
   mpMax: number;
-  /** 道具点上限，受专长影响 */
+  /** 道具点上限，受专长、固化道具与拓展口袋影响 */
   itemPointsMax: number;
+  /** 当前固化占用：旧存档手填基数 + 持有已固化狩魂道具数 */
+  fixedItems: number;
   /** 生效的时髦值：专长「人名树影」使聚会开始时至少为 20 点 */
   stylePoints: number;
   defense: number;
@@ -217,6 +250,8 @@ interface ContentCardBase {
   expansion?: string | null;
   /** 内容来源拓展，仅用于界面标注；默认可用的拓展不参与启用过滤 */
   sourceExpansion?: string | null;
+  /** 仅由 DH 管理台购买/发放的内容，不进入玩家可选卡池，也不占常规配额 */
+  dhOnly?: boolean;
 }
 
 export interface MartialCard extends ContentCardBase {
@@ -286,6 +321,8 @@ export interface StyleDefinition {
   name: string;
   expansion?: string | null;
   sourceExpansion?: string | null;
+  /** 仅由 DH 管理台授予的时髦风格，不进入玩家可选风格 */
+  dhOnly?: boolean;
   description?: string;
   actionIds: string[];
   costs: number[];
@@ -302,6 +339,7 @@ export interface BondDefinition {
   experienceTag?: string;
   expansion?: string | null;
   sourceExpansion?: string | null;
+  dhOnly?: boolean;
 }
 
 export interface KarmaTagDefinition {
@@ -322,6 +360,16 @@ export type AnyContentCard =
   | UltimateCard
   | StyleActionCard
   | BondDefinition;
+
+/** 隐藏资源（content/hidden-resources.json），初始由规则书隐藏内容生成，可在 DH 管理台编辑，全部标记 dhOnly */
+export interface HiddenResources {
+  martial: MartialCard[];
+  spells: SpellCard[];
+  styleActions: StyleActionCard[];
+  styles: StyleDefinition[];
+  ultimates: UltimateCard[];
+  specialties: SpecialtyCard[];
+}
 
 export interface ContentCatalog {
   martialArts: MartialCard[];

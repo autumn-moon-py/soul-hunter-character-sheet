@@ -4,9 +4,11 @@ import { createLegalCharacter } from "./fixtures";
 import {
   canCreateExperienceTag,
   canCreateImprint,
+  canExchangeExpForGhostCoins,
   canIncreaseInsight,
   tryCreateExperienceTag,
   tryCreateImprint,
+  tryExchangeExpForGhostCoins,
   tryIncreaseInsight,
   tryReplaceExperienceTag,
 } from "./growth";
@@ -98,5 +100,18 @@ describe("growth", () => {
     character.selections.imprintIds = ["imprint.缩小"];
     const result = tryCreateImprint(character, "imprint.缩小");
     expect(result.ok).toBe(false);
+  });
+
+  it("exchanges 1 exp for 10 ghost coins and refuses without exp", () => {
+    expect(canExchangeExpForGhostCoins(withExp(0))).toBe(false);
+    expect(tryExchangeExpForGhostCoins(withExp(0)).ok).toBe(false);
+
+    const character = withExp(2);
+    character.ghostCoins = 5;
+    expect(canExchangeExpForGhostCoins(character)).toBe(true);
+    const result = tryExchangeExpForGhostCoins(character);
+    expect(result.ok).toBe(true);
+    expect(result.character.resources.exp).toBe(1);
+    expect(result.character.ghostCoins).toBe(15);
   });
 });

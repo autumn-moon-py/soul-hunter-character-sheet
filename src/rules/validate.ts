@@ -268,7 +268,12 @@ export function validate(
   }
   for (const id of martialIds) {
     const card = catalog.byId.get(id);
-    if (card?.kind === "martial" && card.secret && !isSecretAllowed("body", attributes.body)) {
+    if (
+      card?.kind === "martial" &&
+      card.secret &&
+      !card.dhOnly &&
+      !isSecretAllowed("body", attributes.body)
+    ) {
       add(
         "error",
         "secret-martial",
@@ -310,8 +315,7 @@ export function validate(
       "selections.spellIds",
     );
   }
-  const additionalSpells =
-    spellIds.length - selectedBaseSpellCount(spellIds, attributes.mind);
+  const additionalSpells = spellIds.length - selectedBaseSpellCount(spellIds, attributes.mind);
   if (additionalSpells > derived.quotas.spells) {
     add(
       "error",
@@ -322,7 +326,12 @@ export function validate(
   }
   for (const id of spellIds) {
     const card = catalog.byId.get(id);
-    if (card?.kind === "spell" && card.secret && !isSecretAllowed("mind", attributes.mind)) {
+    if (
+      card?.kind === "spell" &&
+      card.secret &&
+      !card.dhOnly &&
+      !isSecretAllowed("mind", attributes.mind)
+    ) {
       add(
         "error",
         "secret-spell",
@@ -504,6 +513,13 @@ export function validate(
   // ===== 时髦风格 =====
   const style = character.style;
   const styleMode = style.mode ?? "preset";
+  const purchasedActionIds = new Set(style.purchasedActionIds ?? []);
+  for (const id of purchasedActionIds) {
+    const card = catalog.byId.get(id);
+    if (!card || card.kind !== "styleAction") {
+      add("error", "style-purchased-unknown", `已购时髦动作不存在：${id}`, "style.purchasedActionIds");
+    }
+  }
   if (styleMode === "combined") {
     const styleIds = style.styleIds ?? [];
     if (styleIds.length < 2) {
@@ -521,7 +537,6 @@ export function validate(
       }
       return [candidate];
     });
-
     const seenActions = new Set<string>();
     const seenCosts = new Set<number>();
     const costs = [5, 10, 15, 20, 25];
@@ -535,7 +550,8 @@ export function validate(
         add("error", "style-action-unknown", `时髦动作不存在：${actionId}`, "style.actionIds");
         continue;
       }
-      if (action.expansion && !character.expansions.includes(action.expansion)) {
+      const purchased = purchasedActionIds.has(actionId);
+      if (!purchased && action.expansion && !character.expansions.includes(action.expansion)) {
         add("error", "style-action-expansion-disabled", `时髦动作「${action.name}」属于未启用的扩展`, "style.actionIds");
       }
       if (action.style !== "通用") {
@@ -547,7 +563,7 @@ export function validate(
           seenCosts.add(action.cost);
         }
         const belongs = selectedStyles.some((item) => item.actionIds.includes(actionId));
-        if (!belongs) {
+        if (!belongs && !purchased) {
           add("error", "style-combined-source", `时髦动作「${action.name}」不属于已选的基础风格`, "style.actionIds");
         }
       }
@@ -591,17 +607,33 @@ export function validate(
           add("error", "style-action-unknown", `时髦动作不存在：${actionId}`, "style.actionIds");
         } else if (action.kind !== "styleAction") {
           add("error", "style-action-kind", `${actionId} 不是时髦动作`, "style.actionIds");
-        } else if (action.expansion && !character.expansions.includes(action.expansion)) {
+        } else if (
+          !purchasedActionIds.has(actionId) &&
+          action.expansion &&
+          !character.expansions.includes(action.expansion)
+        ) {
           add("error", "style-action-expansion-disabled", `时髦动作「${action.name}」属于未启用的扩展`, "style.actionIds");
         }
       }
 
+      // 黑市购得的动作足以顶替对应档位的风格自带动作
+      const purchasedTiers = new Set<number>();
+      for (const id of purchasedActionIds) {
+        const card = catalog.byId.get(id);
+        if (card?.kind === "styleAction" && card.style !== "通用") purchasedTiers.add(card.cost);
+      }
       const requiredActions = requiredStyleActionIds(catalog, style, character.expansions);
-      const missing = requiredActions.filter((id) => !seenActions.has(id));
+      const missing = requiredActions.filter((id) => {
+        if (seenActions.has(id)) return false;
+        const card = catalog.byId.get(id);
+        return !(card?.kind === "styleAction" && card.style !== "通用" && purchasedTiers.has(card.cost));
+      });
       if (missing.length > 0) {
         add("warning", "style-actions-missing", `缺少风格自带动作：${missing.join("、")}`, "style.actionIds");
       }
-      const extra = style.actionIds.filter((id) => !requiredActions.includes(id));
+      const extra = style.actionIds.filter(
+        (id) => !requiredActions.includes(id) && !purchasedActionIds.has(id),
+      );
       if (extra.length > 0) {
         add("warning", "style-actions-extra", `存在不属于当前风格的动作：${extra.join("、")}`, "style.actionIds");
       }
@@ -692,7 +724,6 @@ export function validate(
   checkResource("hpCurrent", resources.hpCurrent, 0, derived.hpMax);
   checkResource("mpCurrent", resources.mpCurrent, 0, derived.mpMax);
   checkResource("stylePoints", resources.stylePoints, 0, BASE.stylePointsMax);
-  checkResource("itemPoints", resources.itemPoints, 0, derived.itemPointsMax);
   checkResource("exp", resources.exp, 0, BASE.expMax);
 
   // ===== 身份 =====

@@ -80,9 +80,15 @@ export function derive(
     soul +
     (deepFusion ? (baseHpMax - 1) * 4 - 5 : 0);
   const defense = BASE.defense;
-  // 专长「有备而来」：道具点上限 +1
-  const itemPointsMax =
+  // 专长「有备而来」：道具点上限 +1；固化道具每件占用 1 点上限；DH 拓展口袋每次 +1，扣到 0 为止
+  const itemPointsCap =
     BASE.itemPoints + (character.selections.specialtyIds.includes("specialty.有备而来") ? 1 : 0);
+  // 旧存档手填的固定值作为历史基数，新数据由持有道具的 fixed 标记自动统计
+  const legacyFixed = Math.max(0, Math.floor(character.fixedItems ?? 0));
+  const fixedItemCount = (character.items ?? []).filter((item) => item.fixed === true).length;
+  const fixedItems = legacyFixed + fixedItemCount;
+  const expandedPockets = Math.max(0, Math.floor(character.expandedPockets ?? 0));
+  const itemPointsMax = Math.max(0, itemPointsCap - fixedItems + expandedPockets);
   // 专长「人名树影」：每场聚会开始时时髦值低于 20 点则变为 20 点
   const storedStylePoints = character.resources.stylePoints ?? 0;
   const stylePoints = character.selections.specialtyIds.includes("specialty.人名树影")
@@ -108,6 +114,7 @@ export function derive(
     hpMax,
     mpMax,
     itemPointsMax,
+    fixedItems,
     stylePoints,
     defense,
     skillBase,

@@ -9,6 +9,7 @@ import bondJson from "../../content/bonds.json";
 import edgeJson from "../../content/edge.json";
 import runnerJson from "../../content/edge-runner.json";
 import expansionJson from "../../content/expansions.json";
+import hiddenJson from "../../content/hidden-resources.json";
 import type {
   AnyContentCard,
   BondDefinition,
@@ -24,15 +25,20 @@ import type {
   UltimateCard,
 } from "../types";
 
+const baseStyles = styleJson.styles as StyleDefinition[];
+
+/** 规则书里的基础风格名，隐藏资源编辑时用来判断是否重名 */
+export const BUILTIN_STYLE_NAMES: string[] = baseStyles.map((style) => style.name);
+
 export const catalog: ContentCatalog = {
-  martialArts: martialJson.items as MartialCard[],
-  spells: spellJson.items as SpellCard[],
+  martialArts: [...martialJson.items, ...hiddenJson.martial] as MartialCard[],
+  spells: [...spellJson.items, ...hiddenJson.spells] as SpellCard[],
   quickhacks: quickhackJson.items as QuickhackCard[],
   imprints: imprintJson.items as ImprintCard[],
-  specialties: specialtyJson.items as SpecialtyCard[],
-  ultimates: ultimateJson.items as UltimateCard[],
-  styleActions: styleJson.items as StyleActionCard[],
-  styles: styleJson.styles as StyleDefinition[],
+  specialties: [...specialtyJson.items, ...hiddenJson.specialties] as SpecialtyCard[],
+  ultimates: [...ultimateJson.items, ...hiddenJson.ultimates] as UltimateCard[],
+  styleActions: [...styleJson.items, ...hiddenJson.styleActions] as StyleActionCard[],
+  styles: [...baseStyles, ...hiddenJson.styles] as StyleDefinition[],
   bonds: bondJson.items as BondDefinition[],
   edgeBonds: edgeJson.bonds as BondDefinition[],
   runnerBonds: runnerJson.bonds as BondDefinition[],

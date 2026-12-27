@@ -146,6 +146,8 @@ export function searchCards(input: SearchInput = {}): Record<string, unknown> {
 
   const query = input.query?.trim().toLowerCase();
   const matched = pool.filter((entry) => {
+    // DH 专属内容（理术、阿戈尔）不进入常规检索，避免被推荐给玩家
+    if (entry.dhOnly) return false;
     if (input.expansion && (entry.expansion ?? null) !== input.expansion) return false;
     if (!query) return true;
     const haystack = `${entry.name} ${effectText(entry)}`.toLowerCase();

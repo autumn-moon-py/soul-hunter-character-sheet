@@ -27,8 +27,12 @@ export function CompactUltimateBlock({ tier }: { tier: 1 | 2 }) {
 
   const selectedId =
     tier === 1 ? character.selections.ultimateTier1Id : character.selections.ultimateTier2Id;
+  // 隐藏资源（DH 录入的绝技）不出现在玩家选择列表
   const options = catalog.ultimates.filter(
-    (card) => card.tier === tier && (!card.expansion || character.expansions.includes(card.expansion)),
+    (card) =>
+      !card.dhOnly &&
+      card.tier === tier &&
+      (!card.expansion || character.expansions.includes(card.expansion)),
   );
   const selected = selectedId ? catalog.byId.get(selectedId) : undefined;
   const ultimate = selected?.kind === "ultimate" ? selected : undefined;

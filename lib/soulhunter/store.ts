@@ -16,7 +16,7 @@ import { derive } from "@/src/rules/derive";
 import { MAX_SOUL_ITEMS, createSoulItem } from "@/src/rules/items";
 import { expandKarmaTagNames } from "@/src/rules/karma";
 import { applyExpansionChange } from "@/src/rules/operations";
-import { requiredStyleActionIds } from "@/src/rules/quotas";
+import { applyPurchasedStyleActions, requiredStyleActionIds } from "@/src/rules/quotas";
 import { createDefaultStampSlots, createStampSlot } from "@/src/rules/stampbook";
 import type {
   AttributeId,
@@ -42,6 +42,7 @@ interface CharacterStore {
   setBond: (category: string, name: string) => void;
   setAttribute: (attribute: AttributeId, value: number) => void;
   setInsight: (value: number) => void;
+  setGhostCoins: (value: number) => void;
   setSkillAllocation: (skill: SkillId, value: number) => void;
   setAbilityField: (field: keyof SoulHunterAbility, value: string) => void;
   setStyle: (styleId: string) => void;
@@ -217,6 +218,11 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
       draft.insight = Math.max(0, Math.round(value));
     }),
 
+  setGhostCoins: (value) =>
+    get().update((draft) => {
+      draft.ghostCoins = Math.max(0, Math.round(value));
+    }),
+
   setSkillAllocation: (skill, value) =>
     get().update((draft) => {
       const next = Math.max(0, Math.round(value));
@@ -234,16 +240,22 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
 
   setStyle: (styleId) =>
     get().update((draft) => {
+      const purchasedActionIds = draft.style.purchasedActionIds;
       draft.style = {
         mode: "preset",
         styleId,
         actionIds: styleId
-          ? requiredStyleActionIds(
+          ? applyPurchasedStyleActions(
               catalog,
-              { mode: "preset", styleId, actionIds: [] },
-              draft.expansions,
+              requiredStyleActionIds(
+                catalog,
+                { mode: "preset", styleId, actionIds: [] },
+                draft.expansions,
+              ),
+              purchasedActionIds,
             )
           : [],
+        purchasedActionIds,
       };
     }),
 
@@ -337,6 +349,7 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
         name,
         styleIds,
         actionIds,
+        purchasedActionIds: draft.style.purchasedActionIds,
       };
     }),
 

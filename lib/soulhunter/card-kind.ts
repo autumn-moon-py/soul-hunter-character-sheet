@@ -1,4 +1,4 @@
-import { BASE_MARTIAL_ID, BASE_SPELL_ID, CHOICE_BASE_SPELL_IDS } from "@/src/content";
+import { BASE_MARTIAL_ID, BASE_SPELL_ID, CHOICE_BASE_SPELL_IDS, catalog } from "@/src/content";
 import { selectedBaseSpellCount } from "@/src/rules/quotas";
 import type { DerivedStats, SoulHunterCharacter } from "@/src/types";
 import type { CardKind } from "./store";
@@ -40,6 +40,11 @@ export function isBaseCard(kind: CardKind, id: string): boolean {
   return false;
 }
 
+/** DH 发放的武技/术法不占玩家的常规配额 */
+export function dhOnlyCount(ids: readonly string[]): number {
+  return ids.filter((id) => catalog.byId.get(id)?.dhOnly).length;
+}
+
 export function getQuota(
   character: SoulHunterCharacter,
   kind: CardKind,
@@ -50,7 +55,7 @@ export function getQuota(
     return {
       used: Math.max(
         0,
-        selected.length - (selected.includes(BASE_MARTIAL_ID) ? 1 : 0),
+        selected.length - (selected.includes(BASE_MARTIAL_ID) ? 1 : 0) - dhOnlyCount(selected),
       ),
       max: derived.quotas.martialArts,
     };
@@ -63,7 +68,8 @@ export function getQuota(
           selectedBaseSpellCount(
             character.selections.spellIds,
             character.attributes.mind,
-          ),
+          ) -
+          dhOnlyCount(character.selections.spellIds),
       ),
       max: derived.quotas.spells,
     };

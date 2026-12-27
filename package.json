@@ -6,7 +6,7 @@
     "description": "狩魂者在线车卡器",
     "scripts": {
         "build": "next build",
-        "dev": "next dev",
+        "dev": "node scripts/dev.mjs",
         "start": "next start",
         "lint": "next lint",
         "extract": "python3 scripts/extract_content.py",

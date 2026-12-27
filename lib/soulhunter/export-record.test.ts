@@ -37,6 +37,26 @@ describe("骰娘录卡指令", () => {
     expect(buildDiceBotCommand(character)).toContain("道具点4");
   });
 
+  it("固化道具只影响指令里的道具点，鬼币与固化道具本身不写入指令", () => {
+    const character = createLegalCharacter();
+    character.fixedItems = 1;
+    character.ghostCoins = 120;
+
+    const command = buildDiceBotCommand(character);
+    expect(command).toContain("道具点2");
+    expect(command).not.toContain("鬼币");
+    expect(command).not.toContain("固化");
+  });
+
+  it("拓展口袋写入指令里的道具点，但不暴露拓展次数", () => {
+    const character = createLegalCharacter();
+    character.expandedPockets = 2;
+
+    const command = buildDiceBotCommand(character);
+    expect(command).toContain("道具点5");
+    expect(command).not.toContain("拓展");
+  });
+
   it("人名树影时时髦值至少为 20 并写入指令", () => {
     const character = createLegalCharacter();
     character.selections.specialtyIds = ["specialty.人名树影"];

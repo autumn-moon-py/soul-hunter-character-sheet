@@ -1,4 +1,4 @@
-import { BASE_MARTIAL_ID, EDGE_EXPANSION_ID } from "../../src/content";
+import { BASE_MARTIAL_ID, EDGE_EXPANSION_ID, catalog } from "../../src/content";
 import { BASE } from "../../src/rules/constants";
 import { derive } from "../../src/rules/derive";
 import {
@@ -30,9 +30,12 @@ export function quotaUsage(
   derived: DerivedStats = derive(character),
 ): Record<string, QuotaUsage> {
   const hasBaseMartial = character.selections.martialArtIds.includes(BASE_MARTIAL_ID);
+  const isDhOnly = (id: string) => catalog.byId.get(id)?.dhOnly === true;
   const martialUsed = Math.max(
     0,
-    character.selections.martialArtIds.length - (hasBaseMartial ? 1 : 0),
+    character.selections.martialArtIds.length -
+      (hasBaseMartial ? 1 : 0) -
+      character.selections.martialArtIds.filter(isDhOnly).length,
   );
   const spellUsed = Math.max(
     0,
@@ -40,7 +43,8 @@ export function quotaUsage(
       selectedBaseSpellCount(
         character.selections.spellIds,
         character.attributes.mind,
-      ),
+      ) -
+      character.selections.spellIds.filter(isDhOnly).length,
   );
   const ultimateUsed =
     Number(Boolean(character.selections.ultimateTier1Id)) +

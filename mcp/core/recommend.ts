@@ -100,7 +100,7 @@ export function recommendCards(
   const quota = quotas[quotaKey];
 
   const candidates = poolOf(input.kind)
-    .filter((entry) => !expansionBlocked(character, entry))
+    .filter((entry) => !entry.dhOnly && !expansionBlocked(character, entry))
     .map((entry) => {
       const reasons: string[] = [];
       let available = true;

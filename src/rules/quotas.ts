@@ -125,3 +125,29 @@ export function requiredStyleActionIds(
   }
   return [...preset.actionIds, ...universal];
 }
+
+/**
+ * 黑市购得的时髦动作按时髦值档位替换当前动作；通用动作与其他档位保持不动。
+ * purchasedActionIds 同时承担已购记录，切换风格重建动作时仍能套用。
+ */
+export function applyPurchasedStyleActions(
+  catalog: ContentCatalog,
+  actionIds: readonly string[],
+  purchasedActionIds: readonly string[] | undefined,
+): string[] {
+  const purchased = (purchasedActionIds ?? []).flatMap((id) => {
+    const card = catalog.byId.get(id);
+    return card?.kind === "styleAction" ? [card] : [];
+  });
+  if (purchased.length === 0) return [...actionIds];
+
+  let next = [...actionIds];
+  for (const action of purchased) {
+    next = next.filter((id) => {
+      const card = catalog.byId.get(id);
+      return !(card?.kind === "styleAction" && card.style !== "通用" && card.cost === action.cost);
+    });
+    if (!next.includes(action.id)) next.push(action.id);
+  }
+  return next;
+}

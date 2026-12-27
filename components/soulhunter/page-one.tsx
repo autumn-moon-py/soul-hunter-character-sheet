@@ -28,6 +28,7 @@ import {
 import {
   ABILITY_SPECIALTIES,
   BASE,
+  GHOST_COINS_MAX,
   SKILLS,
   SOUL_WEAPON_FORM_GROUPS,
 } from "@/src/rules/constants";
@@ -379,6 +380,7 @@ function SkillsBlock() {
 function AttributesBlock() {
   const character = useCharacterStore((state) => state.character);
   const setInsight = useCharacterStore((state) => state.setInsight);
+  const setGhostCoins = useCharacterStore((state) => state.setGhostCoins);
   const derived = useMemo(() => derive(character), [character]);
   const resourceClass = "w-full text-center text-pc-lg tabular-nums";
   const bigClass = "w-full text-center text-pc-xl font-semibold tabular-nums";
@@ -428,6 +430,18 @@ function AttributesBlock() {
         </Line>
         <Line label="道具" labelWidth={44}>
           <span className={resourceClass}>{derived.itemPointsMax}</span>
+        </Line>
+        <Line label="鬼币" labelWidth={44} className="border-r border-paper-line">
+          <EditableNumber
+            value={character.ghostCoins ?? 0}
+            min={0}
+            max={GHOST_COINS_MAX}
+            ariaLabel="鬼币数值"
+            onCommit={setGhostCoins}
+          />
+        </Line>
+        <Line label="固化" labelWidth={44}>
+          <span className={resourceClass}>{derived.fixedItems}</span>
         </Line>
       </div>
     </Block>

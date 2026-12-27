@@ -4,7 +4,7 @@ import type {
   ContentCatalog,
   SoulHunterCharacter,
 } from "../types";
-import { BASE, GROWTH_COSTS } from "./constants";
+import { BASE, GHOST_COINS_MAX, GHOST_COIN_EXCHANGE, GROWTH_COSTS } from "./constants";
 import { derive } from "./derive";
 
 interface GrowthResult {
@@ -142,6 +142,33 @@ export function tryCreateExperienceTag(
   const next = clone(character);
   next.resources.exp = expOf(character) - GROWTH_COSTS.experienceTag;
   next.experienceTags = [...next.experienceTags, trimmed];
+  return { ok: true, character: next };
+}
+
+export function canExchangeExpForGhostCoins(character: SoulHunterCharacter): boolean {
+  return (
+    expOf(character) >= GHOST_COIN_EXCHANGE.exp &&
+    (character.ghostCoins ?? 0) + GHOST_COIN_EXCHANGE.ghostCoins <= GHOST_COINS_MAX
+  );
+}
+
+/** 升级卡片：消耗 1 点经验兑换 10 鬼币，可重复 */
+export function tryExchangeExpForGhostCoins(character: SoulHunterCharacter): GrowthResult {
+  if (expOf(character) < GHOST_COIN_EXCHANGE.exp) {
+    return {
+      ok: false,
+      character,
+      error: `兑换鬼币需要 ${GHOST_COIN_EXCHANGE.exp} 点经验，当前只有 ${expOf(character)} 点`,
+    };
+  }
+  const coins = character.ghostCoins ?? 0;
+  if (coins + GHOST_COIN_EXCHANGE.ghostCoins > GHOST_COINS_MAX) {
+    return { ok: false, character, error: `鬼币已达上限 ${GHOST_COINS_MAX}` };
+  }
+
+  const next = clone(character);
+  next.resources.exp = expOf(character) - GHOST_COIN_EXCHANGE.exp;
+  next.ghostCoins = coins + GHOST_COIN_EXCHANGE.ghostCoins;
   return { ok: true, character: next };
 }
 

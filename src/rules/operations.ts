@@ -16,7 +16,7 @@ import type {
   SoulHunterCharacter,
 } from "../types";
 import { createCyberwareId } from "./cyberware";
-import { requiredStyleActionIds } from "./quotas";
+import { applyPurchasedStyleActions, requiredStyleActionIds } from "./quotas";
 
 type CardOperationKind = "martial" | "spell" | "quickhack" | "specialty" | "imprint";
 
@@ -144,7 +144,11 @@ export function applyExpansionChange(
     draft.selections.imprintIds = draft.selections.imprintIds.filter(
       (id) => !isExpansionCard(id),
     );
-    draft.style.actionIds = draft.style.actionIds.filter((id) => !isExpansionCard(id));
+    // 黑市购入的时髦动作不随扩展关闭被清掉
+    const purchasedStyleIds = new Set(draft.style.purchasedActionIds ?? []);
+    draft.style.actionIds = draft.style.actionIds.filter(
+      (id) => !isExpansionCard(id) || purchasedStyleIds.has(id),
+    );
 
     if (draft.style.mode === "combined") {
       draft.style.styleIds = (draft.style.styleIds ?? []).filter((styleId) => {
@@ -181,7 +185,11 @@ export function applyExpansionChange(
     // 启用拓展后补齐新可用的通用时髦动作，避免已有风格缺少动作
     if (draft.style.actionIds.length > 0) {
       const required = requiredStyleActionIds(catalog, draft.style, draft.expansions);
-      draft.style.actionIds = Array.from(new Set([...draft.style.actionIds, ...required]));
+      draft.style.actionIds = applyPurchasedStyleActions(
+        catalog,
+        Array.from(new Set([...draft.style.actionIds, ...required])),
+        draft.style.purchasedActionIds,
+      );
     }
     return true;
   }

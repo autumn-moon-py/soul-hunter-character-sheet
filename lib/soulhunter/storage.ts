@@ -114,6 +114,19 @@ export function saveCharacter(character: SoulHunterCharacter): void {
   setCurrentSaveId(character.id);
 }
 
+/** 主持人后台等外部入口改写指定存档：只更新存档本体与索引，不切换当前存档 */
+export function updateSave(character: SoulHunterCharacter): void {
+  if (typeof window === "undefined") return;
+
+  window.localStorage.setItem(`${SAVE_PREFIX}${character.id}`, JSON.stringify(character));
+  const meta = toMeta(character);
+  const list = readIndex();
+  const exists = list.some((item) => item.id === character.id);
+  writeIndex(
+    exists ? list.map((item) => (item.id === character.id ? meta : item)) : [meta, ...list],
+  );
+}
+
 /** 删除存档，返回按列表顺序的下一个存档 id（用于删除当前存档后的切换） */
 export function deleteSave(id: string): string | null {
   if (typeof window === "undefined") return null;

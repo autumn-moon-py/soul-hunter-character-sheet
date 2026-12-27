@@ -39,7 +39,7 @@ export const BASE = {
   itemPoints: 3,
   stylePoints: 10,
   stylePointsMax: 100,
-  expMax: 10,
+  expMax: 20,
 } as const;
 
 /** 体魄每跨过一档，额外获得 1 项自选武技 */
@@ -70,6 +70,34 @@ export const GROWTH_COSTS = {
   insight: 6,
   imprint: 4,
   experienceTag: 4,
+} as const;
+
+/** 鬼币在纸面输入框与兑换里的上限 */
+export const GHOST_COINS_MAX = 9999;
+
+/** 升级卡片：1 点经验兑换 10 鬼币 */
+export const GHOST_COIN_EXCHANGE = {
+  exp: 1,
+  ghostCoins: 10,
+} as const;
+
+/** DH 后台操作的花费 */
+export const DH_COSTS = {
+  expandPockets: {
+    exp: 4,
+    ghostCoins: 50,
+  },
+  purchaseRegular: {
+    exp: 3,
+    ghostCoins: 30,
+  },
+  purchaseSecret: {
+    exp: 5,
+    ghostCoins: 80,
+  },
+  purchaseStyleAction: {
+    exp: 2,
+  },
 } as const;
 
 /** 规则书 3.6 通用效果表，灵能力专精从中选择一项 */

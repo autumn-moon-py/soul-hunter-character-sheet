@@ -105,6 +105,51 @@ describe("derive", () => {
     expect(derive(character).itemPointsMax).toBe(4);
   });
 
+  it("reduces item point cap by fixed items and floors at zero", () => {
+    const base = createLegalCharacter();
+    expect(derive({ ...base, fixedItems: 2 }).itemPointsMax).toBe(1);
+    expect(derive({ ...base, fixedItems: 5 }).itemPointsMax).toBe(0);
+
+    const stocked: SoulHunterCharacter = {
+      ...base,
+      selections: { ...base.selections, specialtyIds: ["specialty.有备而来"] },
+    };
+    expect(derive({ ...stocked, fixedItems: 1 }).itemPointsMax).toBe(3);
+    expect(derive({ ...stocked, fixedItems: 4 }).itemPointsMax).toBe(0);
+  });
+
+  it("adds item point cap from expanded pockets", () => {
+    const base = createLegalCharacter();
+    expect(derive({ ...base, expandedPockets: 2 }).itemPointsMax).toBe(5);
+    expect(derive({ ...base, fixedItems: 2, expandedPockets: 1 }).itemPointsMax).toBe(2);
+    expect(
+      derive({
+        ...base,
+        selections: { ...base.selections, specialtyIds: ["specialty.有备而来"] },
+        fixedItems: 1,
+        expandedPockets: 2,
+      }).itemPointsMax,
+    ).toBe(5);
+  });
+
+  it("counts fixed soul items together with the legacy fixed base", () => {
+    const base = createLegalCharacter();
+    expect(derive(base).fixedItems).toBe(0);
+    const withFixedItem: SoulHunterCharacter = {
+      ...base,
+      items: [
+        { id: "item-fixed", name: "玻璃戒指", description: "", effect: "", fixed: true },
+        { id: "item-plain", name: "引路灯残蕊", description: "", effect: "" },
+      ],
+    };
+    expect(derive(withFixedItem).fixedItems).toBe(1);
+    expect(derive(withFixedItem).itemPointsMax).toBe(2);
+
+    const withLegacy: SoulHunterCharacter = { ...withFixedItem, fixedItems: 1 };
+    expect(derive(withLegacy).fixedItems).toBe(2);
+    expect(derive(withLegacy).itemPointsMax).toBe(1);
+  });
+
   it("applies specialty 人名树影 by raising style points to at least 20", () => {
     const base = createLegalCharacter();
     expect(derive(base).stylePoints).toBe(10);

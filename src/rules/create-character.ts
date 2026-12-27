@@ -18,6 +18,9 @@ export function createInitialCharacter(id = "local-character"): SoulHunterCharac
       background: "",
     },
     insight: 9,
+    ghostCoins: 0,
+    fixedItems: 0,
+    expandedPockets: 0,
     attributes: { body: 0, mind: 0, soul: 0 },
     skills: {},
     ability: {

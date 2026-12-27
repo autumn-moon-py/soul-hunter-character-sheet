@@ -28,6 +28,31 @@ describe("character HTML round trip", () => {
     expect(imported?.resources.exp).toBe(3);
   });
 
+  it("round trips ghost coins, fixed items and expanded pockets and defaults legacy saves to zero", () => {
+    const source = createLegalCharacter();
+    source.ghostCoins = 120;
+    source.fixedItems = 2;
+    source.expandedPockets = 1;
+
+    const imported = normalizeImportedCharacter(
+      extractCharacterPayload(buildCharacterHtml(source)),
+    );
+    expect(imported?.ghostCoins).toBe(120);
+    expect(imported?.fixedItems).toBe(2);
+    expect(imported?.expandedPockets).toBe(1);
+
+    const legacy = createLegalCharacter();
+    delete legacy.ghostCoins;
+    delete legacy.fixedItems;
+    delete legacy.expandedPockets;
+    const legacyImported = normalizeImportedCharacter(
+      extractCharacterPayload(buildCharacterHtml(legacy)),
+    );
+    expect(legacyImported?.ghostCoins).toBe(0);
+    expect(legacyImported?.fixedItems).toBe(0);
+    expect(legacyImported?.expandedPockets).toBe(0);
+  });
+
   it("round trips soul items, caps at five and defaults legacy saves to empty", () => {
     const source = createLegalCharacter();
     source.items = [
@@ -57,6 +82,43 @@ describe("character HTML round trip", () => {
     expect(
       normalizeImportedCharacter(extractCharacterPayload(buildCharacterHtml(many)))?.items,
     ).toHaveLength(5);
+  });
+
+  it("round trips catalog soul items with fixed flags and purchased style actions", () => {
+    const source = createLegalCharacter();
+    source.items = [
+      {
+        id: "item-catalog",
+        catalogId: "soulItem.玻璃戒指",
+        name: "玻璃戒指",
+        description: "描述",
+        effect: "持有者免疫【火焰伤害】",
+        zone: "yellow",
+        fixed: true,
+      },
+      { id: "item-custom", name: "手搓道具", description: "", effect: "效果" },
+    ];
+    source.style.purchasedActionIds = ["styleAction.深海猎人.深海再生力"];
+
+    const imported = normalizeImportedCharacter(
+      extractCharacterPayload(buildCharacterHtml(source)),
+    );
+    expect(imported?.items?.[0]).toEqual({
+      id: "item-catalog",
+      catalogId: "soulItem.玻璃戒指",
+      name: "玻璃戒指",
+      description: "描述",
+      effect: "持有者免疫【火焰伤害】",
+      zone: "yellow",
+      fixed: true,
+    });
+    expect(imported?.items?.[1]).toEqual({
+      id: "item-custom",
+      name: "手搓道具",
+      description: "",
+      effect: "效果",
+    });
+    expect(imported?.style.purchasedActionIds).toEqual(["styleAction.深海猎人.深海再生力"]);
   });
 
   it("round trips the stampbook and falls back to four slots", () => {

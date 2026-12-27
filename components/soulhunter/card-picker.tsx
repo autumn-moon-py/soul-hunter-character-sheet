@@ -30,18 +30,26 @@ import { EmptyHint, MetaBadge } from "./ui-bits";
 
 
 function cardsOfKind(kind: CardKind): AnyContentCard[] {
+  let cards: AnyContentCard[];
   switch (kind) {
     case "martial":
-      return catalog.martialArts;
+      cards = catalog.martialArts;
+      break;
     case "spell":
-      return catalog.spells;
+      cards = catalog.spells;
+      break;
     case "quickhack":
-      return catalog.quickhacks;
+      cards = catalog.quickhacks;
+      break;
     case "specialty":
-      return catalog.specialties;
+      cards = catalog.specialties;
+      break;
     case "imprint":
-      return catalog.imprints;
+      cards = catalog.imprints;
+      break;
   }
+  // 理术与阿戈尔等 DH 内容不出现在玩家选卡池，只能由 DH 管理台添加
+  return cards.filter((card) => !card.dhOnly);
 }
 
 

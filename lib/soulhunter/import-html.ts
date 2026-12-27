@@ -125,7 +125,7 @@ function normalizeCyberware(value: unknown): CyberwareItem[] {
   return items;
 }
 
-/** 狩魂道具容错：限制最多 5 个，保证 id 唯一 */
+/** 狩魂道具容错：限制最多 5 个，保证 id 唯一；图鉴来源与固化标记按可选字段保留 */
 function normalizeItems(value: unknown): SoulHunterItem[] {
   if (!Array.isArray(value)) return [];
   const used = new Set<string>();
@@ -136,11 +136,18 @@ function normalizeItems(value: unknown): SoulHunterItem[] {
     let id = optionalString(raw.id)?.trim() || createSoulItemId();
     if (used.has(id)) id = createSoulItemId();
     used.add(id);
+    const catalogId = optionalString(raw.catalogId);
+    const zoneRaw = optionalString(raw.zone);
+    const zone =
+      zoneRaw === "green" || zoneRaw === "yellow" || zoneRaw === "red" ? zoneRaw : undefined;
     items.push({
       id,
       name: stringOr(raw.name, ""),
       description: stringOr(raw.description, ""),
       effect: stringOr(raw.effect, ""),
+      ...(catalogId ? { catalogId } : {}),
+      ...(zone ? { zone } : {}),
+      ...(raw.fixed === true ? { fixed: true } : {}),
     });
   }
 
@@ -233,6 +240,7 @@ export function normalizeImportedCharacter(raw: unknown): SoulHunterCharacter | 
     styleIds: stringArray(styleRaw.styleIds),
     name: optionalString(styleRaw.name),
     actionIds: stringArrayOr(styleRaw.actionIds, base.style.actionIds),
+    purchasedActionIds: stringArray(styleRaw.purchasedActionIds),
   };
 
   const selections: SoulHunterSelections = {
@@ -284,6 +292,9 @@ export function normalizeImportedCharacter(raw: unknown): SoulHunterCharacter | 
           }
         : base.bond,
     insight: insight ?? attributes.body + attributes.mind + attributes.soul,
+    ghostCoins: Math.max(0, Math.round(finiteNumber(raw.ghostCoins) ?? 0)),
+    fixedItems: Math.max(0, Math.round(finiteNumber(raw.fixedItems) ?? 0)),
+    expandedPockets: Math.max(0, Math.round(finiteNumber(raw.expandedPockets) ?? 0)),
     attributes,
     skills,
     ability,

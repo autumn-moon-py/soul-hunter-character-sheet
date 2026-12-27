@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { EXPANSION_NAMES, catalog } from "@/src/content";
 import { derive } from "@/src/rules/derive";
-import { universalStyleActions } from "@/src/rules/quotas";
+import { applyPurchasedStyleActions, universalStyleActions } from "@/src/rules/quotas";
 import { useCharacterStore } from "@/lib/soulhunter/store";
 import { cn } from "@/lib/utils";
 import { Block, Line } from "./paper-kit";
@@ -34,10 +34,16 @@ export function StyleBlock() {
   const derived = useMemo(() => derive(character), [character]);
   const [editing, setEditing] = useState(false);
 
+  // DH 授予的风格只保留当前已选中的那一项用于展示，不向玩家开放其他隐藏风格
+  const currentStyleIds = new Set([
+    ...(character.style.styleId ? [character.style.styleId] : []),
+    ...(character.style.styleIds ?? []),
+  ]);
   const styleOptions = catalog.styles.filter(
     (style) =>
       !STYLE_EXCLUDED.has(style.name) &&
-      (!style.expansion || character.expansions.includes(style.expansion)),
+      (!style.expansion || character.expansions.includes(style.expansion)) &&
+      (!style.dhOnly || currentStyleIds.has(style.id)),
   );
   const mode = character.style.mode ?? "preset";
   const selectedStyleIds = character.style.styleIds ?? [];
@@ -61,6 +67,8 @@ export function StyleBlock() {
     // 无论存档里的录入顺序如何，展示时按时髦值升序排列（5 → 50）
     .sort((a, b) => a.cost - b.cost);
 
+  const purchasedActionIds = character.style.purchasedActionIds ?? [];
+
   const rebuildActionIds = (styleIds: string[]) => {
     if (styleIds.length === 0) return [];
     const styles = catalog.styles.filter((style) => styleIds.includes(style.id));
@@ -83,7 +91,11 @@ export function StyleBlock() {
       );
       return candidate ? [candidate.id] : [];
     });
-    return [...selected, ...universalActions.map((action) => action.id)];
+    return applyPurchasedStyleActions(
+      catalog,
+      [...selected, ...universalActions.map((action) => action.id)],
+      purchasedActionIds,
+    );
   };
 
   const toggleCombined = (checked: boolean) => {
@@ -279,18 +291,29 @@ export function StyleBlock() {
                     action.style !== "通用"
                   );
                 });
-                const options = catalog.styleActions.filter(
+                const purchasedAtCost = catalog.styleActions.find(
+                  (action) =>
+                    action.style !== "通用" &&
+                    action.cost === cost &&
+                    purchasedActionIds.includes(action.id),
+                );
+                const baseOptions = catalog.styleActions.filter(
                   (action) =>
                     action.style !== "通用" &&
                     action.cost === cost &&
                     selectedStyles.some((style) => style.actionIds.includes(action.id)),
                 );
+                const options =
+                  purchasedAtCost && !baseOptions.some((action) => action.id === purchasedAtCost.id)
+                    ? [purchasedAtCost, ...baseOptions]
+                    : baseOptions;
                 return (
                   <div key={cost} className="flex items-center gap-2">
                     <span className="w-12 shrink-0 text-pc-xs text-ink-muted">{cost} 点</span>
                     <Select
                       value={currentId ?? ""}
                       onValueChange={(value) => setCostAction(cost, value)}
+                      disabled={Boolean(purchasedAtCost)}
                     >
                       <SelectTrigger className="h-6 text-pc-sm">
                         <SelectValue placeholder="选择动作" />

@@ -11,13 +11,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { catalog } from "@/src/content";
-import { BASE, GROWTH_COSTS } from "@/src/rules/constants";
+import { BASE, GHOST_COIN_EXCHANGE, GROWTH_COSTS } from "@/src/rules/constants";
 import { freeImprintQuota } from "@/src/rules/quotas";
 import {
   canCreateImprint,
+  canExchangeExpForGhostCoins,
   canIncreaseInsight,
   tryCreateExperienceTag,
   tryCreateImprint,
+  tryExchangeExpForGhostCoins,
   tryIncreaseInsight,
   tryReplaceExperienceTag,
 } from "@/src/rules/growth";
@@ -105,7 +107,7 @@ function UpgradeCard({
 }: {
   title: string;
   cost: number;
-  description: string;
+  description?: string;
   children: React.ReactNode;
   action: React.ReactNode;
 }) {
@@ -117,7 +119,9 @@ function UpgradeCard({
           {cost} 经验
         </span>
       </div>
-      <p className="mt-0.5 text-pc-xs leading-snug text-ink-hint">{description}</p>
+      {description ? (
+        <p className="mt-0.5 text-pc-xs leading-snug text-ink-hint">{description}</p>
+      ) : null}
       <div className="mt-1 flex flex-1 flex-col gap-1">{children}</div>
       <div className="mt-1.5">{action}</div>
     </div>
@@ -287,7 +291,7 @@ export function GrowthPanel() {
         <div>
           <div className="mb-1 text-pc-xs font-semibold text-ink-muted">花费经验</div>
 
-          <div className="grid gap-1.5 sm:grid-cols-3">
+          <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
             <UpgradeCard
               title="提升灵识"
               cost={GROWTH_COSTS.insight}
@@ -454,6 +458,24 @@ export function GrowthPanel() {
                 className="min-w-0"
                 style={{ fontSize: 10, lineHeight: 1.4, minHeight: 34 }}
               />
+            </UpgradeCard>
+
+            <UpgradeCard
+              title="兑换鬼币"
+              cost={GHOST_COIN_EXCHANGE.exp}
+              action={
+                <MicroButton
+                  className="w-full"
+                  disabled={!canExchangeExpForGhostCoins(character)}
+                  onClick={() => apply(tryExchangeExpForGhostCoins(character))}
+                >
+                  兑换 {GHOST_COIN_EXCHANGE.ghostCoins} 鬼币
+                </MicroButton>
+              }
+            >
+              <p className="text-pc-xs leading-snug text-ink-hint">
+                当前鬼币：{character.ghostCoins ?? 0}
+              </p>
             </UpgradeCard>
           </div>
 

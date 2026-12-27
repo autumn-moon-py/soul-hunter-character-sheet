@@ -1,0 +1,1037 @@
+{
+  "martial": [
+    {
+      "id": "martial.跃浪击",
+      "kind": "martial",
+      "name": "跃浪击",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "无",
+      "target": "自身",
+      "support": false,
+      "secret": false,
+      "effect": "本次攻击不造成伤害。检定成功时，你存下自己的势能并散发出深海的气息，对自身造成【强化攻击2】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.缺水的大洋裂断",
+      "kind": "martial",
+      "name": "缺水的大洋裂断",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "无",
+      "target": "单一",
+      "support": true,
+      "secret": false,
+      "effect": "该次攻击检定期间，目标无法选择反击。检定成功后，目标受到【物理伤害1】并陷入【失衡】。\n【失衡】：【非瞬间效果】【负面】你下次受到【物理伤害】时，对你造成【物理伤害1】，然后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.必须促成的接触",
+      "kind": "martial",
+      "name": "必须促成的接触",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "1点灵力值",
+      "target": "1-2个",
+      "support": true,
+      "secret": false,
+      "effect": "若这次选择2个目标，攻击检定获得2枚加骰。检定成功后，每个目标受到【物理伤害】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.阻滞射击战术",
+      "kind": "martial",
+      "name": "阻滞射击战术",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "2点灵力值",
+      "target": "单一",
+      "support": true,
+      "secret": false,
+      "effect": "该武技只能以当前生命值高于生命值上限一半的目标为目标。瞄准时攻击检定获得2枚加骰；命中后，目标受到【物理伤害】+【削弱攻击1】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.行动能力剥夺",
+      "kind": "martial",
+      "name": "行动能力剥夺",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "2点灵力值",
+      "target": "1-3个",
+      "support": false,
+      "secret": false,
+      "effect": "你以特化的高频鳍刺穿透战线。检定成功后，被命中的目标受到【物理伤害1】，并陷入【停顿】。\n【停顿】：【非瞬间效果】【负面】你下次进行攻击检定获得的【成功等级】减少1个，然后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.冲蚀",
+      "kind": "martial",
+      "name": "冲蚀",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "2点灵力值",
+      "target": "单一",
+      "support": true,
+      "secret": false,
+      "effect": "该次攻击会在目标身上留下缺口：目标受到【物理伤害2】，并获得【赋予物理易伤1】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.前路",
+      "kind": "martial",
+      "name": "前路",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "2点灵力值",
+      "target": "单一",
+      "support": true,
+      "secret": false,
+      "effect": "若目标身上已有任意【负面】效果，该次攻击检定获得3枚加骰；否则只获得1枚加骰。检定成功后，目标受到【物理伤害】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.注目深渊",
+      "kind": "martial",
+      "name": "注目深渊",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "3点灵力值",
+      "target": "单一",
+      "support": false,
+      "secret": false,
+      "effect": "你横刃沉身，以如岳重压迎头压下。若目标选择反击，其反击检定承受额外的5点减值。检定成功后，目标受到【物理伤害2】；若取得的【成功等级】达到2个或以上，目标还会被【震慑】。\n【震慑】：【非瞬间效果】【负面】目标下次进行的行动检定投掷的定骰视为2点，然后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.暗流",
+      "kind": "martial",
+      "name": "暗流",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "1点灵力值",
+      "target": "单一",
+      "support": true,
+      "secret": false,
+      "effect": "这股力量会在无形中侵蚀目标：检定成功后，目标受到【物理伤害1】，并获得【暗流】。\n【暗流】：【非瞬间效果】【负面】你下次执行行动后，对你造成【物理伤害1】，然后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.暗矢",
+      "kind": "martial",
+      "name": "暗矢",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "2点灵力值",
+      "target": "单一",
+      "support": true,
+      "secret": false,
+      "effect": "目标选择防御时，这次攻击更难抵御：检定成功后，目标在受到【物理伤害】之外，额外受到【物理伤害1】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.层流",
+      "kind": "martial",
+      "name": "层流",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "2点灵力值",
+      "target": "单一",
+      "support": false,
+      "secret": false,
+      "effect": "你顺应攻势错步卸力，出招与防架浑然一体。若目标本轮已执行过行动，该次攻击检定获得2枚加骰。检定成功后，攻守同时生效：目标受到【物理伤害1】，你则获得【强化防御1】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "普通武技"
+      }
+    },
+    {
+      "id": "martial.涌潮悲歌",
+      "kind": "martial",
+      "name": "涌潮悲歌",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "4点灵力值",
+      "target": "自身",
+      "support": false,
+      "secret": true,
+      "effect": "本次攻击不造成伤害。检定成功时，脚下潮声骤起，你的身体像涨潮一样被撑满：对自身造成【强化攻击3】+【强化防御3】+【恢复3】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "秘传武技"
+      }
+    },
+    {
+      "id": "martial.肉斩骨断",
+      "kind": "martial",
+      "name": "肉斩骨断",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "4点灵力值",
+      "target": "单一",
+      "support": true,
+      "secret": true,
+      "effect": "该次攻击检定无法被反击。你把自己的血肉当作燃料，攻击检定获得2枚加骰；检定成功后，对目标造成【物理伤害2】+对自身造成【不屈】持续到本轮结束。\n【不屈】：【非瞬间效果】【正面】本轮中，你的生命值第一次将要变为0时，改为变为1，然后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "秘传武技"
+      }
+    },
+    {
+      "id": "martial.缺水的碎漩狂舞",
+      "kind": "martial",
+      "name": "缺水的碎漩狂舞",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": null,
+      "cost": "5点灵力值",
+      "target": "1-3个",
+      "support": true,
+      "secret": true,
+      "effect": "该次攻击检定无法被反击。检定成功后，水势在目标周围卷成漩涡：每个目标受到【物理伤害2】，并获得【碎漩】持续到你下个回合开始。\n【碎漩】：【非瞬间效果】【负面】你的回合开始时，对你造成【物理伤害2】，且你下次进行攻击检定获得的【成功等级】减少1个，然后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/武技.md",
+        "section": "秘传武技"
+      }
+    }
+  ],
+  "spells": [
+    {
+      "id": "spell.裂解重构",
+      "kind": "spell",
+      "name": "裂解重构",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "效果术法",
+      "cost": "2 点灵力值",
+      "target": "自身",
+      "secret": false,
+      "effect": "对自身造成【应急兵器】直到目标离开当前场景。\n【应急兵器】【非瞬间效果】【正面】：你的常规攻击进行的攻击检定获得 2 枚加骰，且造成的【物理伤害】的效果等级+1。\n强化效果：你额外支付 2 点灵力值后，【应急兵器】变为【完美兵器】。你再额外支付 2 点灵力值后，【完美兵器】变为【巧夺天工】。\n【完美兵器】【非瞬间效果】【正面】：你施展武技进行的攻击检定获得 2 枚加骰，且造成的【物理伤害】的效果等级+1。\n【巧夺天工】【非瞬间效果】【正面】：你进行的攻击检定获得 2 枚加骰，且造成的【物理伤害】的效果等级+1。\n反噬条件：【应急兵器】【完美兵器】【巧夺天工】在你离开当前场景前被清除。\n反噬效果：你的灵力值上限减少你额外支付的灵力值，直到你完成一次断章。",
+      "flavor": "你伸手抓向身边的碎屑与残骸，让它们在掌心里如齿轮般咬合、重组，凝出一件称手的凶器。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "普通理术"
+      }
+    },
+    {
+      "id": "spell.穆斯贝尔海姆之火",
+      "kind": "spell",
+      "name": "穆斯贝尔海姆之火",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "效果术法",
+      "cost": "1 点灵力值",
+      "target": "自身",
+      "secret": false,
+      "effect": "对自身造成【燃烬之光】直到目标离开当前场景。\n【燃烬之光】【非瞬间效果】【正面】：你能驱散任何超自然或科技造成的黑暗，且你进行调查检定时获得 1 枚加骰。\n强化效果：你额外支付 2 点灵力值后，同时对自身造成【燃火之魂】直到目标离开当前场景。\n【燃火之魂】【非瞬间效果】【正面】：你造成的【火炎伤害】效果等级+2。\n反噬条件：在【燃火之魂】效果存在期间未造成过【火炎伤害】。\n反噬效果：你造成的【火炎伤害】降低 1 级，直到你完成一次断章。",
+      "flavor": "你在指尖点燃一簇永不熄灭的火焰，它随你意志漂浮，灼亮周遭的每一寸黑暗。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "普通理术"
+      }
+    },
+    {
+      "id": "spell.魔女的舞踏会",
+      "kind": "spell",
+      "name": "魔女的舞踏会",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "攻击术法【心魂】",
+      "cost": "2 点灵力值",
+      "target": "单一",
+      "secret": false,
+      "effect": "检定成功时，对目标造成【空间切割】。\n【空间切割】【非瞬间效果】【负面】：你无法受到其他单位对你造成的【效果】，也无法对其他目标造成【效果】。\n强化效果：你每额外支付 2 点灵力值后，该理术可以选择的目标+1。\n反噬条件：你施展该理术时进行的攻击检定对其中一个目标取得的【成功等级】＜2 个。\n反噬效果：你对自身造成【空间切割】持续至你离开当前场景。",
+      "flavor": "你以脚步在地面踏出一圈封闭的环，将一方天地暂时隔绝于世界之外，内外的一切攻势皆无法逾越。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "普通理术"
+      }
+    },
+    {
+      "id": "spell.折叠口袋",
+      "kind": "spell",
+      "name": "折叠口袋",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "效果术法",
+      "cost": "2 点灵力值",
+      "target": "单一",
+      "secret": false,
+      "effect": "对目标造成【超空间】持续到目标完成一次断章。\n【超空间】【非瞬间效果】【正面】你的道具点上限+2，但是当你具有该效果时，你的所有道具点都需要提前标明会被转化成的物品标签。该效果被清除时你的道具点会变为 0点。\n强化效果：你每额外支付 2 点灵力值后，该理术可以选择的目标+1。\n反噬条件：该理术造成的其中一个【超空间】被清除。\n反噬效果：其他该理术造成的【超空间】也会被清除。",
+      "flavor": "你在虚空中撕开一道漩涡，将随身之物尽数纳入其中，如同随身携带了一小片折叠的空间。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "普通理术"
+      }
+    },
+    {
+      "id": "spell.环时",
+      "kind": "spell",
+      "name": "环时",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "效果术法",
+      "cost": "3 点灵力值",
+      "target": "单一",
+      "secret": false,
+      "effect": "对目标造成【时间信标】。\n【时间信标】【非瞬间效果】【正面】：该效果会记录你受到该效果时的生命值和灵力值，在效果终止时，将你的灵力值和生命值修改为记录的数值。\n强化效果：你每额外支付 2 点灵力值后，该理术可以选择的目标+1。\n反噬条件：【时间信标】存在期间，目标退场或者生命值归为 0。\n反噬效果：每有一个具有【时间信标】的目标退场时，你会受到【湮灭伤害3】且无法再使用该理术，直到你完成一次断章。",
+      "flavor": "你留下一枚时间的信标，若厄运降临，你将被拽回此刻，回到未曾受创的那一瞬。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "普通理术"
+      }
+    },
+    {
+      "id": "spell.精神化改装",
+      "kind": "spell",
+      "name": "精神化改装",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "效果术法",
+      "cost": "1 点灵力值",
+      "target": "自身",
+      "secret": false,
+      "effect": "对自身造成【神识锋芒】持续到目标离开当前场景。\n【神识锋芒】【非瞬间效果】【正面】：你施展武技造成的【物理伤害】视为【灵识伤害】且你造成的【灵识伤害】的效果等级+X(X=你的术法强度)。\n强化效果：你每额外支付 4 点灵力值后，你在执行行动施展该理术后可以立即施展一个武技。\n反噬条件：你在执行行动施展该理术后立即施展的武技取得的成功等级 < 3 个。\n反噬效果：你无法使用该理术，直到你完成一次断章，该理术造成的【神识锋芒】也会立即结束。",
+      "flavor": "你以运算重塑手中兵刃的锋锐，让它不再切割血肉，转而直刺神魂。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "普通理术"
+      }
+    },
+    {
+      "id": "spell.你不可",
+      "kind": "spell",
+      "name": "你不可",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "攻击术法【心魂】",
+      "cost": "2 点灵力值",
+      "target": "单一",
+      "secret": false,
+      "effect": "检定成功时，对目标造成【武技禁令】/【灵能禁令】/【术法禁令】(由你选择)。\n【武技禁令】【瞬间效果】【负面】：你下一次施展武技时，使其造成的【效果】全部无效。\n【灵能禁令】【瞬间效果】【负面】：你下一次施展灵能力时，使其造成的【效果】全部无效。\n【术法禁令】【瞬间效果】【负面】：你下一次施展术法时，使其造成的【效果】全部无效。\n强化效果：你每额外支付 1 点灵力值后，该理术检定成功时可以额外造成一个【效果】(即可以选择额外一种禁令造成)，但不能选择相同的【效果】。\n反噬条件：你施展该理术进行的攻击检定未取得成功等级。\n反噬效果：你对自身造成该理术原本检定成功时会造成的【效果】。",
+      "flavor": "向那不可名状之物借来一道禁令，宣告于虚空之上，令目标一时之间难以行其所愿。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "普通理术"
+      }
+    },
+    {
+      "id": "spell.荒诞",
+      "kind": "spell",
+      "name": "荒诞",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "效果术法",
+      "cost": "1 点灵力值",
+      "target": "自身",
+      "secret": false,
+      "effect": "对自身造成【聒噪】持续到目标离开当前场景。\n【聒噪】【非瞬间效果】【负面】：该效果存在期间，场景内所有单位进行的所有行动检定获得的【成功等级】数量减少 1 个。\n强化效果：你每额外支付 2 点灵力值后，【聒噪】减少的【成功等级】数量增加 1 个。\n反噬条件：【聒噪】存在期间，场景内有生物进行的行动检定获得的【成功等级】数量 ≥3 个。\n反噬效果：该理术造成的【聒噪】效果立即结束，对自身造成【回响】持续到目标离开当前场景。\n【回响】【非瞬间效果】【负面】你进行的所有行动检定获得的【成功等级】数量减少 1 个。",
+      "flavor": "从虚空中拽出一只咧嘴傻笑的橡皮玩偶，任由它用不堪入耳的言语聒噪敌人，扰乱其心神。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "普通理术"
+      }
+    },
+    {
+      "id": "spell.无法预测的命运",
+      "kind": "spell",
+      "name": "无法预测的命运",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "攻击术法【智慧】",
+      "cost": "3 点灵力值",
+      "target": "单一",
+      "secret": false,
+      "effect": "检定成功时，你另外投掷一枚 D6，根据结果造成对应效果：\n1-2：对目标造成【灵识伤害】+【灵识伤害】。\n3-4：对自身造成【增加灵力3】+【湮灭伤害1】。\n5-6：对目标造成【震慑】。\n【震慑】【瞬间效果】【负面】：你的下个回合无法执行行动，直接结束回合。\n强化效果：你每额外支付 2 点灵力值后，你可以额外投掷一枚 D6 并造成额外的对应效果。\n反噬条件：你投掷的所有 D6 得到的出值全都相同。\n反噬效果：你对自身造成【震慑】。",
+      "flavor": "你将三枚以铁链相连的骰子掷向敌人，命运的齿轮开始转动。落定之前，无人知晓它会咬碎谁的血肉。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "普通理术"
+      }
+    },
+    {
+      "id": "spell.开天",
+      "kind": "spell",
+      "name": "开天",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "效果术法",
+      "cost": "6 点灵力值",
+      "target": "自身",
+      "secret": true,
+      "effect": "施展该理术时，你立即不消耗灵力值唤出自身的灵魂武器。对自身造成【统合召唤】持续到目标离开当前场景。\n【统合召唤】【非瞬间效果】【正面】：你的灵魂武器临时获得【超极巨化】作为其临时印记标签。\n强化效果：你额外支付 2 点灵力值后，对自身额外造成【极限同调】持续到目标离开当前场景。\n【极限同调】【非瞬间效果】【正面】：你的灵魂武器临时获得【魂体合一】作为其临时印记标签。\n你额外支付 4 点灵力值后，对自身额外造成【混沌变化】持续到目标离开当前场景。\n【混沌变化】【非瞬间效果】【正面】：你的灵魂武器临时获得【无上伟力】作为其临时印记标签。\n反噬条件：你在该理术造成的【效果】存在期间退场。\n反噬效果：你无法使用该理术，直到你完成一次断章。",
+      "flavor": "你以无上伟力将手中兵刃化作开天巨斧，一斧劈落，脚下的大地被撕裂成一道深不见底的沟壑。开辟天地之器，君临于荒古之气息，现于此与吾合为一体吧！聚集的力量化为一体时，新的羁绊将照亮未来！吾之天长地久，所谓的天地不过是一场虚幻！见证真正的伟力吧！",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "秘传理术"
+      }
+    },
+    {
+      "id": "spell.隐德来希",
+      "kind": "spell",
+      "name": "隐德来希",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "攻击术法【智慧】",
+      "cost": "4 点灵力值",
+      "target": "单一",
+      "secret": true,
+      "effect": "该术法进行的攻击检定无法反击。检定成功时，对目标造成【灵识伤害】/【火炎伤害】/【冰霜伤害】/【雷电伤害】(由你选择其中两种)。\n强化效果：你每额外支付 1 点灵力值后，你可以额外免费施展一次该术法，但是不能支付额外灵力值。\n反噬条件：你通过强化效果施展的该理术进行的攻击检定失败。\n反噬效果：你对自身造成【灵识伤害1】/【火炎伤害1】/【冰霜伤害1】/【雷电伤害1】(由你选择其中两种)。",
+      "flavor": "你将周身所有能量凝为纯粹的目的性，化做一束束追索着敌人的黄金光箭，倾泻而出。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "秘传理术"
+      }
+    },
+    {
+      "id": "spell.无何有之乡",
+      "kind": "spell",
+      "name": "无何有之乡",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "效果术法",
+      "cost": "5点灵力值",
+      "target": "场景",
+      "secret": true,
+      "effect": "清除场景中所有的场景标签和首领级生物所具有的领域能力。\n强化效果：你每额外支付 1 点灵力值后，你在施展该理术后可以额外创造一个场景标签。\n反噬条件：你使用该理术创造了一个场景标签。\n反噬效果：你的生命值和道具点上限减少 1 点，直到完成一次断章。",
+      "flavor": "展开一片纯白的虚无，将万物从存在中剥离，抛入一处无物之境。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "秘传理术"
+      }
+    },
+    {
+      "id": "spell.代天行罚",
+      "kind": "spell",
+      "name": "代天行罚",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "效果术法",
+      "cost": "1 点灵力值【维持】",
+      "target": "自身",
+      "secret": true,
+      "effect": "对自身造成【天理】持续到目标离开当前场景。\n【天理】【非瞬间效果】【正面】：该效果存在期间，除你之外的单位进行的行动检定取得的【成功等级】数量＞1 个时，他会受到【湮灭伤害X】(X=超出的成功等级数量)。\n强化效果：你每额外支付 2 点灵力值后，你可以额外选择一个单位不受【天理】效果的影响。\n反噬条件：【天理】累积造成【湮灭伤害30】。\n反噬效果：你受到【湮灭伤害30】。",
+      "flavor": "你以赤符悬空布下一方天罚之阵，在这片领域内，你借助的符号之力将更加畅通，而妄图以血肉之秩序对抗世界者，将付出加倍的代价。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "秘传理术"
+      }
+    },
+    {
+      "id": "spell.祈禳",
+      "kind": "spell",
+      "name": "祈禳",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "理术",
+      "type": "效果术法",
+      "cost": "5点灵力值",
+      "target": "单一",
+      "secret": true,
+      "effect": "对目标造成【逆转祈禳】直到目标离开当前场景。\n【逆转祈禳】【非瞬间效果】【负面】：当你受到通用【效果】时，投掷 D6 决定其会变化成什么，但是无论如何其效果等级都不会改变。\n1.【减少灵力】2.【增加灵力】3.【削弱攻击】\n4.【强化攻击】5.【削弱攻击】6.【湮灭伤害】\n强化效果：你每额外支付 1 点灵力值后，该理术可以选择的目标+1。\n反噬条件：你造成的【逆转祈禳】使通用【效果】变化过 10次。\n反噬效果：你受到【逆转祈禳】直到目标离开当前场景。\n【逆转祈禳】【非瞬间效果】【负面】当你造成通用【效果】时，投掷 D6 决定其会变化成什么，但是无论如何其效果等级都不会改变。\n1.【减少灵力】2.【增加灵力】3.【削弱攻击】\n4.【强化攻击】5.【削弱攻击】6.【湮灭伤害】",
+      "flavor": "你向不可名状之物献上祈祷，将一份本该降临的祸福彻底颠倒。",
+      "source": {
+        "file": "7 拓展/理术.md",
+        "section": "秘传理术"
+      }
+    },
+    {
+      "id": "spell.视觉陷阱",
+      "kind": "spell",
+      "name": "视觉陷阱",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "符箓",
+      "type": "效果术法",
+      "cost": "2点灵力值",
+      "target": "场景",
+      "secret": false,
+      "effect": "你放出游移不定的光影，遮住同伴的身形：直到本轮结束，你与场景中的友方生物选择防御时，可以额外投掷 D4 加入基础防御。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通符箓"
+      }
+    },
+    {
+      "id": "spell.阻滞性显色剂",
+      "kind": "spell",
+      "name": "阻滞性显色剂",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "符箓",
+      "type": "攻击术法【智慧】",
+      "cost": "2点灵力值",
+      "target": "单一",
+      "secret": false,
+      "effect": "检定成功时，显色剂沾上目标，使其动作慢半拍：对目标造成【停顿】+【削弱攻击1】。\n【停顿】：【非瞬间效果】【负面】你下次进行攻击检定获得的【成功等级】减少1个，然后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通符箓"
+      }
+    },
+    {
+      "id": "spell.诡异的调色盘",
+      "kind": "spell",
+      "name": "诡异的调色盘",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "符箓",
+      "type": "攻击术法【智慧】",
+      "cost": "2点灵力值",
+      "target": "单一",
+      "secret": false,
+      "effect": "检定成功时，调色盘里的颜料变为几缕细小的触手，刺入目标体内：你选定两种伤害类型，目标获得对应的各1层易伤（如【赋予火焰易伤1】）。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通符箓"
+      }
+    },
+    {
+      "id": "spell.绘声绘影",
+      "kind": "spell",
+      "name": "绘声绘影",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "符箓",
+      "type": "攻击术法【智慧】",
+      "cost": "3点灵力值",
+      "target": "单一",
+      "secret": false,
+      "effect": "检定成功时，你在目标眼前铺开层层叠叠的声与影，让它辨不清敌我：目标获得【绘影】持续到本轮结束。\n【绘影】：【非瞬间效果】【负面】你下次进行攻击检定时，该次攻击的目标改为由施术者指定的另一个生物，然后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通符箓"
+      }
+    },
+    {
+      "id": "spell.同归殊途之吟",
+      "kind": "spell",
+      "name": "同归殊途之吟",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "祷诀",
+      "type": "效果术法",
+      "cost": "2点灵力值【维持】",
+      "target": "场景",
+      "secret": false,
+      "effect": "你轻声吟唱，先把散落的生机拢回自身：对自身造成【恢复2】。本轮内，场景中其他友方生物受到【伤害】时，你可以将其中1级引到自己身上：该【伤害】的效果等级减少1级，你受到【灵识伤害1】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通祷诀"
+      }
+    },
+    {
+      "id": "spell.同葬无光之愿",
+      "kind": "spell",
+      "name": "同葬无光之愿",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "祷诀",
+      "type": "效果术法",
+      "cost": "4点灵力值",
+      "target": "1-3个（自愿的友方生物）",
+      "secret": false,
+      "effect": "你低声许愿，让歌声扩散到同伴身上：每个目标获得【无光之愿】持续到本轮结束。\n【无光之愿】：【非瞬间效果】【正面】你获得【强化攻击2】+【强化防御2】；若施术者的生命值低于你，改为获得【强化攻击3】+【强化防御3】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通祷诀"
+      }
+    },
+    {
+      "id": "spell.幽明烛光",
+      "kind": "spell",
+      "name": "幽明烛光",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "祷诀",
+      "type": "攻击术法【智慧】",
+      "cost": "2点灵力值",
+      "target": "单一",
+      "secret": false,
+      "effect": "检定成功时，烛火烧灼目标的影子：对目标造成【灵识伤害1】+【削弱防御1】；若【成功等级】≥3，再对目标造成【灵识伤害1】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通祷诀"
+      }
+    },
+    {
+      "id": "spell.升华",
+      "kind": "spell",
+      "name": "升华",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "祷诀",
+      "type": "效果术法",
+      "cost": "3点灵力值",
+      "target": "自身",
+      "secret": false,
+      "effect": "你歌唱的声音传入周围人的耳中，等他们回过神来时，视线早已落在你身上：你获得【强化防御2】，并获得【聚光】持续到本轮结束。\n【聚光】：【非瞬间效果】【正面】其他敌对生物进行攻击时，若你在其可选目标中，必须将你作为目标。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通祷诀"
+      }
+    },
+    {
+      "id": "spell.生存的技巧",
+      "kind": "spell",
+      "name": "生存的技巧",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "凭术",
+      "type": "效果术法",
+      "cost": "2点灵力值",
+      "target": "单一（自愿的友方生物）",
+      "secret": false,
+      "effect": "你握住目标的手，将彼此的伤势对调：你与目标交换当前的生命值（交换后超出各自生命值上限的部分按上限计）；随后，你获得【强化攻击2】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通凭术"
+      }
+    },
+    {
+      "id": "spell.生而为一",
+      "kind": "spell",
+      "name": "生而为一",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "凭术",
+      "type": "效果术法",
+      "cost": "2点灵力值",
+      "target": "自身",
+      "secret": false,
+      "effect": "你让同一枚硬币的两面同时立在桌上：获得【白月】与【黑月】持续到本轮结束。\n【白月】：【非瞬间效果】【正面】你下一次进行的攻击检定获得2枚加骰，然后终止本效果。\n【黑月】：【非瞬间效果】【正面】你下一次选择防御时，可以额外投掷D4加入基础防御，然后终止本效果。\n当你在一轮内先后用尽【白月】与【黑月】时，对自身造成【恢复1】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通凭术"
+      }
+    },
+    {
+      "id": "spell.迷惑性洋流图",
+      "kind": "spell",
+      "name": "迷惑性洋流图",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "阵法",
+      "type": "效果术法",
+      "cost": "2点灵力值",
+      "target": "自身",
+      "secret": false,
+      "effect": "你在脚下勾勒出层叠交错的暗涌水路。本轮结束时，阵法彻底成型，对自身造成【洋流图X】持续到你离开当前场景。\n消耗额外灵力值为0时：X=1\n消耗额外灵力值为2时：X=2\n消耗额外灵力值为4时：X=3\n【洋流图X】：【非瞬间效果】【正面】你下一次施展武技或攻击术法进行攻击检定时，该次攻击可以额外选择至多X个目标，且该次攻击检定获得X枚加骰，然后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通阵法"
+      }
+    },
+    {
+      "id": "spell.翻涌",
+      "kind": "spell",
+      "name": "翻涌",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "阵法",
+      "type": "效果术法",
+      "cost": "3点灵力值",
+      "target": "场景",
+      "secret": false,
+      "effect": "本轮结束时，潮水在场景中翻涌一次：对场景中所有敌对生物造成【物理伤害X】，并创造场景标签【潮水】持续到你离开当前场景。\n你消耗额外灵力值为0时：X=1\n你消耗额外灵力值为2时：X=2\n你消耗额外灵力值为4时：X=3\n你消耗额外灵力值为6时：X=4",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "普通阵法"
+      }
+    },
+    {
+      "id": "spell.返航",
+      "kind": "spell",
+      "name": "返航",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "阵法",
+      "type": "效果术法",
+      "cost": "2点灵力值",
+      "target": "场景",
+      "secret": true,
+      "effect": "你在场景中铺开一道回潮的水纹。本轮结束时，阵法彻底成型：场景内所有友方生物获得【返航X】持续到你离开当前场景。\n消耗额外灵力值为0时：X=1\n消耗额外灵力值为4时：X=2\n消耗额外灵力值为8时：X=3\n【返航X】：【非瞬间效果】【正面】你每次受到【伤害】时，该【伤害】的效果等级减少1级，并消耗1层；当层数耗尽后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "秘传阵法"
+      }
+    },
+    {
+      "id": "spell.往日残梦",
+      "kind": "spell",
+      "name": "往日残梦",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "符箓",
+      "type": "攻击术法【智慧】",
+      "cost": "3点灵力值",
+      "target": "单一",
+      "secret": true,
+      "effect": "检定成功时，目标沉入一场不愿醒来的旧梦：若【成功等级】≥1，否则目标陷入【停顿】；若【成功等级】≥2，目标陷入【残梦】持续到本轮结束。\n【残梦】：【非瞬间效果】【负面】你无法执行行动；当你受到【伤害】时，终止本效果。\n【停顿】：【非瞬间效果】【负面】你下次进行攻击检定获得的【成功等级】减少1个，然后终止本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "秘传符箓"
+      }
+    },
+    {
+      "id": "spell.潮涌潮枯",
+      "kind": "spell",
+      "name": "潮涌潮枯",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "祷诀",
+      "type": "效果术法",
+      "cost": "2点灵力值【维持】",
+      "target": "场景",
+      "secret": true,
+      "effect": "你任由深红的波纹顺着脚踝淌入地表，以自身的损耗换取整片水域的狂暴。施展本术法及每个轮次结束维持时，你对自身造成【湮灭伤害1】。在此期间，场景中所有敌对生物在各自回合开始时，受到【灵识伤害2】；场景内所有友方生物施展武技或术法造成【伤害】时，该伤害的效果等级提升1级。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "秘传祷诀"
+      }
+    },
+    {
+      "id": "spell.新生代",
+      "kind": "spell",
+      "name": "新生代",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "祷诀",
+      "type": "效果术法",
+      "cost": "3点灵力值",
+      "target": "2-3个（自愿的友方生物）",
+      "secret": true,
+      "effect": "你唤出海潮深处族群迁徙的默契，让同伴的气息交融为彼此护持的网。选定的目标获得【群系】持续到当前场景结束。\n【群系】：【非瞬间效果】【正面】当另一名具有【群系】的友方生物受到【伤害】导致减少生命值时，你可以宣告替其分担：使该生物受到的伤害减少1级，随后由你承受等同于被减少级数的【灵识伤害】。每名具有【群系】的生物一轮内至多以此法分担1次伤害。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "秘传祷诀"
+      }
+    },
+    {
+      "id": "spell.生存的重压",
+      "kind": "spell",
+      "name": "生存的重压",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "凭术",
+      "type": "攻击术法【体魄】",
+      "cost": "4点灵力值",
+      "target": "单一",
+      "secret": true,
+      "effect": "你将难以承受的万仞水压灌入手中重刃，不管不顾地朝强敌当头砸下。该次攻击检定无法被反击。检定成功时，对目标造成【物理伤害3】。若目标当前处于生命值上限（未受到过任何伤害），这记重击将直接粉碎其防线：额外造成【物理伤害2】+【削弱防御2】。若目标已被打残（生命值低于其上限的一半），多余的重压反震自身：检定结算后，你自身受到【物理伤害2】。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "秘传凭术"
+      }
+    },
+    {
+      "id": "spell.未竟之美",
+      "kind": "spell",
+      "name": "未竟之美",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "凭术",
+      "type": "效果术法",
+      "cost": "3点灵力值",
+      "target": "自身",
+      "secret": true,
+      "effect": "即使身陷厮杀，你依旧保留着阿戈尔人对精巧造物的执拗，拒绝让事物在粗暴的暴力中残缺破损。对自身造成【琢玉】持续到你离开当前场景。\n【琢玉】：【非瞬间效果】【正面】当前场景中，每当一件物品标签被摧毁、或一名友方生物身上的正面具名效果被【清除效果】抹去时，你可以立即将其恢复原本状态。此外，你选择防御时，可以额外投掷一枚D4加入基础防御。累计恢复3次后结束本效果。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "秘传凭术"
+      }
+    },
+    {
+      "id": "spell.我即潮汐",
+      "kind": "spell",
+      "name": "我即潮汐",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "凭术",
+      "type": "攻击术法【体魄】",
+      "cost": "5点灵力值",
+      "target": "1-2个",
+      "secret": true,
+      "effect": "你不再与浪潮对抗，你的步伐在虚空中抹开一抹水痕，身形如离弦之箭般掠过敌阵。该次攻击检定获得2枚加骰，且无法被反击。检定成功时，对每个目标造成【物理伤害2】+【冰霜伤害2】。结算完毕后，你立即脱离敌人的近身压制，并使自身获得【潮步】持续到本轮结束。\n【潮步】：【非瞬间效果】【正面】其他生物对你施展攻击检定成功时，获得的【成功等级】减少1个。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "秘传凭术"
+      }
+    },
+    {
+      "id": "spell.必须维系的界限",
+      "kind": "spell",
+      "name": "必须维系的界限",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "阵法",
+      "type": "效果术法",
+      "cost": "4点灵力值",
+      "target": "自身",
+      "secret": true,
+      "effect": "你在战线上重重立下锚桩，划出一道不容逾越的森严界线。本轮结束时，阵法彻底成型，对自身造成【界限X】持续到你离开当前场景。\n消耗额外灵力值为0时：X=1\n消耗额外灵力值为4时：X=2\n消耗额外灵力值为8时：X=3\n【界限X】：【非瞬间效果】【正面】你获得【物理抗性X】。敌对生物若要执行行动将场景内除你之外的其他友方生物作为单一目标，必须先进行一次行动检定（挑战值为你的基础防御）；若检定未成功，其攻击目标强制更改为你。此外，只要你仍未退场，敌方无法越过你对退场或濒死的同伴进行追击。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "秘传阵法"
+      }
+    },
+    {
+      "id": "spell.蜕化的残迹",
+      "kind": "spell",
+      "name": "蜕化的残迹",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "category": "阵法",
+      "type": "效果术法",
+      "cost": "5点灵力值",
+      "target": "场景",
+      "secret": true,
+      "effect": "万籁俱寂，你在场景中铺开一层枯萎而苍白的蜕化死域。本轮结束时，阵法侵染整片战场：场景创造标签【蜕化死域】持续到你离开当前场景。在此死域中，残存的生机被重新梳理，对自身造成【死寂残响X】。\n消耗额外灵力值为0时：X=1\n消耗额外灵力值为5时：X=2\n消耗额外灵力值为10时：X=3\n【死寂残响X】：【非瞬间效果】【正面】场景内每当有生物被击败、退场或消散（不论敌我），死者残留的活性便被阵法捕获：你的回合开始时，你对自身造成【恢复X】与【增加灵力X】；且你在死域中施展武技造成的【伤害】效果等级提升1级。",
+      "flavor": "",
+      "source": {
+        "file": "7 拓展/阿戈尔/术法.md",
+        "section": "秘传阵法"
+      }
+    }
+  ],
+  "styleActions": [
+    {
+      "id": "styleAction.深海猎人.深海再生力",
+      "kind": "styleAction",
+      "name": "深海再生力",
+      "style": "深海猎人",
+      "cost": 5,
+      "effect": "在任意时刻，你激活体内强韧的自愈机能，对自身造成【再生】持续到当前场景结束。\n【再生】：【非瞬间效果】【正面】你的每个回合开始时，对自身造成【恢复1】。在【再生】成功为你累积恢复3点生命值后，终止本效果。",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "source": {
+        "file": "7 拓展/阿戈尔/时髦风格.md"
+      }
+    },
+    {
+      "id": "styleAction.深海猎人.本性的坚守",
+      "kind": "styleAction",
+      "name": "本性的坚守",
+      "style": "深海猎人",
+      "cost": 10,
+      "effect": "当你受到其他生物造成的【伤害】后，你可以对自身造成【恢复2】；若此时你的生命值不高于生命值上限的一半，改为造成【恢复3】。",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "source": {
+        "file": "7 拓展/阿戈尔/时髦风格.md"
+      }
+    },
+    {
+      "id": "styleAction.深海猎人.深海掠食者",
+      "kind": "styleAction",
+      "name": "深海掠食者",
+      "style": "深海猎人",
+      "cost": 15,
+      "effect": "在任意时刻，你选择自身与至多一名友方目标，对目标造成【强化攻击2】。",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "source": {
+        "file": "7 拓展/阿戈尔/时髦风格.md"
+      }
+    },
+    {
+      "id": "styleAction.深海猎人.拥抱自我",
+      "kind": "styleAction",
+      "name": "拥抱自我",
+      "style": "深海猎人",
+      "cost": 20,
+      "effect": "当你的生命值变为0时，你可以启动此时髦动作，进入【傀儡】状态直到本轮结束，生命值改为1。本轮结束时，若你仍处于【傀儡】状态，你恢复本体并对自身造成【恢复3】；若你在【傀儡】状态期间生命值再次变为0，【傀儡】状态终止。\n【傀儡】：【非瞬间效果】【正面】你无法施展武技与术法；你的回合开始时，对当前场景内所有敌对生物造成【灵识伤害1】。",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "source": {
+        "file": "7 拓展/阿戈尔/时髦风格.md"
+      }
+    },
+    {
+      "id": "styleAction.深海猎人.血脉的哺养",
+      "kind": "styleAction",
+      "name": "血脉的哺养",
+      "style": "深海猎人",
+      "cost": 25,
+      "effect": "在任意时刻，你对自身造成【强化攻击2】，并获得【哺养】直到当前场景结束。\n【哺养】：【非瞬间效果】【正面】你每使一个敌对生物退场，对自身造成【恢复2】与【强化攻击2】。",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "source": {
+        "file": "7 拓展/阿戈尔/时髦风格.md"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "style.深海猎人",
+      "kind": "style",
+      "name": "深海猎人",
+      "expansion": null,
+      "sourceExpansion": null,
+      "dhOnly": true,
+      "description": "",
+      "actionIds": [
+        "styleAction.深海猎人.深海再生力",
+        "styleAction.深海猎人.本性的坚守",
+        "styleAction.深海猎人.深海掠食者",
+        "styleAction.深海猎人.拥抱自我",
+        "styleAction.深海猎人.血脉的哺养"
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "source": {
+        "file": "7 拓展/阿戈尔/时髦风格.md"
+      }
+    }
+  ]
+}

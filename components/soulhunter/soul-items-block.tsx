@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { ZONE_LABELS } from "@/src/content/soul-items";
 import { MAX_SOUL_ITEMS } from "@/src/rules/items";
 import type { SoulHunterItem } from "@/src/types";
 import { useCharacterStore } from "@/lib/soulhunter/store";
@@ -104,6 +105,14 @@ export function SoulItemsBlock({ className }: { className?: string }) {
               onClick={() => openEdit(item)}
             >
               <span className="truncate">{item.name}</span>
+              {item.zone ? (
+                <span className="ml-1 shrink-0 text-pc-xs text-ink-hint">
+                  {ZONE_LABELS[item.zone]}
+                </span>
+              ) : null}
+              {item.fixed ? (
+                <span className="ml-1 shrink-0 text-pc-xs text-ink-hint">已固化</span>
+              ) : null}
             </button>
           ))}
           <button
@@ -127,7 +136,13 @@ export function SoulItemsBlock({ className }: { className?: string }) {
               key={item.id}
               className="rounded border border-paper-line bg-white/60 p-1.5"
             >
-              <div className="text-pc-sm font-semibold leading-snug">{item.name}</div>
+              <div className="flex flex-wrap items-baseline gap-x-1.5">
+                <div className="text-pc-sm font-semibold leading-snug">{item.name}</div>
+                {item.zone ? (
+                  <span className="text-pc-xs text-ink-hint">{ZONE_LABELS[item.zone]}</span>
+                ) : null}
+                {item.fixed ? <span className="text-pc-xs text-ink-hint">已固化</span> : null}
+              </div>
               {item.description.trim() ? (
                 <div className="mt-1">
                   <div className="text-pc-xs font-medium text-ink-hint">物品描述</div>
